@@ -21,7 +21,7 @@ st.html(
       </h1>
       <p class="ss-hero-lead">
         Discover relevant Central &amp; Rajasthan schemes with just your state, verify scheme-specific eligibility
-        deterministically—never LLM guesses—and ask English or Hindi questions grounded in official PDF citations.
+        deterministically—never LLM guesses—and ask questions grounded in official PDF citations.
       </p>
     </section>
     """
@@ -74,7 +74,7 @@ with s3:
             <div class="ss-card-title">Review checklists &amp; ask PDFs</div>
             <p class="ss-card-copy">
               Inspect required document checklists, compare schemes side by side, or ask SchemeSaathi via Groq + FAISS
-              in English or Hindi with exact PDF and page-number citations.
+              in clear English with exact PDF and page-number citations.
             </p>
             """
         )

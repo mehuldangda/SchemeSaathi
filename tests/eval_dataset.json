@@ -42,12 +42,6 @@
     "language": "en"
   },
   {
-    "id": "eval_08",
-    "question": "बीड़ी, सिने और खदान कामगारों के बच्चों को छात्रवृत्ति के लिए कौन से दस्तावेज और सेवा अवधि आवश्यक हैं?",
-    "expected_scheme_ids": ["central-labour-beedi-cine-postmatric"],
-    "language": "hi"
-  },
-  {
     "id": "eval_09",
     "question": "What is the income limit for Post-Matric Scholarship for ST students in Rajasthan?",
     "expected_scheme_ids": ["raj-pms-st"],

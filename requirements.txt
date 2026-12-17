@@ -17,11 +17,10 @@ groq==1.7.0
 sentence-transformers==6.3.0
 faiss-cpu==1.16.1
 
-# Document Processing & Data
+# Document Processing & Ingestion
 pymupdf==2.2
 requests==2.34.2
-pandas==3.1.2
 
-# Testing
+# Verification & HTTP Client
 pytest==9.2.0
 httpx==0.29.0

@@ -1,4 +1,4 @@
-"""Text cleaning utilities preserving English, Hindi (Devanagari), and numeric accuracy."""
+"""Text cleaning utilities preserving readable English text, currency symbols, and numbers."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import unicodedata
 
 
 def clean_extracted_text(raw_text: str) -> str:
-    """Normalize extracted PDF/HTML text while keeping numbers, currency, and Hindi intact."""
+    """Normalize extracted PDF text while keeping numbers, currency symbols, and formatting intact."""
     if not raw_text:
         return ""
 

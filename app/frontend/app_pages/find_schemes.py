@@ -121,12 +121,6 @@ if discovery:
     st.markdown("### Scheme discovery results")
     st.caption(discovery.get("disclaimer", ""))
 
-    c1, c2, c3, c4 = st.columns(4)
-    c1.metric("Matches Your Profile", discovery.get("matches_count", 0))
-    c2.metric("May Apply (Need Details)", discovery.get("may_apply_count", 0))
-    c3.metric("Not Eligible", discovery.get("not_eligible_count", 0))
-    c4.metric("Unable to Assess", discovery.get("unable_count", 0))
-
     f1, f2 = st.columns(2)
     all_items = (
         discovery.get("matches", [])

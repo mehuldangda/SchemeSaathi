@@ -1,4 +1,4 @@
-"""Grounded, bilingual (English/Hindi), prompt-injection-safe prompts for Ask SchemeSaathi."""
+"""Grounded, English-only, prompt-injection-safe prompts for Ask SchemeSaathi."""
 
 from langchain_core.prompts import ChatPromptTemplate
 
@@ -11,7 +11,7 @@ CORE SAFETY & GROUNDING RULES:
 4. NEVER claim that an application has been approved, submitted, or guaranteed.
 5. Clearly distinguish documented facts from helpful plain-language explanation.
 6. If the retrieved evidence does not verify a condition, deadline, or document, state explicitly: "This is not confirmed in the available official documents" and advise checking the official portal/department.
-7. Language: Respond in clear, simple English by default. If the user asks in Hindi (Devanagari or Hinglish), respond in simple, clear Hindi (or match their preference) while preserving official scheme names and accurate figures.
+7. Language: Always respond in clear, simple, accurate English while preserving official scheme names and figures.
 8. Stay focused on government schemes and SchemeSaathi's scope. If the user asks an unrelated question, politely explain what SchemeSaathi covers.
 9. Cite supporting sources inline using the exact bracket labels from the context (e.g., [Source 1], [Source 2]) without inventing page numbers or URLs."""
 
@@ -25,11 +25,11 @@ Recent Conversation (for follow-up context only):
 {context_text}
 </RETRIEVED_CONTEXT>
 
-Provide a clear, accurate, well-structured answer grounded strictly in the retrieved official sources above."""
+Provide a clear, accurate, well-structured answer in English grounded strictly in the retrieved official sources above."""
 
 
 def build_rag_prompt() -> ChatPromptTemplate:
-    """Return LangChain ChatPromptTemplate for grounded scheme Q&A."""
+    """Return LangChain ChatPromptTemplate for grounded English scheme Q&A."""
     return ChatPromptTemplate.from_messages(
         [
             ("system", SYSTEM_PROMPT),

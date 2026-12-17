@@ -74,7 +74,7 @@ FAQ_SUGGESTIONS: list[dict[str, str | None]] = [
 render_page_header(
     "STEP 03 · DOCUMENT-GROUNDED Q&A",
     "Ask SchemeSaathi",
-    "Ask questions in English or Hindi. Answers are synthesized strictly from retrieved official PDFs via Groq with page citations.",
+    "Ask questions in English. Answers are synthesized strictly from retrieved official PDFs via Groq with page citations.",
 )
 
 client = get_api_client()
@@ -170,7 +170,7 @@ else:
 
 pending_faq = st.session_state.pop("faq_pending_item", None)
 typed_prompt = st.chat_input(
-    "Ask about eligibility, benefits, required documents, or application steps (English or Hindi)...",
+    "Ask about eligibility, benefits, required documents, or application steps...",
     submit_mode="disable",
 )
 

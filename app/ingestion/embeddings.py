@@ -1,4 +1,4 @@
-"""Sentence Transformers embedding wrapper for multilingual English/Hindi retrieval."""
+"""Sentence Transformers embedding wrapper for semantic document retrieval."""
 
 from __future__ import annotations
 

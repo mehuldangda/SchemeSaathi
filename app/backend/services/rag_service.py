@@ -38,11 +38,6 @@ SCHEME_REFERENTIAL_HINTS = (
     "who can",
     "criteria",
     "age",
-    "योजना",
-    "पात्रता",
-    "लाभ",
-    "दस्तावेज",
-    "आवेदन",
 )
 
 

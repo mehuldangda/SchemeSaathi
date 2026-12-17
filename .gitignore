@@ -34,3 +34,6 @@ Thumbs.db
 tmp/
 temp/
 .vscode/
+
+# Personal interview preparation folder (local only, never pushed)
+Mehul Prep/

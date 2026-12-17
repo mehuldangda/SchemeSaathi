@@ -12,10 +12,10 @@ from app.ingestion.cleaner import clean_extracted_text
 from app.ingestion.extractors.pdf_extractor import ExtractedSegment, extract_pdf_pages
 
 
-def test_cleaner_preserves_hindi_and_currency() -> None:
-    raw = "  बीड़ी   सिने  कामगार \x00 छात्रवृत्ति  \n\n\n\n  ₹ 12,000/-  per annum  "
+def test_cleaner_preserves_currency_and_formatting() -> None:
+    raw = "  PM-USP   CSSS  Scholarship \x00 Guidelines  \n\n\n\n  ₹ 12,000/-  per annum  "
     cleaned = clean_extracted_text(raw)
-    assert "बीड़ी सिने कामगार छात्रवृत्ति" in cleaned
+    assert "PM-USP CSSS Scholarship Guidelines" in cleaned
     assert "₹ 12,000/- per annum" in cleaned
     assert "\x00" not in cleaned
 

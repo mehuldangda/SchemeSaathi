@@ -132,13 +132,11 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
 [data-testid="stMainBlockContainer"] h4,
 [data-testid="stMainBlockContainer"] p,
 [data-testid="stMainBlockContainer"] li,
-[data-testid="stMainBlockContainer"] label,
-[data-testid="stMetricValue"] {
+[data-testid="stMainBlockContainer"] label {
   color: var(--ss-ink) !important;
 }
 
-[data-testid="stCaptionContainer"],
-[data-testid="stMetricLabel"] {
+[data-testid="stCaptionContainer"] {
   color: var(--ss-muted) !important;
 }
 
