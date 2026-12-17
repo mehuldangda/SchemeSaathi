@@ -42,12 +42,12 @@ def test_api_endpoints() -> None:
         h = client.get("/health")
         assert h.status_code == 200
         assert h.json()["status"] == "ok"
-        assert h.json()["schemes_loaded"] >= 20
+        assert h.json()["schemes_loaded"] == 19
 
         # List & Get scheme
         schemes = client.get("/schemes", params={"government_level": "State"})
         assert schemes.status_code == 200
-        assert len(schemes.json()) >= 5
+        assert len(schemes.json()) == 3
 
         detail = client.get("/schemes/central-pm-usp-csss")
         assert detail.status_code == 200
@@ -76,7 +76,7 @@ def test_api_endpoints() -> None:
         )
         assert good_eval.status_code == 200
         body = good_eval.json()
-        assert body["total_evaluated"] >= 20
+        assert body["total_evaluated"] == 19
         assert any(
             r["scheme_id"] == "central-aicte-pragati-degree"
             and r["outcome"] == "Eligible based on available criteria"

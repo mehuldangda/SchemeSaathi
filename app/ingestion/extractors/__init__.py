@@ -1,1 +1,1 @@
-"""Extractors for official PDF and HTML government documents."""
+"""PDF-based official document extractors for SchemeSaathi."""

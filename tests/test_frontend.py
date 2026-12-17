@@ -14,11 +14,11 @@ class _MockClient:
     def health(self):
         return {
             "status": "ok",
-            "schemes_loaded": 22,
+            "schemes_loaded": 19,
             "vector_store_ready": True,
-            "indexed_chunks": 450,
+            "indexed_chunks": 1434,
             "gemini_configured": False,
-            "gemini_model": "gemini-2.5-flash",
+            "gemini_model": "gemini-3.5-flash-lite",
         }
 
     def list_schemes(self, **kwargs):
@@ -41,7 +41,7 @@ class _MockClient:
                 "key_conditions_summary": [],
             },
             {
-                "scheme_id": "raj-svs",
+                "scheme_id": "raj-swami-vivekananda-scholarship",
                 "scheme_name": "Swami Vivekananda Scholarship (SVS)",
                 "scheme_category": "Higher Education & Study Abroad",
                 "government_level": "State",
@@ -99,7 +99,29 @@ class _MockClient:
         }
 
     def evaluate_eligibility(self, **kwargs):
-        return {"total_evaluated": 0, "results": [], "disclaimer": "Preliminary only."}
+        return {
+            "total_evaluated": 1,
+            "results": [
+                {
+                    "scheme_id": "central-pm-usp-csss",
+                    "scheme_name": "PM-USP CSSS",
+                    "government_level": "Central",
+                    "state": "All India",
+                    "scheme_category": "Higher Education Scholarship",
+                    "responsible_department": "Ministry of Education",
+                    "short_purpose": "Support for regular degree students.",
+                    "official_source_url": "https://scholarships.gov.in/",
+                    "verification_status": "verified",
+                    "outcome": "Eligible based on available criteria",
+                    "conditions": [],
+                    "passed_count": 3,
+                    "failed_count": 0,
+                    "unknown_count": 0,
+                    "summary_reason": "All criteria passed.",
+                }
+            ],
+            "disclaimer": "Preliminary only.",
+        }
 
     def ask_assistant(self, **kwargs):
         return {
@@ -127,10 +149,13 @@ def test_streamlit_pages_render_without_exceptions() -> None:
 
         for page_path in [
             "app_pages/find_schemes.py",
-            "app_pages/scheme_details.py",
             "app_pages/ask_assistant.py",
             "app_pages/compare_schemes.py",
-            "app_pages/about.py",
         ]:
             at.switch_page(page_path).run()
             assert not at.exception, f"Exception on {page_path}: {at.exception}"
+
+        # Also test inline Scheme Details rendering inside Find Schemes
+        at.session_state["selected_scheme_id"] = "central-pm-usp-csss"
+        at.switch_page("app_pages/find_schemes.py").run()
+        assert not at.exception

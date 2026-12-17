@@ -1,20 +1,21 @@
-"""Tests for PDF/HTML extraction, text cleaning, and page-preserving chunking."""
+"""Tests for PDF extraction, scanned-PDF detection, text cleaning, and page-preserving chunking."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
+import pymupdf
+
 from app.backend.config import PROJECT_ROOT
 from app.ingestion.chunking import chunk_segments
 from app.ingestion.cleaner import clean_extracted_text
-from app.ingestion.extractors.html_extractor import extract_html_sections
 from app.ingestion.extractors.pdf_extractor import ExtractedSegment, extract_pdf_pages
 
 
 def test_cleaner_preserves_hindi_and_currency() -> None:
-    raw = "  अम्बेडकर   डीबीटी  वाउचर \x00 योजना  \n\n\n\n  ₹ 12,000/-  per annum  "
+    raw = "  बीड़ी   सिने  कामगार \x00 छात्रवृत्ति  \n\n\n\n  ₹ 12,000/-  per annum  "
     cleaned = clean_extracted_text(raw)
-    assert "अम्बेडकर डीबीटी वाउचर योजना" in cleaned
+    assert "बीड़ी सिने कामगार छात्रवृत्ति" in cleaned
     assert "₹ 12,000/- per annum" in cleaned
     assert "\x00" not in cleaned
 
@@ -54,23 +55,16 @@ def test_chunk_metadata_and_page_preservation() -> None:
         assert ch["section"] in ("Objective", "Eligibility")
 
 
-def test_html_extraction_does_not_invent_page_numbers(tmp_path: Path) -> None:
-    html_file = tmp_path / "sample.html"
-    html_file.write_text(
-        """
-        <html><body>
-            <nav>Home Menu Contact</nav>
-            <main>
-                <h2>Eligibility Criteria</h2>
-                <p>Applicants must be domiciled in Rajasthan and enrolled in a recognized institution.</p>
-                <h2>Benefits</h2>
-                <p>Financial assistance is disbursed directly via DBT to the bank account.</p>
-            </main>
-        </body></html>
-        """,
-        encoding="utf-8",
-    )
-    segments, diag = extract_html_sections(html_file, default_section="Fallback")
-    assert diag["sections_extracted"] >= 2
-    assert all(seg.page_number is None for seg in segments)
-    assert any(seg.section == "Eligibility Criteria" for seg in segments)
+def test_scanned_pdf_detection_flags_empty_pages(tmp_path: Path) -> None:
+    blank_pdf = tmp_path / "scanned_like.pdf"
+    doc = pymupdf.open()
+    doc.new_page()
+    doc.new_page()
+    doc.save(blank_pdf)
+    doc.close()
+
+    segments, diag = extract_pdf_pages(blank_pdf)
+    assert segments == []
+    assert diag["total_pages"] == 2
+    assert diag["extracted_pages"] == 0
+    assert diag["empty_or_scanned_pages"] == [1, 2]

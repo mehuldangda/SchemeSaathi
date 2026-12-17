@@ -5,73 +5,115 @@ from __future__ import annotations
 import streamlit as st
 
 from app.frontend.api_client import BackendAPIError, get_api_client
-from app.frontend.components.scheme_cards import render_disclaimer_banner
+from app.frontend.components.layout import render_footer
 
-st.title("SchemeSaathi", icon=":material/account_balance:")
-st.subheader("Discover Central & Rajasthan government schemes with deterministic eligibility checks and document-grounded AI explanations.")
+# Hero Section
+st.html(
+    """
+    <section class="ss-hero">
+      <div class="ss-eyebrow">
+        <span class="ss-eyebrow-dot"></span>
+        <span>SCHEMESAATHI · CENTRAL &amp; RAJASTHAN SCHEMES</span>
+      </div>
+      <h1 class="ss-hero-title">
+        Discover the right government schemes,
+        <span class="ss-hero-serif">before you apply</span><span class="ss-accent-dot">.</span>
+      </h1>
+      <p class="ss-hero-lead">
+        Enter a few basic profile details to check eligibility against verified official rules—never LLM
+        guesses—and ask questions grounded in official Central &amp; Rajasthan PDF guidelines with exact page citations.
+      </p>
+    </section>
+    """
+)
 
-render_disclaimer_banner()
+with st.container(horizontal=True):
+    if st.button("Find Relevant Schemes", type="primary", icon=":material/person_search:"):
+        st.session_state["selected_scheme_id"] = None
+        st.switch_page("app_pages/find_schemes.py")
+    if st.button("Ask SchemeSaathi", icon=":material/forum:"):
+        st.switch_page("app_pages/ask_assistant.py")
 
+st.space("small")
+
+# How It Works — 3 Simple Steps
+st.markdown("#### How it works")
+s1, s2, s3 = st.columns(3)
+
+with s1:
+    with st.container(border=True, height="stretch"):
+        st.html(
+            """
+            <div class="ss-step-badge">01</div>
+            <div class="ss-card-title">Enter basic profile details</div>
+            <p class="ss-card-copy">
+              Share core information like age, state, annual family income, social category, and student status.
+              Optional fields stay tucked away, and no Aadhaar or bank details are ever requested.
+            </p>
+            """
+        )
+
+with s2:
+    with st.container(border=True, height="stretch"):
+        st.html(
+            """
+            <div class="ss-step-badge">02</div>
+            <div class="ss-card-title">Discover matching schemes</div>
+            <p class="ss-card-copy">
+              A deterministic rule engine evaluates your profile with explicit PASS, FAIL, or UNKNOWN status per
+              criterion. Missing details are never treated as passing.
+            </p>
+            """
+        )
+
+with s3:
+    with st.container(border=True, height="stretch"):
+        st.html(
+            """
+            <div class="ss-step-badge">03</div>
+            <div class="ss-card-title">Understand rules &amp; ask sources</div>
+            <p class="ss-card-copy">
+              Inspect document checklists, compare schemes side by side, or ask SchemeSaathi in English or Hindi
+              with verifiable PDF and page-number citations.
+            </p>
+            """
+        )
+
+st.space("small")
+
+# Trust, Transparency & Verified Coverage
 client = get_api_client()
-health_data: dict | None = None
+schemes_count = 19
 try:
     health_data = client.health()
-except BackendAPIError as exc:
-    st.warning(str(exc), icon=":material/cloud_off:")
+    schemes_count = int(health_data.get("schemes_loaded", 19))
+except BackendAPIError:
+    health_data = None
 
-if health_data:
-    m1, m2, m3, m4 = st.columns(4)
-    m1.metric("Verified schemes", health_data.get("schemes_loaded", 0))
-    m2.metric("Indexed doc chunks", health_data.get("indexed_chunks", 0))
-    m3.metric("Vector store", "Ready" if health_data.get("vector_store_ready") else "Not built")
-    m4.metric(
-        "Gemini AI",
-        "Configured" if health_data.get("gemini_configured") else "Retrieval-only mode",
-    )
+left, right = st.columns([3, 2])
 
-with st.container(border=True):
-    st.markdown("### What SchemeSaathi does")
-    st.write(
-        "Many citizens and students miss out on scholarships, coaching assistance, hostel support, and "
-        "welfare schemes because official circulars are scattered across portals and written in dense legal language. "
-        "SchemeSaathi brings verified Central Government and Rajasthan Government schemes into one structured workspace."
-    )
-    with st.container(horizontal=True):
-        if st.button("Find Relevant Schemes", type="primary", icon=":material/person_search:"):
-            st.switch_page("app_pages/find_schemes.py")
-        if st.button("Ask SchemeSaathi", icon=":material/forum:"):
-            st.switch_page("app_pages/ask_assistant.py")
-        if st.button("Compare Schemes", icon=":material/compare_arrows:"):
-            st.switch_page("app_pages/compare_schemes.py")
-
-col_a, col_b, col_c = st.columns(3)
-
-with col_a:
-    with st.container(border=True):
-        st.markdown("#### :material/groups: Who can use it")
-        st.write(
-            "School and college students, competitive exam aspirants, women, persons with disabilities, "
-            "workers' wards, and families seeking Central or Rajasthan state support."
+with left:
+    with st.container(border=True, height="stretch"):
+        st.markdown("#### :material/verified_user: Trust & transparency")
+        st.markdown(
+            "- **Official PDFs as primary sources:** Built exclusively from text-extractable circulars and FAQs "
+            "published on the National Scholarship Portal (`scholarships.gov.in`), Rajasthan HTE (`hte.rajasthan.gov.in`), "
+            "and Rajasthan SJE (`sje.rajasthan.gov.in`).\n"
+            "- **Deterministic eligibility, never LLM guessing:** The LLM never approves or rejects applicants; every "
+            "condition is evaluated by structured Python rules.\n"
+            "- **Grounded citations & honest exclusions:** Responses cite exact PDF names and page numbers. Schemes "
+            "whose official PDFs are un-OCRed image scans are excluded rather than guessed from unofficial blogs."
         )
 
-with col_b:
-    with st.container(border=True):
-        st.markdown("#### :material/rule: Deterministic eligibility engine")
-        st.write(
-            "Your profile is evaluated by a strict rule engine (not an LLM) with PASS, FAIL, and UNKNOWN "
-            "status per condition. Missing data never silently passes."
+with right:
+    with st.container(border=True, height="stretch"):
+        st.markdown("#### :material/inventory_2: Verified active coverage")
+        st.markdown(
+            f"- **{schemes_count} verified active schemes** (16 Central · 3 Rajasthan)\n"
+            "- **33 official guideline & FAQ PDFs** indexed by page\n"
+            "- **Covers:** Higher education, technical degree/diploma (AICTE), merit (CSSS/NMMSS/SVS), "
+            "SC/ST/OBC/EBC/DNT, disability (DEPwD/Saksham), coaching, and worker welfare\n"
+            "- **Excluded & archived:** 3 scanned/incomplete state entries logged transparently in our audit manifest"
         )
 
-with col_c:
-    with st.container(border=True):
-        st.markdown("#### :material/menu_book: Document-grounded AI")
-        st.write(
-            "Ask SchemeSaathi uses semantic search (Sentence Transformers + FAISS) over downloaded official "
-            "PDFs and portal pages, citing exact documents and page numbers."
-        )
-
-st.info(
-    "Important: All eligibility checks are preliminary and informational. Always confirm final "
-    "deadlines, income ceilings, and document requirements with the responsible government department.",
-    icon=":material/info:",
-)
+render_footer()

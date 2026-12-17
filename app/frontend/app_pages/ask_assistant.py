@@ -5,11 +5,14 @@ from __future__ import annotations
 import streamlit as st
 
 from app.frontend.api_client import BackendAPIError, get_api_client
-from app.frontend.components.scheme_cards import render_citations, render_disclaimer_banner
+from app.frontend.components.layout import render_footer, render_page_header
+from app.frontend.components.scheme_cards import render_citations
 
-st.title("Ask SchemeSaathi", icon=":material/forum:")
-st.caption("Evidence-grounded Q&A assistant backed by Sentence Transformers, FAISS, and Gemini API.")
-render_disclaimer_banner()
+render_page_header(
+    "STEP 02 · DOCUMENT-GROUNDED Q&A",
+    "Ask SchemeSaathi",
+    "Ask questions in English or Hindi. Answers are synthesized strictly from retrieved official PDFs with page citations.",
+)
 
 client = get_api_client()
 
@@ -21,8 +24,8 @@ except BackendAPIError as exc:
 
 if health and not health.get("gemini_configured"):
     st.warning(
-        "GEMINI_API_KEY is not configured on the backend. Semantic document retrieval still runs and "
-        "shows genuine official citations, while AI answer synthesis is paused until a key is added to `.env`.",
+        "GEMINI_API_KEY is not configured on the backend. Semantic retrieval still returns official PDF "
+        "passages and citations, while AI synthesis is paused until a key is configured.",
         icon=":material/key_off:",
     )
 
@@ -67,10 +70,10 @@ for msg in st.session_state["chat_messages"]:
             render_citations(msg["citations"])
 
 SUGGESTIONS = {
-    ":material/help: What is the income limit for PM-USP CSSS?": "What is the annual parental income limit and eligibility for PM-USP CSSS?",
-    ":material/school: Ambedkar DBT Voucher benefits?": "Who can apply for Rajasthan Ambedkar DBT Voucher Yojana and what financial assistance is provided?",
+    ":material/help: Income limit for PM-USP CSSS?": "What is the annual parental income limit and eligibility for PM-USP CSSS?",
+    ":material/school: Rajasthan Swami Vivekananda Scholarship (SVS)?": "What are the E1, E2, E3 income categories and benefits in Swami Vivekananda Scholarship SVS?",
     ":material/folder_open: Documents for AICTE Pragati?": "What documents are required for the AICTE Pragati Scholarship for Girl Students?",
-    ":material/translate: अनुप्रति कोचिंग योजना क्या है?": "मुख्यमंत्री अनुप्रति कोचिंग योजना के लिए पात्रता और लाभ क्या हैं?",
+    ":material/translate: बीड़ी/सिने/खदान कामगार छात्रवृत्ति पात्रता?": "बीड़ी, सिने और खदान कामगारों के बच्चों को छात्रवृत्ति के लिए कौन से दस्तावेज और सेवा अवधि आवश्यक हैं?",
 }
 
 queued_prompt: str | None = None
@@ -96,7 +99,7 @@ if prompt:
         st.markdown(prompt)
 
     with st.chat_message("assistant"):
-        with st.status("Searching official scheme documents...", type="compact") as status:
+        with st.status("Searching official scheme PDFs...", type="compact") as status:
             try:
                 resp = client.ask_assistant(
                     question=prompt,
@@ -126,3 +129,5 @@ if prompt:
     )
     if queued_prompt:
         st.rerun()
+
+render_footer()

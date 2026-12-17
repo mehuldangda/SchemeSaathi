@@ -1,31 +1,45 @@
-# Deterministic Eligibility Engine
+# Deterministic Rule-Based Eligibility Engine
 
-## 1. Why Eligibility Must Be Rule-Based (Not LLM-Based)
-Government scheme eligibility involves strict numeric thresholds (e.g., `annual_family_income <= 450000`, `disability_percentage >= 40`, `age < 30`) and legal conditions. LLMs are probabilistic text generators—they can misread comparisons, treat missing fields as satisfied, or give inconsistent answers across runs.
+## 1. Why Eligibility Evaluation Cannot Be Left to an LLM
 
-In SchemeSaathi, `app/backend/services/eligibility_engine.py` has **zero imports** from LangChain or Gemini.
+Government scholarships and welfare schemes enforce non-negotiable numeric cutoffs (for instance, parental income `<= ₹4,50,000`, `<= ₹2,50,000`, or `<= ₹8,00,000`; disability percentage `>= 40%`; minimum Class 12 marks `>= 80%`) and compound category clauses. Probabilistic language models can miscompare thresholds, assume missing details pass, or give non-reproducible verdicts across identical runs.
 
-## 2. How Rules Are Represented
-Rules are validated by Pydantic models in `app/backend/schemas/scheme.py` and stored as JSON inside SQLite (`schemes.eligibility_rules_json`):
+`app/backend/services/eligibility_engine.py` has **zero LLM imports** and evaluates structured rules deterministically in pure Python.
 
-- **`LeafRule`**: Checks one `UserProfile` field with an explicit operator (`equals`, `not_equals`, `in`, `not_in`, `greater_than`, `greater_than_or_equal`, `less_than`, `less_than_or_equal`, `between`), `mandatory` flag, `verified` flag, plain-language description, and `source_reference` (e.g., `"CSSS Guidelines p.2"`).
-- **`RuleGroup`**: Combines child `LeafRule` or nested `RuleGroup` nodes using `ALL` (logical AND) or `ANY` (logical OR). For example, `central-free-coaching-sc-obc-pmcares` uses `ANY` to express: *(SC/OBC with income <= Rs. 8 lakh) OR (PM CARES Children beneficiary)*.
+## 2. Rule Schema (`app/backend/schemas/scheme.py`)
 
-No `eval()` or dynamic Python execution is ever used.
+Rules are validated at load and seed time via Pydantic v2 models and stored as JSON in SQLite (`schemes.eligibility_rules_json`):
 
-## 3. Condition-Level Evaluation: `PASS`, `FAIL`, `UNKNOWN`
-For each rule node:
-1. If `verified == False` -> **`UNKNOWN`** (unverified official criteria never pass or fail).
-2. If the user left the field blank or selected `"Prefer not to say"` (`None`) -> **`UNKNOWN`**. Missing data **never** silently passes.
-3. Otherwise, `_compare_values()` runs the deterministic operator and returns **`PASS`** or **`FAIL`**.
+- **`LeafRule`**: Evaluates a single `UserProfile` attribute using one of 9 explicit operators—never `eval()` or arbitrary code strings:
+  `equals`, `not_equals`, `in`, `not_in`, `greater_than`, `greater_than_or_equal`, `less_than`, `less_than_or_equal`, `between`
+- **`RuleGroup`**: Recursively combines child `LeafRule` or `RuleGroup` nodes under:
+  - `ALL` (logical AND — every child must satisfy)
+  - `ANY` (logical OR — at least one child satisfies)
+  For example, `central-free-coaching-sc-obc-pmcares` uses an `ANY` group combining *(SC or OBC with family income `<= ₹8,00,000`)* OR *(PM CARES Children beneficiary)*.
 
-For `RuleGroup`:
-- **`ALL`**: `FAIL` if any child fails; else `UNKNOWN` if any child is unknown; else `PASS`.
-- **`ANY`**: `PASS` if any child passes; else `UNKNOWN` if any child is unknown; else `FAIL`.
+Every rule carries `mandatory`, `verified`, `label`, `description`, and `source_reference` (e.g., `"CSSS Guidelines p.2"`).
 
-## 4. Scheme-Level Outcomes
-`evaluate_scheme()` produces one of four exact outcomes:
+## 3. Condition Status: `PASS`, `FAIL`, `UNKNOWN`
+
+`_evaluate_leaf()` applies three strict rules:
+1. If `rule.verified == False` -> **`UNKNOWN`** (unverified rules never pass or fail).
+2. If `profile_dict.get(rule.field)` is `None` (unanswered or normalized from `"Prefer not to say"` / `"Not specified"`) -> **`UNKNOWN`**. Missing profile input **never** silently counts as passing.
+3. Otherwise `_compare_values()` runs the deterministic comparison -> **`PASS`** or **`FAIL`**.
+
+`_evaluate_node()` aggregates `RuleGroup` children cleanly:
+- **`ALL`**: any `FAIL` -> `FAIL`; else any `UNKNOWN` -> `UNKNOWN`; else `PASS`.
+- **`ANY`**: any `PASS` -> `PASS`; else any `UNKNOWN` -> `UNKNOWN`; else `FAIL`.
+
+## 4. Progressive Disclosure & Student Profile Synchronization
+
+`UserProfile` (`app/backend/schemas/profile.py`) keeps the UI compact using 5 core inputs (`age`, `state`, `annual_family_income`, `social_category`, `is_student`) plus conditional/optional fields (`gender`, `education_level`, `previous_exam_percentage`, `disability_status`, `disability_percentage`, `residence_type`, `is_minority`, `is_orphan_or_single_parent_child`, `is_pm_cares_child`, `is_ward_of_armed_forces_or_paramilitary`, `is_ward_of_beedi_cine_mine_worker`). A Pydantic `model_validator` (`sync_student_status`) automatically sets `education_status` from `is_student` when `education_status` is unset (`True -> "Enrolled / Studying"`, `False -> "Not Enrolled"`).
+
+## 5. Scheme-Level Outcomes
+
+`evaluate_scheme()` assigns exactly one of four outcomes:
 1. **`Eligible based on available criteria`**: `verification_status == "verified"`, zero mandatory `FAIL`s, and zero mandatory `UNKNOWN`s.
-2. **`Potentially eligible / More information needed`**: Zero mandatory `FAIL`s, at least some criteria pass (or scheme is `partially_verified`), and one or more mandatory criteria are `UNKNOWN`.
-3. **`Not eligible based on stated criteria`**: At least one verified mandatory criterion evaluates to `FAIL`.
-4. **`Unable to determine`**: The scheme is marked `unverified`, has no rules, all mandatory rules are unverified, or insufficient profile fields were provided to evaluate any mandatory rule.
+2. **`Potentially eligible / More information needed`**: Zero mandatory `FAIL`s, with one or more mandatory `UNKNOWN`s (when at least one condition passed, or scheme is `partially_verified`).
+3. **`Not eligible based on stated criteria`**: One or more verified mandatory criteria evaluated to `FAIL`.
+4. **`Unable to determine`**: Scheme is `unverified`, has no rules, all mandatory rules are unverified, or insufficient user data was supplied to decide any condition (`passed_count == 0` and `failed_count == 0`).
+
+All responses explicitly state that results are preliminary and informational only.

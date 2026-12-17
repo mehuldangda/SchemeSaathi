@@ -29,9 +29,9 @@ class _DeterministicEmbedder:
         "aicte",
         "saksham",
         "disability",
-        "ambedkar",
-        "dbt",
-        "rent",
+        "vivekananda",
+        "merit",
+        "nirf",
         "rajasthan",
     ]
 
@@ -86,18 +86,18 @@ def _build_temp_vector_store(tmp_path: Path) -> Path:
         },
         {
             "chunk_id": "c3",
-            "text": "Ambedkar DBT Voucher Yojana in Rajasthan requires a valid rent agreement for boys studying away from home.",
-            "scheme_id": "raj-ambedkar-dbt-voucher",
-            "scheme_name": "Ambedkar DBT Voucher Yojana",
+            "text": "Swami Vivekananda Scholarship in Rajasthan funds merit students in NIRF Top-50 institutions.",
+            "scheme_id": "raj-swami-vivekananda-scholarship",
+            "scheme_name": "Swami Vivekananda Scholarship (SVS)",
             "government_level": "State",
-            "source_document": "Ambedkar DBT Manual 2024",
-            "source_type": "PDF",
-            "official_source_url": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202402151518206193.pdf",
-            "page_number": 2,
-            "section": "Prerequisites",
-            "department": "SJED Rajasthan",
+            "source_document": "SVS FAQs 2026-27",
+            "source_type": "FAQ",
+            "official_source_url": "https://hte.rajasthan.gov.in/Website/DepartmentOfCollegeEducation/Images/3b11c0d3-d172-42b6-b101-c579562b4a03.pdf",
+            "page_number": 1,
+            "section": "Eligibility",
+            "department": "Dept of College Education, Rajasthan",
             "state": "Rajasthan",
-            "document_date": "2024-02-15",
+            "document_date": "2026",
         },
     ]
     embedder = _DeterministicEmbedder()
@@ -125,9 +125,9 @@ def test_faiss_save_load_and_filtered_retrieval(tmp_path: Path) -> None:
     assert res[0].scheme_id == "central-pm-usp-csss"
     assert res[0].page_number == 2
 
-    state_res = retriever.search("rent dbt rajasthan", top_k=2, government_level="State")
+    state_res = retriever.search("vivekananda nirf rajasthan", top_k=2, government_level="State")
     assert len(state_res) == 1
-    assert state_res[0].scheme_id == "raj-ambedkar-dbt-voucher"
+    assert state_res[0].scheme_id == "raj-swami-vivekananda-scholarship"
 
 
 def test_rag_unrelated_query_and_missing_api_key(tmp_path: Path) -> None:

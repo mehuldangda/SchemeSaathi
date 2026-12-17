@@ -19,13 +19,13 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    """Initialize SQLite schema, seed manifest if empty, and warm FAISS index metadata."""
+    """Initialize SQLite schema, sync active verified manifest, and warm FAISS metadata."""
     settings = get_settings()
     db_path = settings.resolve_path(settings.sqlite_db_path)
     init_db(db_path)
     manifest_path = settings.resolve_path(settings.metadata_manifest_path)
     if manifest_path.exists():
-        seed_database(manifest_path=manifest_path, db_path=db_path, reset=False)
+        seed_database(manifest_path=manifest_path, db_path=db_path, reset=True)
     try:
         get_retrieval_service().load()
     except Exception as exc:
@@ -34,6 +34,7 @@ async def lifespan(_app: FastAPI):
 
 
 def create_app() -> FastAPI:
+    settings = get_settings()
     app = FastAPI(
         title="SchemeSaathi API",
         description=(
@@ -46,7 +47,7 @@ def create_app() -> FastAPI:
 
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=["http://localhost:8501", "http://127.0.0.1:8501"],
+        allow_origins=settings.get_cors_origins(),
         allow_credentials=False,
         allow_methods=["GET", "POST"],
         allow_headers=["Content-Type"],

@@ -2,14 +2,18 @@
 
 from __future__ import annotations
 
-import pandas as pd
+import html
+
 import streamlit as st
 
 from app.frontend.api_client import BackendAPIError, get_api_client
-from app.frontend.components.scheme_cards import render_disclaimer_banner
+from app.frontend.components.layout import render_footer, render_page_header
 
-st.title("Compare schemes", icon=":material/compare_arrows:")
-render_disclaimer_banner()
+render_page_header(
+    "STEP 03 · SIDE-BY-SIDE COMPARISON",
+    "Compare schemes",
+    "Select 2 to 4 verified schemes to compare benefits, eligibility conditions, required documents, and application steps.",
+)
 
 client = get_api_client()
 
@@ -21,6 +25,7 @@ except BackendAPIError as exc:
 
 if len(schemes) < 2:
     st.info("At least two schemes must be loaded in the backend to compare.")
+    render_footer()
     st.stop()
 
 id_to_name = {s["scheme_id"]: f"{s['scheme_name']} ({s['government_level']})" for s in schemes}
@@ -36,64 +41,82 @@ selected_ids = st.multiselect(
 
 if len(selected_ids) < 2:
     st.info("Select at least 2 schemes above to generate a side-by-side comparison.")
+    render_footer()
     st.stop()
 
 try:
     comparison = client.compare_schemes(selected_ids)
 except BackendAPIError as exc:
     st.error(str(exc), icon=":material/error:")
+    render_footer()
     st.stop()
 
 compared = comparison.get("schemes", [])
 st.caption(comparison.get("disclaimer", ""))
 
-rows = {
-    "Field": [
-        "Government level",
-        "State / scope",
-        "Category",
-        "Department",
-        "Verification status",
-        "Purpose",
-        "Benefits",
+field_labels = [
+    ("Government level", lambda s: s["government_level"]),
+    ("State / scope", lambda s: s["state"]),
+    ("Category", lambda s: s["scheme_category"]),
+    ("Department", lambda s: s["responsible_department"]),
+    ("Last verified", lambda s: s["date_last_verified"]),
+    ("Purpose", lambda s: s["short_purpose"]),
+    ("Benefits", lambda s: s["benefits_summary"]),
+    (
         "Key eligibility conditions",
+        lambda s: " • ".join(s.get("eligibility_summary", [])) or "Refer to official portal",
+    ),
+    (
         "Required documents",
+        lambda s: ", ".join(
+            d["name"] + (" (Conditional)" if d["requirement_type"] == "conditional" else "")
+            for d in s.get("documents_checklist", [])
+            if d["requirement_type"] != "unconfirmed"
+        )
+        or "Not specified in available source",
+    ),
+    (
         "Application process",
+        lambda s: " -> ".join(s.get("application_steps", [])) or "Refer to official portal",
+    ),
+    (
         "Deadlines (if verified)",
-        "Official source URL",
-    ]
-}
+        lambda s: s.get("deadlines_text") or "Not confirmed in indexed guidelines",
+    ),
+]
 
-for sch in compared:
-    req_docs = [
-        d["name"] + (" (Conditional)" if d["requirement_type"] == "conditional" else "")
-        for d in sch.get("documents_checklist", [])
-        if d["requirement_type"] != "unconfirmed"
-    ]
-    rows[sch["scheme_name"]] = [
-        sch["government_level"],
-        sch["state"],
-        sch["scheme_category"],
-        sch["responsible_department"],
-        sch["verification_status"],
-        sch["short_purpose"],
-        sch["benefits_summary"],
-        " | ".join(sch.get("eligibility_summary", [])) or "Refer to official portal",
-        ", ".join(req_docs) or "Not specified in available source",
-        " -> ".join(sch.get("application_steps", [])) or "Refer to official portal",
-        sch.get("deadlines_text") or "Not confirmed in indexed guidelines",
-        sch["official_source_url"],
-    ]
+header_cells = "<th>Field</th>" + "".join(
+    f"<th>{html.escape(sch['scheme_name'])}</th>" for sch in compared
+)
 
-df = pd.DataFrame(rows)
-st.dataframe(df, hide_index=True, width="stretch")
+body_rows = []
+for label, getter in field_labels:
+    tds = "".join(f"<td>{html.escape(str(getter(sch)))}</td>" for sch in compared)
+    body_rows.append(f"<tr><td class='ss-field-col'>{html.escape(label)}</td>{tds}</tr>")
+
+url_tds = "".join(
+    f"<td><a href='{html.escape(sch['official_source_url'])}' target='_blank' rel='noopener noreferrer'>Official source</a></td>"
+    for sch in compared
+)
+body_rows.append(f"<tr><td class='ss-field-col'>Official source URL</td>{url_tds}</tr>")
+
+st.html(
+    "<div class='ss-table-wrap'>"
+    "<table class='ss-table'>"
+    f"<thead><tr>{header_cells}</tr></thead>"
+    f"<tbody>{''.join(body_rows)}</tbody>"
+    "</table></div>"
+)
 
 cols = st.columns(len(compared))
 for col, sch in zip(cols, compared):
     with col:
-        with st.container(border=True):
+        with st.container(border=True, height="stretch"):
             st.markdown(f"**{sch['scheme_name']}**")
-            st.link_button("Official source", sch["official_source_url"], icon=":material/open_in_new:")
-            if st.button("Open full details", key=f"cmp_det_{sch['scheme_id']}"):
-                st.session_state["selected_scheme_id"] = sch["scheme_id"]
-                st.switch_page("app_pages/scheme_details.py")
+            with st.container(horizontal=True, wrap=True):
+                st.link_button("Official PDF", sch["official_source_url"], icon=":material/open_in_new:")
+                if st.button("View checklist", key=f"cmp_det_{sch['scheme_id']}", icon=":material/description:"):
+                    st.session_state["selected_scheme_id"] = sch["scheme_id"]
+                    st.switch_page("app_pages/find_schemes.py")
+
+render_footer()

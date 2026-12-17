@@ -1,4 +1,4 @@
-"""End-to-end document ingestion script: extract -> clean -> chunk -> embed -> FAISS index."""
+"""End-to-end PDF document ingestion script: extract -> clean -> chunk -> embed -> FAISS index."""
 
 from __future__ import annotations
 
@@ -13,7 +13,6 @@ import faiss
 from app.backend.config import PROJECT_ROOT, get_settings
 from app.ingestion.chunking import chunk_segments
 from app.ingestion.embeddings import get_embedding_model
-from app.ingestion.extractors.html_extractor import extract_html_sections
 from app.ingestion.extractors.pdf_extractor import extract_pdf_pages
 
 logger = logging.getLogger(__name__)
@@ -26,7 +25,7 @@ def build_vector_index(
     chunk_size: int | None = None,
     chunk_overlap: int | None = None,
 ) -> dict[str, Any]:
-    """Ingest all verified official documents from the manifest and persist FAISS + metadata."""
+    """Ingest verified official PDFs from the manifest and persist FAISS + chunk metadata."""
     settings = get_settings()
     manifest_file = settings.resolve_path(manifest_path or settings.metadata_manifest_path)
     out_dir = settings.resolve_path(vector_store_dir or settings.vector_store_dir)
@@ -40,7 +39,9 @@ def build_vector_index(
         raise FileNotFoundError(f"Scheme manifest not found: {manifest_file}")
 
     manifest_data = json.loads(manifest_file.read_text(encoding="utf-8"))
-    schemes = manifest_data.get("schemes", [])
+    schemes = [
+        s for s in manifest_data.get("schemes", []) if s.get("verification_status") == "verified"
+    ]
 
     all_chunks: list[dict[str, Any]] = []
     doc_diagnostics: list[dict[str, Any]] = []
@@ -66,21 +67,18 @@ def build_vector_index(
                 )
                 continue
 
-            source_type = doc_meta["source_type"]
-            if doc_path.suffix.lower() == ".pdf":
-                segments, diag = extract_pdf_pages(doc_path)
-            else:
-                segments, diag = extract_html_sections(
-                    doc_path, default_section=doc_meta.get("source_document_name", scheme_name)
-                )
+            if doc_path.suffix.lower() != ".pdf":
+                logger.warning("Skipping non-PDF file in active corpus: %s", doc_path)
+                continue
 
+            segments, diag = extract_pdf_pages(doc_path)
             base_metadata = {
                 "document_id": doc_meta["document_id"],
                 "scheme_id": scheme_id,
                 "scheme_name": scheme_name,
                 "government_level": gov_level,
                 "source_document": doc_meta["source_document_name"],
-                "source_type": source_type,
+                "source_type": doc_meta["source_type"],
                 "official_source_url": doc_meta["official_source_url"],
                 "department": department,
                 "state": state,
@@ -102,7 +100,7 @@ def build_vector_index(
             doc_diagnostics.append(diag)
 
     if not all_chunks:
-        raise RuntimeError("No text chunks were extracted from any official document in the manifest.")
+        raise RuntimeError("No text chunks were extracted from any official PDF in the manifest.")
 
     embedder = get_embedding_model(model_name)
     texts_to_embed = [
@@ -129,6 +127,7 @@ def build_vector_index(
         "chunk_size": c_size,
         "chunk_overlap": c_overlap,
         "total_schemes_in_manifest": len(schemes),
+        "total_documents_processed": len(doc_diagnostics),
         "total_chunks": len(all_chunks),
         "documents": doc_diagnostics,
     }
@@ -141,5 +140,6 @@ if __name__ == "__main__":
     summary = build_vector_index()
     print(
         f"Built FAISS index with {summary['total_chunks']} chunks across "
-        f"{summary['total_schemes_in_manifest']} schemes (dim={summary['dimension']})."
+        f"{summary['total_schemes_in_manifest']} verified schemes "
+        f"({summary['total_documents_processed']} PDFs, dim={summary['dimension']})."
     )

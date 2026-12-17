@@ -7,7 +7,6 @@ python-dotenv==1.2.4
 
 # Frontend
 streamlit==1.68.0
-altair==6.4.0
 
 # RAG, Embeddings & Vector Search
 langchain==1.7.0
@@ -20,8 +19,6 @@ faiss-cpu==1.16.1
 
 # Document Processing & Data
 pymupdf==2.2
-beautifulsoup4==4.15.0
-lxml==6.2.1
 requests==2.34.2
 pandas==3.1.2
 

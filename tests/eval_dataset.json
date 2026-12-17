@@ -43,8 +43,8 @@
   },
   {
     "id": "eval_08",
-    "question": "अम्बेडकर डीबीटी वाउचर योजना में आवेदन के लिए कौन-कौन से दस्तावेज आवश्यक हैं?",
-    "expected_scheme_ids": ["raj-ambedkar-dbt-voucher"],
+    "question": "बीड़ी, सिने और खदान कामगारों के बच्चों को छात्रवृत्ति के लिए कौन से दस्तावेज और सेवा अवधि आवश्यक हैं?",
+    "expected_scheme_ids": ["central-labour-beedi-cine-postmatric"],
     "language": "hi"
   },
   {

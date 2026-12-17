@@ -277,3 +277,48 @@ def test_evaluate_all_schemes_ordering() -> None:
         ),
     )
     assert [r.scheme_id for r in results] == ["s1", "s2"]
+
+
+def test_student_sync_and_worker_ward_rule() -> None:
+    p_student = UserProfile(is_student=True, residence_type="Not specified")
+    assert p_student.education_status == "Enrolled / Studying"
+    assert p_student.residence_type is None
+
+    p_non_student = UserProfile(is_student=False)
+    assert p_non_student.education_status == "Not Enrolled"
+
+    worker_scheme = _make_scheme(
+        eligibility_rules=[
+            LeafRule(
+                field="annual_family_income",
+                operator="less_than_or_equal",
+                value=120000,
+                label="Income limit",
+                description="Income <= 1.2 lakh",
+                source_reference="Guidelines p.1",
+                verified=True,
+            ),
+            LeafRule(
+                field="is_ward_of_beedi_cine_mine_worker",
+                operator="equals",
+                value=True,
+                label="Worker ward check",
+                description="Must be ward of registered Beedi/Cine/Mine worker",
+                source_reference="Guidelines p.1",
+                verified=True,
+            ),
+        ]
+    )
+    assert evaluate_scheme(
+        worker_scheme,
+        UserProfile(annual_family_income=90000, is_ward_of_beedi_cine_mine_worker=True),
+    ).outcome == "Eligible based on available criteria"
+    assert evaluate_scheme(
+        worker_scheme,
+        UserProfile(annual_family_income=90000, is_ward_of_beedi_cine_mine_worker=False),
+    ).outcome == "Not eligible based on stated criteria"
+    assert evaluate_scheme(
+        worker_scheme,
+        UserProfile(annual_family_income=90000),
+    ).outcome == "Potentially eligible / More information needed"
+    assert evaluate_scheme(worker_scheme, UserProfile()).outcome == "Unable to determine"

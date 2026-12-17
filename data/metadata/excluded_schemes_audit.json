@@ -1,0 +1,58 @@
+{
+  "audit_date": "2026-12-17",
+  "policy": "Only schemes backed by accessible, text-extractable official government PDFs with verifiable eligibility rules are retained in the active SchemeSaathi corpus. Image-only scanned PDFs (0 extractable text via PyMuPDF without OCR) and ASP.NET navigation-only HTML pages are archived rather than guessed or scraped from unofficial sources.",
+  "excluded_schemes": [
+    {
+      "scheme_id": "raj-ambedkar-dbt-voucher",
+      "scheme_name": "Dr. Bhimrao Ambedkar DBT Voucher Yojana (Rajasthan)",
+      "responsible_department": "Social Justice & Empowerment Department (SJED), Govt. of Rajasthan",
+      "official_source_url": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202107061604065219.pdf",
+      "verification_status": "partially_verified",
+      "reason_for_exclusion": "Official 2021 guidelines PDF is an image-only scan (0 extractable characters via PyMuPDF); the 2024 PDF is only an SSO UI login manual lacking category-wise income ceilings and full eligibility rules.",
+      "what_is_missing": "Machine-readable official category-wise income limits (SC/ST/MBC/OBC/EWS), monthly voucher amount, and district-headquarter government college rules.",
+      "archived_files": [
+        "data/archived_documents/raj_ambedkar_dbt_guidelines_2021_scanned.pdf",
+        "data/archived_documents/raj_ambedkar_dbt_manual_2024.pdf"
+      ]
+    },
+    {
+      "scheme_id": "raj-mukhyamantri-anuprati-coaching",
+      "scheme_name": "Mukhyamantri Anuprati Coaching Yojana (Rajasthan)",
+      "responsible_department": "Social Justice & Empowerment Department (SJED), Govt. of Rajasthan",
+      "official_source_url": "https://sje.rajasthan.gov.in/Default.aspx?PageID=86",
+      "verification_status": "unverified",
+      "reason_for_exclusion": "Official 2021 guidelines PDF (202107061215060698.pdf) is an 11-page image-only scan (0 extractable characters), and SJE PageID=86/173 HTML pages contain only navigation links without inline criteria text.",
+      "what_is_missing": "Text-extractable official rules covering exam-wise marks percentages, income thresholds, and revised seat allocations.",
+      "archived_files": [
+        "data/archived_documents/raj_anuprati_coaching_2021_scanned.pdf",
+        "data/archived_documents/raj_anuprati_page86.html",
+        "data/archived_documents/raj_anuprati_revised_page173.html"
+      ]
+    },
+    {
+      "scheme_id": "raj-palanhar-yojana",
+      "scheme_name": "Mukhyamantri Palanhar Yojana (Rajasthan)",
+      "responsible_department": "Social Justice & Empowerment Department (SJED), Govt. of Rajasthan",
+      "official_source_url": "https://sje.rajasthan.gov.in/Default.aspx?PageID=349",
+      "verification_status": "unverified",
+      "reason_for_exclusion": "Official 2023 amount-revision order PDF (202308212258132944.pdf) is a 3-page image-only scan (0 extractable characters), and SJE PageID=349 HTML only links to circulars.",
+      "what_is_missing": "Text-extractable official rules for guardian income cap, age-tier monthly grant slabs, and eligible child/guardian categories.",
+      "archived_files": [
+        "data/archived_documents/raj_palanhar_order_2023_scanned.pdf",
+        "data/archived_documents/raj_palanhar_page349.html"
+      ]
+    }
+  ],
+  "excluded_source_files_from_active_schemes": [
+    {
+      "document_id": "doc_nmmss_f",
+      "scheme_id": "central-nmmss",
+      "source_document_name": "NMMSS Official FAQs",
+      "official_source_url": "https://scholarships.gov.in/public/FAQ/NMSSS_FAQ.pdf",
+      "reason_for_exclusion": "10-page image-only scanned PDF (0 extractable characters via PyMuPDF). Scheme remains active and fully verified via central_nmmss_guidelines.pdf (8 extracted pages, 26 chunks).",
+      "archived_files": [
+        "data/archived_documents/central_nmmss_faq.pdf"
+      ]
+    }
+  ]
+}

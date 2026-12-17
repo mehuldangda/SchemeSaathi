@@ -8,7 +8,19 @@ from typing import Any, Optional
 import httpx
 import streamlit as st
 
-DEFAULT_BACKEND_URL = os.getenv("BACKEND_URL", "http://127.0.0.1:8000").rstrip("/")
+
+def resolve_backend_url() -> str:
+    """Resolve BACKEND_URL from env vars first, then Streamlit secrets, defaulting to local API."""
+    env_url = (os.getenv("BACKEND_URL") or "").strip()
+    if env_url:
+        return env_url.rstrip("/")
+    try:
+        secret_url = str(st.secrets.get("BACKEND_URL", "")).strip()
+        if secret_url:
+            return secret_url.rstrip("/")
+    except Exception:
+        pass
+    return "http://127.0.0.1:8000"
 
 
 class BackendAPIError(RuntimeError):
@@ -18,8 +30,8 @@ class BackendAPIError(RuntimeError):
 class SchemeSaathiClient:
     """Thin REST client wrapping SchemeSaathi FastAPI endpoints."""
 
-    def __init__(self, base_url: str = DEFAULT_BACKEND_URL, timeout: float = 30.0) -> None:
-        self.base_url = base_url.rstrip("/")
+    def __init__(self, base_url: Optional[str] = None, timeout: float = 30.0) -> None:
+        self.base_url = (base_url or resolve_backend_url()).rstrip("/")
         self.timeout = timeout
 
     def _request(self, method: str, path: str, **kwargs: Any) -> Any:

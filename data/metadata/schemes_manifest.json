@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "last_verified": "2026-12-17",
-  "total_schemes": 22,
+  "total_schemes": 19,
   "schemes": [
     {
       "scheme_id": "central-pm-usp-csss",
@@ -255,19 +255,6 @@
           "publication_or_revision_date": "2022-03",
           "date_last_verified": "2026-12-17",
           "academic_year_or_period": "2021-22 to 2025-26",
-          "verification_status": "verified",
-          "source_notes": ""
-        },
-        {
-          "document_id": "doc_nmmss_f",
-          "scheme_id": "central-nmmss",
-          "source_document_name": "NMMSS Official FAQs",
-          "source_type": "FAQ",
-          "official_source_url": "https://scholarships.gov.in/public/FAQ/NMSSS_FAQ.pdf",
-          "local_file_path": "data/raw_documents/central_nmmss_faq.pdf",
-          "publication_or_revision_date": "2023",
-          "date_last_verified": "2026-12-17",
-          "academic_year_or_period": "Ongoing",
           "verification_status": "verified",
           "source_notes": ""
         }
@@ -2021,7 +2008,7 @@
       "benefits_summary": "Rs. 1,000 (Class I–IV), Rs. 1,500 (V–VIII), Rs. 2,000 (IX–X), Rs. 3,000 (XI–XII), Rs. 6,000 (ITI/Polytechnic/Degree), Rs. 25,000 (Professional courses) per annum.",
       "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/Labour_Ministry_Guidelines_of_scholarhsips schemes.pdf",
       "application_portal_url": "https://scholarships.gov.in/",
-      "verification_status": "partially_verified",
+      "verification_status": "verified",
       "date_last_verified": "2026-12-17",
       "academic_year_or_period": "NSP 2026-27 cycle open 01-06-2026 to 31-12-2026",
       "deadlines_text": "NSP 2026-27 student application open 01-06-2026 to 31-12-2026.",
@@ -2064,14 +2051,14 @@
       "eligibility_rules": [
         {
           "type": "rule",
-          "field": "occupation",
+          "field": "is_ward_of_beedi_cine_mine_worker",
           "operator": "equals",
-          "value": "Worker (Beedi/Cine/Mine/Unorganised)",
+          "value": true,
           "mandatory": true,
-          "label": "Worker household eligibility (unverified parent link)",
-          "description": "Requires at least one parent to be a Beedi, Cine, IOMC, or LSDM worker with >= 6 months service; student profile occupation alone cannot confirm parent's worker card.",
+          "label": "Parent is a Beedi/Cine/IOMC/LSDM worker",
+          "description": "Requires at least one parent to be a Beedi, Cine, IOMC, or LSDM worker with >= 6 months service.",
           "source_reference": "Labour Ministry FAQ p.1",
-          "verified": false
+          "verified": true
         },
         {
           "type": "rule",
@@ -2124,7 +2111,7 @@
           "source_notes": ""
         }
       ],
-      "limitations_or_notes": "Parent's specific worker card (Beedi vs Cine vs manual Mine) determines exact wage rules and must be verified with Labour Welfare Commissioner."
+      "limitations_or_notes": "Parent's specific worker category (Beedi vs Cine vs manual Mine) determines exact wage exemptions and is verified by the Labour Welfare Commissioner."
     },
     {
       "scheme_id": "raj-swami-vivekananda-scholarship",
@@ -2552,319 +2539,6 @@
         }
       ],
       "limitations_or_notes": "Students admitted to the 252 Top Class institutes under MoTA's Top Class ST Scheme apply there instead of PMS."
-    },
-    {
-      "scheme_id": "raj-ambedkar-dbt-voucher",
-      "scheme_name": "Dr. Bhimrao Ambedkar DBT Voucher Yojana (Rajasthan)",
-      "scheme_category": "Hostel & Accommodation Support",
-      "government_level": "State",
-      "state": "Rajasthan",
-      "responsible_department": "Social Justice & Empowerment Department (SJED), Govt. of Rajasthan",
-      "short_purpose": "Accommodation voucher support for college students living away from home in rented rooms at district headquarters.",
-      "benefits_summary": "Monthly DBT accommodation voucher assistance (confirm current monthly rate and 10-month cap on SJE portal).",
-      "official_source_url": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202402151518206193.pdf",
-      "application_portal_url": "https://sso.rajasthan.gov.in/",
-      "verification_status": "partially_verified",
-      "date_last_verified": "2026-12-17",
-      "academic_year_or_period": "2024 User Manual verified; 2021 Guidelines PDF is image-only",
-      "deadlines_text": "Not specified in user manual; check sje.rajasthan.gov.in / sso.rajasthan.gov.in.",
-      "key_conditions_summary": [
-        "Rajasthan domicile",
-        "Male students only (per SJE Feb 2024 User Manual p.2: 'यह योजना केवल छात्र लड़कों के लिए है')",
-        "Regular UG/PG study with valid Rent Agreement & Jan Aadhaar updated income"
-      ],
-      "overview": "Provides DBT rental/accommodation vouchers for eligible students studying in regular government colleges away from their hometown. Prerequisites and SSO portal steps are verified from SJE's Feb 2024 User Manual PDF; exact category-wise income limits in the 2021 scanned guidelines PDF require departmental confirmation.",
-      "eligibility_summary": [
-        "Rajasthan domicile with Jan Aadhaar (with updated income) and caste certificate.",
-        "Regular study certificate in eligible college course and last year passing marksheet.",
-        "Valid Rent Agreement required (living away from home in rented accommodation).",
-        "Per SJE Feb 2024 User Manual (p.2), application is restricted to male students."
-      ],
-      "application_steps": [
-        "Log into Rajasthan SSO Portal (sso.rajasthan.gov.in) and open G2C -> SJMS SMS -> DBT Voucher Yojana.",
-        "Fetch student details via Jan Aadhaar number and create Applicant Profile.",
-        "Submit application with university/institute, course, admission date, and upload documents (domicile, caste, bonafide, rent agreement, marksheet)."
-      ],
-      "documents_checklist": [
-        {
-          "name": "Jan Aadhaar Number (with updated income details)",
-          "requirement_type": "officially_required",
-          "notes": "Verified from SJE Feb 2024 Manual p.2",
-          "source_reference": "Ambedkar DBT Manual 2024 p.2"
-        },
-        {
-          "name": "Rajasthan Domicile Certificate (अधिवास प्रमाणपत्र)",
-          "requirement_type": "officially_required",
-          "notes": "",
-          "source_reference": "Ambedkar DBT Manual 2024 p.2"
-        },
-        {
-          "name": "Caste Certificate (जाति प्रमाण पत्र)",
-          "requirement_type": "officially_required",
-          "notes": "",
-          "source_reference": "Ambedkar DBT Manual 2024 p.2"
-        },
-        {
-          "name": "Regular Study Certificate & Last Year Passing Marksheet",
-          "requirement_type": "officially_required",
-          "notes": "",
-          "source_reference": "Ambedkar DBT Manual 2024 p.2"
-        },
-        {
-          "name": "Rent Agreement",
-          "requirement_type": "officially_required",
-          "notes": "",
-          "source_reference": "Ambedkar DBT Manual 2024 p.2"
-        }
-      ],
-      "eligibility_rules": [
-        {
-          "type": "rule",
-          "field": "state",
-          "operator": "equals",
-          "value": "Rajasthan",
-          "mandatory": true,
-          "label": "Rajasthan domicile",
-          "description": "Requires Rajasthan Domicile Certificate and Jan Aadhaar.",
-          "source_reference": "Ambedkar DBT Manual 2024 p.2",
-          "verified": true
-        },
-        {
-          "type": "rule",
-          "field": "gender",
-          "operator": "equals",
-          "value": "Male",
-          "mandatory": true,
-          "label": "Male students only",
-          "description": "Manual p.2 explicitly states: 'यह योजना केवल छात्र लड़कों के लिए है'.",
-          "source_reference": "Ambedkar DBT Manual 2024 p.2",
-          "verified": true
-        },
-        {
-          "type": "rule",
-          "field": "living_away_from_home_rented",
-          "operator": "equals",
-          "value": true,
-          "mandatory": true,
-          "label": "Living in rented accommodation",
-          "description": "Requires a valid Rent Agreement for rented accommodation.",
-          "source_reference": "Ambedkar DBT Manual 2024 p.2",
-          "verified": true
-        },
-        {
-          "type": "rule",
-          "field": "education_level",
-          "operator": "in",
-          "value": [
-            "Undergraduate / Technical Degree",
-            "Postgraduate"
-          ],
-          "mandatory": true,
-          "label": "Regular UG/PG study",
-          "description": "Requires regular study certificate in college degree/PG course.",
-          "source_reference": "Ambedkar DBT Manual 2024 p.2",
-          "verified": true
-        },
-        {
-          "type": "rule",
-          "field": "annual_family_income",
-          "operator": "less_than_or_equal",
-          "value": 250000,
-          "mandatory": true,
-          "label": "Category-wise income ceiling (unverified in text PDF)",
-          "description": "2021 official guidelines PDF is a scanned image without selectable text; category-specific income ceilings (SC/ST/MBC vs OBC vs EWS) cannot be machine-verified from the raw PDF.",
-          "source_reference": "Ambedkar DBT 2021 Guidelines (scanned PDF)",
-          "verified": false
-        }
-      ],
-      "source_documents": [
-        {
-          "document_id": "doc_amb_man",
-          "scheme_id": "raj-ambedkar-dbt-voucher",
-          "source_document_name": "Ambedkar DBT Voucher Yojana Student Login Manual (Feb 2024)",
-          "source_type": "PDF",
-          "official_source_url": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202402151518206193.pdf",
-          "local_file_path": "data/raw_documents/raj_ambedkar_dbt_manual_2024.pdf",
-          "publication_or_revision_date": "2024-02-15",
-          "date_last_verified": "2026-12-17",
-          "academic_year_or_period": "2023-24 onwards",
-          "verification_status": "verified",
-          "source_notes": ""
-        },
-        {
-          "document_id": "doc_amb_2021",
-          "scheme_id": "raj-ambedkar-dbt-voucher",
-          "source_document_name": "Ambedkar DBT Voucher Yojana Guidelines (2021 — Scanned Image PDF)",
-          "source_type": "PDF",
-          "official_source_url": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202107061604065219.pdf",
-          "local_file_path": "data/raw_documents/raj_ambedkar_dbt_guidelines_2021_scanned.pdf",
-          "publication_or_revision_date": "2021-07-06",
-          "date_last_verified": "2026-12-17",
-          "academic_year_or_period": "2021-22",
-          "verification_status": "partially_verified",
-          "source_notes": "Archived original PDF is an image-only scan (0 extractable text chars via PyMuPDF without OCR)."
-        }
-      ],
-      "limitations_or_notes": "Marked partially_verified because SJE's 2021 guidelines PDF is an image-only scan; confirm exact category-wise income limits and govt-college district-HQ rules on SJE portal."
-    },
-    {
-      "scheme_id": "raj-mukhyamantri-anuprati-coaching",
-      "scheme_name": "Mukhyamantri Anuprati Coaching Yojana (Rajasthan)",
-      "scheme_category": "Competitive Exam Coaching",
-      "government_level": "State",
-      "state": "Rajasthan",
-      "responsible_department": "Social Justice & Empowerment Department (SJED), Govt. of Rajasthan",
-      "short_purpose": "State-sponsored free coaching scheme for Rajasthan students preparing for UPSC, RPSC, JEE, NEET, CLAT, and other competitive exams.",
-      "benefits_summary": "Free coaching through empanelled institutes (verify current exam-wise seat count and incentive rules on SJE Rajasthan portal).",
-      "official_source_url": "https://sje.rajasthan.gov.in/Default.aspx?PageID=86",
-      "application_portal_url": "https://sso.rajasthan.gov.in/",
-      "verification_status": "unverified",
-      "date_last_verified": "2026-12-17",
-      "academic_year_or_period": "Official guidelines PDF (2021) is scanned image-only",
-      "deadlines_text": "Not verified in machine-readable official sources; check sje.rajasthan.gov.in.",
-      "key_conditions_summary": [
-        "Official SJE guidelines PDF is a scanned image without selectable text",
-        "Revised exam-wise marks & income thresholds must be confirmed on SJE portal"
-      ],
-      "overview": "Implemented by SJED Rajasthan for meritorious students from disadvantaged categories. Archived official SJE PDF (`202107061215060698.pdf`) is a scanned image-only document and SJE portal pages host circular links without inline criteria text, so definitive machine evaluation is intentionally withheld.",
-      "eligibility_summary": [
-        "Detailed current rules cannot be automatically verified from the downloaded official files because SJE's guidelines PDF is an image-only scan.",
-        "Verify latest revised rules (PageID=173 / 195 / 222) directly on sje.rajasthan.gov.in."
-      ],
-      "application_steps": [
-        "Check latest notification on sje.rajasthan.gov.in (PageID=86 / 173).",
-        "Apply via Rajasthan SSO Portal (sso.rajasthan.gov.in) -> SJMS SMS -> CM Anuprati Coaching."
-      ],
-      "documents_checklist": [
-        {
-          "name": "Rajasthan Domicile, Jan Aadhaar & Category/Income Certificates",
-          "requirement_type": "unconfirmed",
-          "notes": "Verify exact checklist in latest SJE Anuprati circular",
-          "source_reference": "SJE PageID=86 / 173"
-        },
-        {
-          "name": "Class 10 / 12 / Graduation Marksheet",
-          "requirement_type": "unconfirmed",
-          "notes": "Required marks % vary by target competitive exam",
-          "source_reference": "SJE PageID=86"
-        }
-      ],
-      "eligibility_rules": [],
-      "source_documents": [
-        {
-          "document_id": "doc_anu_pdf",
-          "scheme_id": "raj-mukhyamantri-anuprati-coaching",
-          "source_document_name": "Mukhyamantri Anuprati Coaching Guidelines (2021 — Scanned PDF)",
-          "source_type": "PDF",
-          "official_source_url": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202107061215060698.pdf",
-          "local_file_path": "data/raw_documents/raj_anuprati_coaching_2021_scanned.pdf",
-          "publication_or_revision_date": "2021-07-06",
-          "date_last_verified": "2026-12-17",
-          "academic_year_or_period": null,
-          "verification_status": "unverified",
-          "source_notes": "Image-only scanned PDF (0 extractable text chars via PyMuPDF)."
-        },
-        {
-          "document_id": "doc_anu_86",
-          "scheme_id": "raj-mukhyamantri-anuprati-coaching",
-          "source_document_name": "SJE Anuprati Scheme Portal Page (PageID=86)",
-          "source_type": "HTML",
-          "official_source_url": "https://sje.rajasthan.gov.in/Default.aspx?PageID=86",
-          "local_file_path": "data/raw_documents/raj_anuprati_page86.html",
-          "publication_or_revision_date": null,
-          "date_last_verified": "2026-12-17",
-          "academic_year_or_period": null,
-          "verification_status": "unverified",
-          "source_notes": ""
-        },
-        {
-          "document_id": "doc_anu_173",
-          "scheme_id": "raj-mukhyamantri-anuprati-coaching",
-          "source_document_name": "SJE Anuprati Revised Rules Page (PageID=173)",
-          "source_type": "HTML",
-          "official_source_url": "https://sje.rajasthan.gov.in/Default.aspx?PageID=173",
-          "local_file_path": "data/raw_documents/raj_anuprati_revised_page173.html",
-          "publication_or_revision_date": null,
-          "date_last_verified": "2026-12-17",
-          "academic_year_or_period": null,
-          "verification_status": "unverified",
-          "source_notes": ""
-        }
-      ],
-      "limitations_or_notes": "Intentionally marked 'unverified' so SchemeSaathi never guesses income thresholds or exam-specific marks cutoffs from unofficial blogs."
-    },
-    {
-      "scheme_id": "raj-palanhar-yojana",
-      "scheme_name": "Mukhyamantri Palanhar Yojana (Rajasthan)",
-      "scheme_category": "Child & Family Welfare",
-      "government_level": "State",
-      "state": "Rajasthan",
-      "responsible_department": "Social Justice & Empowerment Department (SJED), Govt. of Rajasthan",
-      "short_purpose": "Monthly financial support for guardians raising orphan or vulnerable children in a family environment in Rajasthan.",
-      "benefits_summary": "Monthly guardian grant and annual clothing/school assistance (verify current rates in SJE 2023 order).",
-      "official_source_url": "https://sje.rajasthan.gov.in/Default.aspx?PageID=349",
-      "application_portal_url": "https://sso.rajasthan.gov.in/",
-      "verification_status": "unverified",
-      "date_last_verified": "2026-12-17",
-      "academic_year_or_period": "Official 2023 order PDF is scanned image-only",
-      "deadlines_text": "Ongoing scheme; verify process at E-Mitra or sso.rajasthan.gov.in.",
-      "key_conditions_summary": [
-        "Official SJE 2023 revision order PDF is an image-only scan without selectable text",
-        "Check SJE PageID=349 or local E-Mitra/SJED office for verified category & income rules"
-      ],
-      "overview": "Implemented by SJED Rajasthan to support care and schooling of orphaned and vulnerable children. Because SJE's 2023 revision order PDF (`202308212258132944.pdf`) is a scanned image without extractable text, definitive eligibility automation is withheld.",
-      "eligibility_summary": [
-        "Official eligibility criteria and revised monthly slabs could not be automatically extracted from SJE's scanned 2023 PDF.",
-        "Verify directly via sje.rajasthan.gov.in (PageID=349)."
-      ],
-      "application_steps": [
-        "Visit nearest E-Mitra kiosk or apply on Rajasthan SSO / Palanhar portal.",
-        "Complete periodic face-recognition / school attendance verification as notified by SJE."
-      ],
-      "documents_checklist": [
-        {
-          "name": "Jan Aadhaar, Child Birth/Age Proof & Guardian Domicile",
-          "requirement_type": "unconfirmed",
-          "notes": "Verify latest document checklist on SJE PageID=349",
-          "source_reference": "SJE PageID=349"
-        },
-        {
-          "name": "Anganwadi / School Enrollment Certificate",
-          "requirement_type": "unconfirmed",
-          "notes": "Verify on SJE PageID=349",
-          "source_reference": "SJE PageID=349"
-        }
-      ],
-      "eligibility_rules": [],
-      "source_documents": [
-        {
-          "document_id": "doc_pal_2023",
-          "scheme_id": "raj-palanhar-yojana",
-          "source_document_name": "Palanhar Amount Increase Order 2023 (Scanned PDF)",
-          "source_type": "PDF",
-          "official_source_url": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202308212258132944.pdf",
-          "local_file_path": "data/raw_documents/raj_palanhar_order_2023_scanned.pdf",
-          "publication_or_revision_date": "2023-08-21",
-          "date_last_verified": "2026-12-17",
-          "academic_year_or_period": null,
-          "verification_status": "unverified",
-          "source_notes": "Image-only scanned PDF (0 extractable text chars via PyMuPDF)."
-        },
-        {
-          "document_id": "doc_pal_html",
-          "scheme_id": "raj-palanhar-yojana",
-          "source_document_name": "SJE Palanhar Scheme Page (PageID=349)",
-          "source_type": "HTML",
-          "official_source_url": "https://sje.rajasthan.gov.in/Default.aspx?PageID=349",
-          "local_file_path": "data/raw_documents/raj_palanhar_page349.html",
-          "publication_or_revision_date": null,
-          "date_last_verified": "2026-12-17",
-          "academic_year_or_period": null,
-          "verification_status": "unverified",
-          "source_notes": ""
-        }
-      ],
-      "limitations_or_notes": "Marked 'unverified' to uphold SchemeSaathi's strict rule against inventing or copying unofficial thresholds when the official PDF is an un-OCRed scan."
     }
   ]
 }

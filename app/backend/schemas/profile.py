@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any, Literal, Optional
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 PREFER_NOT_TO_SAY = "Prefer not to say"
 
@@ -27,12 +27,16 @@ class UserProfile(BaseModel):
     gender: Optional[str] = None
     social_category: Optional[str] = None
     annual_family_income: Optional[int] = Field(default=None, ge=0, le=100_000_000)
+    is_student: Optional[bool] = None
+    residence_type: Optional[str] = None
+    is_minority: Optional[bool] = None
     education_level: Optional[str] = None
     education_status: Optional[str] = None
     occupation: Optional[str] = None
     has_disability: Optional[bool] = None
     disability_percentage: Optional[int] = Field(default=None, ge=0, le=100)
     is_orphan_or_single_parent_child: Optional[bool] = None
+    is_ward_of_beedi_cine_mine_worker: Optional[bool] = None
     previous_exam_percentage: Optional[float] = Field(default=None, ge=0.0, le=100.0)
     living_away_from_home_rented: Optional[bool] = None
 
@@ -41,6 +45,7 @@ class UserProfile(BaseModel):
         "district",
         "gender",
         "social_category",
+        "residence_type",
         "education_level",
         "education_status",
         "occupation",
@@ -52,10 +57,16 @@ class UserProfile(BaseModel):
             return None
         if isinstance(value, str):
             cleaned = value.strip()
-            if not cleaned or cleaned.lower() == PREFER_NOT_TO_SAY.lower():
+            if not cleaned or cleaned.lower() in {PREFER_NOT_TO_SAY.lower(), "not specified"}:
                 return None
             return cleaned
         return str(value)
+
+    @model_validator(mode="after")
+    def sync_student_status(self) -> "UserProfile":
+        if self.education_status is None and self.is_student is not None:
+            self.education_status = "Enrolled / Studying" if self.is_student else "Not Enrolled"
+        return self
 
 
 class ConditionResult(BaseModel):

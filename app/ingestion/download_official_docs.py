@@ -20,7 +20,6 @@ OFFICIAL_SOURCES: dict[str, str] = {
     "central_csss_guidelines.pdf": "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf",
     "central_csss_faq.pdf": "https://scholarships.gov.in/public/schemeGuidelines/FAQ_DOHE_CSSS.pdf",
     "central_nmmss_guidelines.pdf": "https://scholarships.gov.in/public/schemeGuidelines/NMMSSGuidelines.pdf",
-    "central_nmmss_faq.pdf": "https://scholarships.gov.in/public/FAQ/NMSSS_FAQ.pdf",
     "central_aicte_pragati_degree.pdf": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_G.pdf",
     "central_aicte_pragati_degree_faq.pdf": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_F.pdf",
     "central_aicte_pragati_diploma.pdf": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_G.pdf",
@@ -52,13 +51,6 @@ OFFICIAL_SOURCES: dict[str, str] = {
     "raj_svs_faq.pdf": "https://hte.rajasthan.gov.in/Website/DepartmentOfCollegeEducation/Images/3b11c0d3-d172-42b6-b101-c579562b4a03.pdf",
     "raj_pms_obc_yasasvi.pdf": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202402081254332691.pdf",
     "raj_pms_st_guidelines.pdf": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202402081254549787.pdf",
-    "raj_ambedkar_dbt_manual_2024.pdf": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202402151518206193.pdf",
-    "raj_ambedkar_dbt_guidelines_2021_scanned.pdf": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202107061604065219.pdf",
-    "raj_anuprati_coaching_2021_scanned.pdf": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202107061215060698.pdf",
-    "raj_anuprati_page86.html": "https://sje.rajasthan.gov.in/Default.aspx?PageID=86",
-    "raj_anuprati_revised_page173.html": "https://sje.rajasthan.gov.in/Default.aspx?PageID=173",
-    "raj_palanhar_order_2023_scanned.pdf": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202308212258132944.pdf",
-    "raj_palanhar_page349.html": "https://sje.rajasthan.gov.in/Default.aspx?PageID=349",
 }
 
 
