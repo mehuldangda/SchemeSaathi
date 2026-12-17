@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import re
 import time
 from typing import Any, Optional
 
@@ -235,7 +236,8 @@ class RAGService:
         for attempt in range(MAX_TRANSIENT_RETRIES + 1):
             try:
                 result = chain.invoke(payload)
-                return str(result).strip()
+                cleaned = re.sub(r"<br\s*/?>", "; ", str(result), flags=re.IGNORECASE)
+                return cleaned.strip()
             except Exception as exc:
                 last_exc = exc
                 if attempt >= MAX_TRANSIENT_RETRIES or not _is_transient_groq_error(exc):

@@ -65,9 +65,9 @@ SchemeSaathi solves this by keeping **rule evaluation** and **text generation** 
 |---|---|
 | ![Ask FAQ Light](docs/screenshots/05_ask_faq_light.png) | ![Ask Dark Citations](docs/screenshots/06_ask_dark_citations.png) |
 
-| Missing Key Evidence Fallback | Mobile Responsive (`390x844`) |
+| Live Groq RAG Q&A (`openai/gpt-oss-120b`) | Mobile Responsive (`390x844`) |
 |---|---|
-| ![Ask Fallback Light](docs/screenshots/07_ask_fallback_light.png) | ![Mobile 390x844](docs/screenshots/08_mobile_390x844.png) |
+| ![Ask Groq Live](docs/screenshots/07_ask_groq_live.png) | ![Mobile 390x844](docs/screenshots/08_mobile_390x844.png) |
 
 ---
 
@@ -232,7 +232,8 @@ Full specs, memory profile (~700–900 MB RSS for local PyTorch MiniLM), and sec
 ## Privacy, Limitations & Future Improvements
 
 - **Privacy:** Session-only profiles (`st.session_state`), zero Aadhaar/bank/certificate inputs, backend-only `GROQ_API_KEY`, `.env` & `.venv` excluded from Git and Docker.
-- **Limitations:** 3 image-only scanned Rajasthan circulars are excluded without OCR; dense-only FAISS can miss exact memo numbers; 10-query benchmark is a baseline regression check; live Groq generation requires adding `GROQ_API_KEY` to `.env`.
+- **Limitations:** 3 image-only scanned Rajasthan circulars are excluded without OCR; dense-only FAISS can miss exact memo numbers; 10-query benchmark is a baseline regression check rather than an exhaustive evaluation.
+- **Live Groq Verification:** Verified against `https://api.groq.com/openai/v1/models` (`openai/gpt-oss-120b` active): standalone generation (`968.3 ms`), English CSSS RAG (`generated`, genuine PDF page citations), Devanagari Hindi CSSS RAG (`generated`, non-hallucinating refusal when a clause isn't in top-k chunks), and out-of-scope `insufficient_evidence` gating.
 - **Future Improvements:** Hybrid BM25 + FAISS retrieval, audited OCR pipeline for scanned state circulars, expanded multi-state schemes, and automated guideline freshness checks.
 
 ---
