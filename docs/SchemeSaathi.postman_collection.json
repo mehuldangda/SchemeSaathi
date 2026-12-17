@@ -33,6 +33,30 @@
       }
     },
     {
+      "name": "Discover Schemes (Minimal Profile)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"profile\": {\n    \"state\": \"Rajasthan\"\n  },\n  \"central_only\": false\n}"
+        },
+        "url": "{{base_url}}/eligibility/discover"
+      }
+    },
+    {
+      "name": "Check Single Scheme Eligibility",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"profile\": {\n    \"state\": \"Rajasthan\",\n    \"is_student\": true,\n    \"annual_family_income\": 220000\n  }\n}"
+        },
+        "url": "{{base_url}}/eligibility/check/central-aicte-pragati-degree"
+      }
+    },
+    {
       "name": "Evaluate Eligibility (Rule Engine)",
       "request": {
         "method": "POST",

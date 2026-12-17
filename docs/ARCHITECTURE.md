@@ -1,41 +1,39 @@
 # SchemeSaathi System Architecture
 
-SchemeSaathi separates deterministic rule evaluation from generative document Q&A, and keeps presentation (Streamlit) decoupled from persistence, vector search, and LLM calls (FastAPI).
+SchemeSaathi separates deterministic rule-based eligibility from generative document Q&A, keeps the Streamlit UI strictly decoupled from backend storage and AI inference, and adopts a Discovery-First workflow backed by SQLite, FAISS, Sentence Transformers, and Groq.
 
 ## Architecture Diagram
 
 ```mermaid
 flowchart TB
-    U["User Browser (Desktop / Mobile)"] --> FE["Streamlit Frontend (:8501)<br/>4 Tabs: Home · Find Schemes · Ask SchemeSaathi · Compare Schemes<br/>Session-only UserProfile (st.session_state)"]
-    FE -->|"HTTP REST JSON (api_client.py · BACKEND_URL)"| API["FastAPI Backend (:8000)<br/>Pydantic v2 Validation + CORS"]
-    API --> EE["Deterministic Eligibility Engine<br/>(eligibility_engine.py · Zero LLM)"]
-    API --> RAG["RAG Pipeline Service<br/>(rag_service.py + LangChain Prompt)"]
+    U["User Browser (360px - 1440px · Light / Dark Mode)"] --> FE["Streamlit Frontend (:8501)<br/>4 Tabs: Home · Find Schemes · Ask SchemeSaathi · Compare Schemes<br/>Brand Logo + Top-Right Theme Toggle + Session-Only Profile"]
+    FE -->|"HTTP REST JSON (api_client.py · BACKEND_URL · Connect/Timeout/HTTP Errors)"| API["FastAPI Backend (:8000)<br/>9 REST Endpoints · Pydantic v2 + CORS"]
+    API --> DISC["Discovery & Follow-Up Service<br/>(discovery_service.py + field_registry.py)"]
+    DISC --> EE["Deterministic Eligibility Engine<br/>(eligibility_engine.py · Zero LLM · PASS/FAIL/UNKNOWN)"]
     API --> SS["Scheme Service<br/>(scheme_service.py)"]
-    EE --> DB[("SQLite Database<br/>data/processed/schemesaathi.db<br/>19 Active Schemes · 33 Source Docs")]
+    API --> RAG["RAG Pipeline Service<br/>(rag_service.py · Bounded Retry · Typed Error Mapping)"]
+    EE --> DB[("SQLite Database<br/>data/processed/schemesaathi.db<br/>19 Active Schemes · 33 PDFs")]
     SS --> DB
     RAG --> RET["Retrieval Service<br/>(retrieval_service.py)"]
     RET --> ST["Sentence Transformers<br/>paraphrase-multilingual-MiniLM-L12-v2 (384-d)"]
     RET --> FAISS[("FAISS IndexFlatIP + Metadata JSON<br/>1,434 Chunks · Page-Preserved")]
-    RAG -->|"Only when GEMINI_API_KEY set & score >= 0.25"| GEM["Gemini API<br/>(GEMINI_MODEL env var)"]
+    RAG -->|"ChatGroq (langchain-groq) when GROQ_API_KEY set & score >= 0.25"| GROQ["Groq API<br/>(GROQ_MODEL=openai/gpt-oss-120b)"]
 ```
 
 ## Core Design Principles
 
-1. **Two Strictly Separate Decision Systems**
-   - **Rule-Based Eligibility Engine** (`app/backend/services/eligibility_engine.py`) has zero imports from LangChain or Gemini. Every rule is evaluated via deterministic comparison operators over `LeafRule` and nested `RuleGroup` (`ALL` / `ANY`) nodes stored in SQLite (`eligibility_rules_json`).
-   - **RAG Q&A Pipeline** (`app/backend/services/rag_service.py`) retrieves official PDF passages and uses Gemini strictly for plain-language explanation and citation synthesis.
+1. **Two Independent Decision Systems**
+   - **Discovery + Eligibility Engine** (`discovery_service.py` + `eligibility_engine.py`) has zero LLM dependencies. Every eligibility verdict comes strictly from three-valued (`PASS` / `FAIL` / `UNKNOWN`) recursive evaluation of `LeafRule` and nested `RuleGroup` (`ALL` / `ANY`) nodes stored in SQLite.
+   - **RAG Assistant (`Ask SchemeSaathi`)** (`rag_service.py` + `retrieval_service.py`) retrieves official PDF passages and uses **Groq (`ChatGroq`)** solely for grounded explanation and bilingual synthesis.
 
-2. **Frontend–Backend Separation**
-   - `app/frontend/` never reads SQLite files, loads SentenceTransformers/FAISS, or touches `GEMINI_API_KEY`.
-   - `SchemeSaathiClient` (`app/frontend/api_client.py`) communicates exclusively via JSON over HTTP (`BACKEND_URL`) with the 7 REST endpoints in `app/backend/api/routes.py`.
+2. **Discovery-First -> Follow-Up Eligibility**
+   - Users enter only their **State of residence** (plus 4 optional fields: Age, Category, Student status, Annual income).
+   - Selecting any scheme for **Check Eligibility** inspects its rule tree with three-valued logic and renders **only unresolved scheme-specific fields** from `FIELD_REGISTRY`—never asking answered questions or failing branches of satisfied `ANY` groups.
 
-3. **Separated Vector Store & Provenance Metadata**
-   - `data/vector_store/index.faiss` stores only L2-normalized `float32` 384-dimensional vectors (`faiss.IndexFlatIP`).
-   - `data/vector_store/chunks_metadata.json` holds chunk text and verifiable provenance (`chunk_id`, `scheme_id`, `scheme_name`, `source_document`, `source_type`, `official_source_url`, `page_number`, `section`, `department`, `state`, `document_date`) aligned 1:1 by FAISS row index.
+3. **Frontend–Backend Separation & Distinct Error Classification**
+   - Streamlit (`app/frontend/`) never imports SQLite, FAISS, PyTorch, or `groq` / `langchain-groq`.
+   - `SchemeSaathiClient` (`app/frontend/api_client.py`) differentiates `ConnectError` (`5s` connect), `TimeoutException` (`35s` read), `RequestError`, invalid JSON, and HTTP 4xx/5xx statuses, while `RAGService` maps Groq `429`, `401/403`, `404`, `400`, `413`, timeouts, and `5xx` errors cleanly while preserving retrieved citations.
 
 4. **Privacy-First Defaults**
-   - `UserProfile` (`app/backend/schemas/profile.py`) uses progressive disclosure for student/category/conditional fields and excludes Aadhaar numbers, bank accounts, passwords, and certificate numbers.
-   - Profiles stay in browser session state (`st.session_state`), are never written to SQLite, and are never forwarded to Gemini.
-
-5. **Graceful Degradation**
-   - If `GEMINI_API_KEY` is unset or rate-limited (`429`), scheme discovery, deterministic eligibility evaluation, scheme details, comparison, and semantic FAISS retrieval still operate normally while `Ask SchemeSaathi` returns a clear fallback notice alongside the genuine retrieved excerpts.
+   - No Aadhaar, bank account numbers, passwords, or certificate IDs are ever collected.
+   - Profiles stay strictly in `st.session_state`, never persisted to SQLite and never forwarded to Groq.

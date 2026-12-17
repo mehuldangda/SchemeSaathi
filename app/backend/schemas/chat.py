@@ -57,17 +57,25 @@ class ChatAskRequest(BaseModel):
 
 
 class ChatAskResponse(BaseModel):
-    """Response payload from Ask SchemeSaathi with genuine citations and status."""
+    """Response payload from Ask SchemeSaathi with genuine citations and typed LLM status."""
 
     answer: str
     llm_used: bool
     llm_status: Literal[
         "generated",
-        "gemini_not_configured",
-        "gemini_quota_or_api_error",
+        "groq_not_configured",
+        "groq_rate_limit",
+        "groq_auth_error",
+        "groq_model_not_found",
+        "groq_bad_request",
+        "groq_payload_too_large",
+        "groq_timeout",
+        "groq_upstream_error",
         "insufficient_evidence",
     ]
     model_name: Optional[str] = None
+    error_code: Optional[int] = None
+    latency_ms: Optional[float] = None
     citations: list[Citation] = Field(default_factory=list)
     retrieved_chunks: list[RetrievedChunk] = Field(default_factory=list)
     notice: Optional[str] = None

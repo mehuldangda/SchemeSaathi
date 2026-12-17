@@ -2,7 +2,7 @@
 
 **AI-Powered Government Scheme Discovery & Eligibility Assistant (Central Government & Rajasthan)**
 
-SchemeSaathi helps students and citizens discover relevant Central Government and Rajasthan State schemes, evaluate their profile deterministically against official rules, inspect required document checklists, compare schemes side-by-side, and ask English or Hindi questions grounded exclusively in official government PDFs with verifiable page citations.
+SchemeSaathi helps students and citizens discover relevant Central Government and Rajasthan State schemes from minimal profile inputs, complete targeted scheme-specific eligibility checks deterministically, inspect required document checklists, compare schemes side-by-side, and ask English or Hindi questions grounded in official government PDFs via **FAISS** and **Groq API (`ChatGroq`)** with exact page citations.
 
 > **Disclaimer:** SchemeSaathi is an independent educational project, not an official government portal. Eligibility results are preliminary and informational. Always verify final requirements, benefits, deadlines, and approvals with the responsible government department.
 
@@ -11,59 +11,63 @@ SchemeSaathi helps students and citizens discover relevant Central Government an
 ## Table of Contents
 
 - [Project Overview & Problem Statement](#project-overview--problem-statement)
-- [Key Features](#key-features)
+- [Main Features](#main-features)
 - [Screenshots](#screenshots)
 - [Technology Stack](#technology-stack)
 - [System Architecture](#system-architecture)
-- [Folder Structure](#folder-structure)
+- [Discovery-First Eligibility Workflow](#discovery-first-eligibility-workflow)
+- [RAG Pipeline & Groq API Integration](#rag-pipeline--groq-api-integration)
 - [Official Data Sources & Verification Audit](#official-data-sources--verification-audit)
-- [How the Eligibility Engine Works](#how-the-eligibility-engine-works)
-- [RAG Pipeline Explanation](#rag-pipeline-explanation)
+- [Project Structure](#project-structure)
+- [Local Setup & Running (`GROQ_API_KEY`)](#local-setup--running-groq_api_key)
 - [REST API Endpoints](#rest-api-endpoints)
-- [Local Setup & Running the Application](#local-setup--running-the-application)
 - [Automated Testing & Retrieval Benchmark](#automated-testing--retrieval-benchmark)
-- [Deployment Options](#deployment-options)
-- [Privacy & Security Measures](#privacy--security-measures)
-- [Limitations & Future Improvements](#limitations--future-improvements)
-- [Documentation & Interview Study Material](#documentation--interview-study-material)
-- [Author & Contact](#author--contact)
+- [Hosting Instructions](#hosting-instructions)
+- [Privacy, Limitations & Future Improvements](#privacy-limitations--future-improvements)
+- [Documentation & Interview Guides](#documentation--interview-guides)
+- [Author](#author)
 
 ---
 
 ## Project Overview & Problem Statement
 
-Navigating Indian government scholarships and welfare benefits is difficult because rules live across fragmented portals in dense multi-page circulars. Meanwhile, asking a generic AI chatbot *"Am I eligible for this scholarship?"* frequently produces confident guesses with outdated income thresholds, fabricated portal URLs, or wrong eligibility verdicts when user details are missing.
+Discovering Indian government schemes is difficult because official eligibility guidelines are scattered across separate portals (`scholarships.gov.in`, `myscheme.gov.in`, `hte.rajasthan.gov.in`, `sje.rajasthan.gov.in`) in multi-page circulars. Meanwhile, asking a generic AI chatbot *"Am I eligible for scholarship X?"* frequently leads to hallucinated income thresholds, broken links, or confident approval guesses when key details are omitted.
 
-SchemeSaathi separates **eligibility evaluation** from **generative explanation**:
-1. **Deterministic Rule Engine (Zero LLM):** Evaluates non-sensitive user profile inputs against verified machine-readable rule trees (`PASS` / `FAIL` / `UNKNOWN`) stored in SQLite.
-2. **Evidence-Grounded RAG Assistant:** Searches **1,434 page-preserved chunks** across **33 verified official PDFs** in FAISS and generates explanations strictly from retrieved context via the Gemini API, complete with exact PDF file names and page numbers.
+SchemeSaathi solves this by keeping **rule evaluation** and **text generation** strictly separate:
+1. **Discovery-First Deterministic Engine (Zero LLM):** Evaluates partial/minimal user inputs across **19 verified active schemes** using three-valued (`PASS` / `FAIL` / `UNKNOWN`) recursive logic stored in SQLite, then asks **only** the missing fields required for a selected scheme.
+2. **Document-Grounded RAG (`Ask SchemeSaathi`):** Embeds English/Hindi queries locally (`paraphrase-multilingual-MiniLM-L12-v2`, 384-d), retrieves relevant passages from **1,434 page-preserved chunks** across **33 verified official PDFs** in FAISS, and calls **Groq (`ChatGroq`)** to explain answers strictly from retrieved passages with `[Source N]` page citations.
 
 ---
 
-## Key Features
+## Main Features
 
-- **4-Tab Guided Interface (`Home`, `Find Schemes`, `Ask SchemeSaathi`, `Compare Schemes`):** Streamlined navigation with inline scheme details and responsive desktop/mobile layout.
-- **Progressive-Disclosure User Profile:** Starts with 5 core inputs (*Age, State of residence, Annual family income, Social category, Student Yes/No*), revealing education, percentage, disability, or special criteria conditionally—with *Prefer not to say* options and Edit/Reset controls.
-- **Deterministic Eligibility Matching:** Evaluates **19 verified active schemes** (**16 Central**, **3 Rajasthan**) using 9 safe comparison operators and nested `ALL`/`ANY` logic, outputting transparent `PASS`, `FAIL`, and `UNKNOWN` condition tables.
-- **Inline Scheme Details & Interactive Document Checklist:** Distinguishes *Officially required*, *Conditional*, and *Not confirmed* documents alongside verified steps and official portal/PDF links.
-- **Bilingual Grounded Q&A (`Ask SchemeSaathi`):** Supports English and Hindi queries using multilingual embeddings and Gemini, citing exact PDF pages (`[Source N]`) and degrading gracefully to retrieved excerpts when no API key or quota is available.
-- **Side-by-Side Comparison:** Compares 2 to 4 schemes across department, benefits, income rules, documents, and application steps.
+- **Custom Branding & Theme Toggle:** Features the custom SchemeSaathi SVG/PNG/ICO brand identity (`app/frontend/assets/`), browser tab title (`SchemeSaathi | Government Scheme Assistant`), and a top-right **Light / Dark mode** toggle persisting across all pages.
+- **Responsive Across Desktop, Tablet & Mobile:** Verified without horizontal overflow across `360x800`, `390x844`, `768x1024`, `1024x768`, `1280x800`, and `1440x900`.
+- **4-Tab Guided Navigation:** `Home`, `Find Schemes`, `Ask SchemeSaathi`, and `Compare Schemes`.
+- **Discovery-First Profile & Targeted Follow-Up:** Discover schemes with just your **State of residence** (plus 4 optional fields: Age, Social category, Student status, Annual family income—never defaulting blank income to `0`). Clicking **Check Eligibility** asks only the unresolved fields required for that scheme (`FIELD_REGISTRY`), skipping failed or resolved `ANY` branches.
+- **Categorized Results & Inline Checklists:** Separates *Matches Your Profile*, *May Apply — More Details Needed*, *Not Eligible / Does Not Match* (collapsed), and *Unable to Assess*, plus interactive *Officially required* / *Conditional* / *Not confirmed* document checklists.
+- **Bilingual Grounded Q&A & FAQ Chips:** Includes 10 verified clickable FAQ quick-questions (`6` displayed initially + *Show more*) that execute real FAISS + Groq RAG calls (no canned answers), plus typed error handling that preserves retrieved PDF citations during API outages or missing keys.
+- **Side-by-Side Scheme Comparison:** Wrapped HTML comparison of 2–4 schemes across benefits, income limits, eligibility, and documents.
 
 ---
 
 ## Screenshots
 
-| Home Landing (Desktop) | Mobile Responsive View (`390px`) |
+| Home Landing (Light Mode) | Home Landing (Dark Mode) |
 |---|---|
-| ![Home Landing](docs/screenshots/01_home_landing.png) | ![Mobile Responsive](docs/screenshots/06_mobile_responsive.png) |
+| ![Home Light](docs/screenshots/01_home_landing.png) | ![Home Dark](docs/screenshots/02_home_dark_mode.png) |
 
-| Find Schemes & Rule Breakdown | Scheme Details & Document Checklist |
+| Discovery-First Results (`State Only`) | Scheme-Specific Check Eligibility |
 |---|---|
-| ![Find Schemes Results](docs/screenshots/02_find_schemes_results.png) | ![Scheme Details and Checklist](docs/screenshots/03_scheme_details_checklist.png) |
+| ![Discovery Results](docs/screenshots/03_discovery_first_results.png) | ![AICTE Pragati Check](docs/screenshots/04_pragati_followup.png) |
 
-| Ask SchemeSaathi (Grounded RAG Reply) | Side-by-Side Scheme Comparison |
+| Ask SchemeSaathi FAQ Prompts (Light) | Citations & Footer (Dark Mode) |
 |---|---|
-| ![Ask SchemeSaathi RAG](docs/screenshots/04_ask_schemesaathi_rag.png) | ![Compare Schemes](docs/screenshots/05_compare_schemes.png) |
+| ![Ask FAQ Light](docs/screenshots/05_ask_faq_light.png) | ![Ask Dark Citations](docs/screenshots/06_ask_dark_citations.png) |
+
+| Missing Key Evidence Fallback | Mobile Responsive (`390x844`) |
+|---|---|
+| ![Ask Fallback Light](docs/screenshots/07_ask_fallback_light.png) | ![Mobile 390x844](docs/screenshots/08_mobile_390x844.png) |
 
 ---
 
@@ -72,11 +76,11 @@ SchemeSaathi separates **eligibility evaluation** from **generative explanation*
 | Layer | Technologies |
 |---|---|
 | **Language** | Python 3.11 |
-| **Frontend** | Streamlit, Pandas (display utilities), HTTPX |
-| **Backend & Validation** | FastAPI, Uvicorn, Pydantic v2 (`pydantic-settings`) |
-| **RAG & AI** | LangChain (`langchain-core`, `langchain-text-splitters`, `langchain-google-genai`), Gemini API, Sentence Transformers (`paraphrase-multilingual-MiniLM-L12-v2`, 384-d), FAISS (`faiss-cpu`) |
-| **Database & Extraction** | SQLite (`sqlite3`), PyMuPDF (`pymupdf`) |
-| **Testing & Containers** | Pytest, FastAPI `TestClient` (HTTPX), Docker, Docker Compose, Render Blueprint |
+| **Frontend** | Streamlit (`1.68.0`), Pillow (asset generation), Pandas, HTTPX (`0.29.0`) |
+| **Backend & Validation** | FastAPI (`0.168.1`), Uvicorn (`0.58.0`), Pydantic v2 (`2.14.4`), `pydantic-settings` |
+| **RAG, Embeddings & LLM** | LangChain (`1.7.0`), `langchain-groq` (`1.2.1`), `groq` (`1.7.0` — `GROQ_MODEL=openai/gpt-oss-120b`), Sentence Transformers (`6.3.0`, `paraphrase-multilingual-MiniLM-L12-v2`), FAISS (`faiss-cpu==1.16.1`) |
+| **Database & Extraction** | SQLite (`sqlite3`), PyMuPDF (`pymupdf==2.2`) |
+| **Testing & Packaging** | Pytest (`9.2.0`), FastAPI `TestClient`, Docker, Docker Compose, Render Blueprint |
 
 ---
 
@@ -84,228 +88,165 @@ SchemeSaathi separates **eligibility evaluation** from **generative explanation*
 
 ```mermaid
 flowchart TB
-    U["User Browser (Desktop / Mobile)"] --> FE["Streamlit Frontend (:8501)<br/>Home · Find Schemes · Ask SchemeSaathi · Compare Schemes<br/>Session-only UserProfile (st.session_state)"]
-    FE -->|"HTTP REST JSON (api_client.py · BACKEND_URL)"| API["FastAPI Backend (:8000)<br/>Pydantic v2 Schemas + CORS"]
-    API --> EE["Rule-Based Eligibility Engine<br/>(eligibility_engine.py · Zero LLM)"]
-    API --> RAG["RAG Pipeline Service<br/>(rag_service.py + LangChain)"]
+    U["User Browser (360px - 1440px · Light / Dark Mode)"] --> FE["Streamlit Frontend (:8501)<br/>4 Tabs: Home · Find Schemes · Ask SchemeSaathi · Compare Schemes<br/>Session-only UserProfile (st.session_state)"]
+    FE -->|"HTTP REST JSON (api_client.py · BACKEND_URL)"| API["FastAPI Backend (:8000)<br/>9 REST Endpoints · Pydantic v2 + CORS"]
+    API --> DISC["Discovery & Follow-Up Service<br/>(discovery_service.py + field_registry.py)"]
+    DISC --> EE["Deterministic Eligibility Engine<br/>(eligibility_engine.py · Zero LLM · PASS/FAIL/UNKNOWN)"]
     API --> SS["Scheme Service<br/>(scheme_service.py)"]
-    EE --> DB[("SQLite<br/>data/processed/schemesaathi.db<br/>19 Schemes · 33 Source Docs")]
+    API --> RAG["RAG Pipeline Service<br/>(rag_service.py · Bounded Retry · Typed Error Mapping)"]
+    EE --> DB[("SQLite DB<br/>data/processed/schemesaathi.db<br/>19 Schemes · 33 PDFs")]
     SS --> DB
     RAG --> RET["Retrieval Service<br/>(retrieval_service.py)"]
     RET --> ST["Sentence Transformers<br/>paraphrase-multilingual-MiniLM-L12-v2 (384-d)"]
-    RET --> FAISS[("FAISS IndexFlatIP + Metadata JSON<br/>1,434 Chunks · Page-Preserved")]
-    RAG -->|"Only when GEMINI_API_KEY set & score >= 0.25"| GEM["Gemini API<br/>(GEMINI_MODEL env var)"]
+    RET --> FAISS[("FAISS IndexFlatIP + chunks_metadata.json<br/>1,434 Chunks · Page-Preserved")]
+    RAG -->|"ChatGroq (langchain-groq) when GROQ_API_KEY set & score >= 0.25"| GROQ["Groq API<br/>(openai/gpt-oss-120b)"]
 ```
-
-Streamlit communicates strictly over HTTP with FastAPI (`app/frontend/api_client.py`), never touching SQLite, FAISS, or the Gemini API key directly.
 
 ---
 
-## Folder Structure
+## Discovery-First Eligibility Workflow
 
-```text
-SchemeSaathi/
-├── app/
-│   ├── backend/
-│   │   ├── api/routes.py                 # 7 REST endpoints
-│   │   ├── database/{db.py,seed.py}      # SQLite DDL & manifest seeding
-│   │   ├── schemas/{profile,scheme,chat}.py
-│   │   ├── services/
-│   │   │   ├── eligibility_engine.py     # Deterministic ALL/ANY engine
-│   │   │   ├── rag_service.py            # Evidence gating, LangChain + Gemini, citations
-│   │   │   ├── retrieval_service.py      # Metadata-filtered FAISS similarity search
-│   │   │   └── scheme_service.py         # SQLite scheme queries
-│   │   ├── config.py                     # Env settings (PORT, BACKEND_URL, CORS, GEMINI_*)
-│   │   └── main.py                       # FastAPI lifespan & CORS middleware
-│   ├── frontend/
-│   │   ├── app_pages/{home,find_schemes,ask_assistant,compare_schemes}.py
-│   │   ├── components/{layout,profile_form,scheme_cards,styles}.py
-│   │   ├── api_client.py                 # REST HTTP client via httpx
-│   │   ├── site_config.py                # Author branding & footer links
-│   │   └── streamlit_app.py              # 4-tab navigation & theme setup
-│   ├── ingestion/
-│   │   ├── extractors/pdf_extractor.py   # PyMuPDF page-preserving extraction + scan detection
-│   │   ├── build_manifest.py             # 19-scheme registry builder
-│   │   ├── build_vector_index.py         # Generates FAISS index & chunks_metadata.json
-│   │   ├── chunking.py                   # LangChain page-isolated chunking (800/150)
-│   │   ├── cleaner.py                    # NFKC + Hindi/Devanagari + ₹ preservation
-│   │   ├── download_official_docs.py     # Official portal PDF fetcher
-│   │   └── embeddings.py                 # Multilingual MiniLM (384-d, L2-normalized)
-│   └── prompts/rag_prompts.py            # Grounded, injection-resistant prompt template
-├── data/
-│   ├── raw_documents/                    # 33 verified official PDFs (~39.5 MB)
-│   ├── archived_documents/               # 8 excluded scanned PDFs & SJE nav HTMLs
-│   ├── metadata/{schemes_manifest.json,excluded_schemes_audit.json}
-│   ├── processed/schemesaathi.db         # Seeded SQLite DB (136 KB)
-│   └── vector_store/                     # index.faiss, chunks_metadata.json, index_manifest.json (~3.9 MB)
-├── docs/                                 # Technical docs, Word guides, screenshots, Postman collection
-├── scripts/{docker_entrypoint.sh,evaluate_retrieval.py,run_local.ps1}
-├── tests/                                # 22 Pytest tests + 10-query retrieval benchmark
-├── .streamlit/{config.toml,secrets.toml.example}
-├── .env.example
-├── .dockerignore
-├── Dockerfile
-├── docker-compose.yml
-├── render.yaml
-└── requirements.txt
-```
+- **`POST /eligibility/discover` ([discovery_service.py](app/backend/services/discovery_service.py)):** Evaluates `LeafRule` + nested `ALL`/`ANY` `RuleGroup` trees across **9 operators** (`equals`, `not_equals`, `in`, `not_in`, `greater_than`, `greater_than_or_equal`, `less_than`, `less_than_or_equal`, `between`) without `eval()`. Any blank field remains `UNKNOWN` (never `0` or `PASS`).
+- **`POST /eligibility/check/{scheme_id}` ([field_registry.py](app/backend/services/field_registry.py)):** Inspects unresolved `UNKNOWN` nodes (ignoring resolved or failed branches inside `ANY` groups) and returns only the missing questions needed for that scheme. For example, selecting *AICTE Pragati (Technical Degree)* checks `gender` and `education_level`: `Male` immediately resolves to *Not Eligible*; `Female` prompts only for `education_level` and highlights official institute/DTE verification notes.
+
+---
+
+## RAG Pipeline & Groq API Integration
+
+- **Embeddings vs. Generation:** `SentenceTransformer` (`paraphrase-multilingual-MiniLM-L12-v2`) handles local 384-d normalized multilingual embeddings in FAISS (`IndexFlatIP`); **Groq (`ChatGroq` via `langchain-groq`)** handles text generation strictly from `<RETRIEVED_CONTEXT>`.
+- **Selected Model (`GROQ_MODEL=openai/gpt-oss-120b`):** Selected as Groq's active production flagship open-weight MoE model (`131,072` context window, strong English/Hindi prompt adherence) following the August 2026 deprecation of `llama-3.3-70b-versatile`. Fully configurable via `.env`.
+- **Error Handling & Citations ([rag_service.py](app/backend/services/rag_service.py), [api_client.py](app/frontend/api_client.py)):** Frontend distinguishes `ConnectError`, `TimeoutException`, `RequestError`, invalid JSON, and HTTP errors cleanly (never labeling upstream Groq issues as backend connection failures). Backend runs at most 2 bounded retries with `Retry-After` support only on transient `429`/`5xx`/timeouts, immediately maps `401/403`, `404`, `400`, `413`, and preserves all PDF citations when LLM generation fails or `GROQ_API_KEY` is unset.
 
 ---
 
 ## Official Data Sources & Verification Audit
 
-Primary sources come exclusively from official portals:
-- **National Scholarship Portal (`scholarships.gov.in`)**
-- **Government of India myScheme (`myscheme.gov.in`)**
-- **Rajasthan Higher & Technical Education (`hte.rajasthan.gov.in`)**
-- **Rajasthan Social Justice & Empowerment (`sje.rajasthan.gov.in`)**
-
-During final corpus curation ([docs/DATA_SOURCES_AND_PIPELINE.md](docs/DATA_SOURCES_AND_PIPELINE.md)):
-- **19 verified active schemes** (**16 Central**, **3 Rajasthan**) are backed by **33 text-extractable official PDFs**.
-- **3 Rajasthan schemes** (`raj-ambedkar-dbt-voucher`, `raj-mukhyamantri-anuprati-coaching`, `raj-palanhar-yojana`) and 1 FAQ PDF (`central_nmmss_faq.pdf`) relied on **image-only scanned PDFs** (0 extractable text via PyMuPDF without OCR) or navigation-only HTML links; they were archived in `data/archived_documents/` and logged in [data/metadata/excluded_schemes_audit.json](data/metadata/excluded_schemes_audit.json).
-- Because 100% of verified active scheme text comes cleanly from official PDFs with page numbers, HTML extraction (`beautifulsoup4`, `lxml`, `html_extractor.py`) was cleanly removed.
+- **Active Verified Corpus ([schemes_manifest.json](data/metadata/schemes_manifest.json)):** **19 verified schemes** (**16 Central**, **3 Rajasthan**) backed by **33 official text-extractable PDFs** (`scholarships.gov.in`, `myscheme.gov.in`, `hte.rajasthan.gov.in`, `sje.rajasthan.gov.in`).
+- **Exclusions ([excluded_schemes_audit.json](data/metadata/excluded_schemes_audit.json)):** 3 Rajasthan SJE schemes (`raj-ambedkar-dbt-voucher`, `raj-mukhyamantri-anuprati-coaching`, `raj-palanhar-yojana`) and 1 scanned FAQ (`central_nmmss_faq.pdf`) relied on un-OCRed scanned PDFs (0 extractable chars via PyMuPDF) or navigation-only ASP.NET links; archived cleanly in `data/archived_documents/`. HTML extraction (`beautifulsoup4`/`lxml`) was removed because all 19 verified schemes use official PDFs with page numbers.
 
 ---
 
-## How the Eligibility Engine Works
+## Project Structure
 
-`app/backend/services/eligibility_engine.py` evaluates `UserProfile` deterministically with **zero LLM calls** ([docs/ELIGIBILITY_ENGINE.md](docs/ELIGIBILITY_ENGINE.md)):
-- **Rule Nodes:** `LeafRule` + recursive `RuleGroup` (`ALL` / `ANY`), without `eval()`.
-- **9 Operators:** `equals`, `not_equals`, `in`, `not_in`, `greater_than`, `greater_than_or_equal`, `less_than`, `less_than_or_equal`, `between`.
-- **Transparent Missing-Data Handling:** Any left-blank field, `"Prefer not to say"`, or unverified rule returns **`UNKNOWN`**, never silently `PASS`.
-- **Four Outcomes:**
-  1. `Eligible based on available criteria`
-  2. `Potentially eligible / More information needed`
-  3. `Not eligible based on stated criteria`
-  4. `Unable to determine`
+```text
+SchemeSaathi/
+├── app/
+│   ├── backend/
+│   │   ├── api/routes.py                  # 9 REST endpoints
+│   │   ├── database/{db.py,seed.py}       # SQLite schema & seeding
+│   │   ├── schemas/{profile,scheme,chat}.py
+│   │   ├── services/
+│   │   │   ├── discovery_service.py       # Three-valued Discovery + follow-up field resolver
+│   │   │   ├── eligibility_engine.py      # Deterministic ALL/ANY evaluator (Zero LLM)
+│   │   │   ├── field_registry.py          # Canonical follow-up field metadata (12 fields)
+│   │   │   ├── rag_service.py             # ChatGroq + LangChain + bounded retry + citations
+│   │   │   ├── retrieval_service.py       # FAISS IndexFlatIP + metadata filtering
+│   │   │   └── scheme_service.py          # SQLite queries
+│   │   ├── config.py                      # Env configuration (GROQ_*, BACKEND_URL, CORS, PORT)
+│   │   └── main.py
+│   ├── frontend/
+│   │   ├── assets/                        # Custom logo SVG/PNG + favicon PNG/ICO
+│   │   ├── app_pages/{home,find_schemes,ask_assistant,compare_schemes}.py
+│   │   ├── components/{layout,profile_form,scheme_cards,styles}.py
+│   │   ├── api_client.py                  # REST HTTP client with distinct connect/timeout errors
+│   │   ├── site_config.py                 # Branding, assets, author links, disclaimers
+│   │   └── streamlit_app.py               # 4-tab navigation, theme state & favicon config
+│   ├── ingestion/                         # PyMuPDF PDF extractor, cleaner, chunking, FAISS builder
+│   └── prompts/rag_prompts.py             # Bilingual injection-resistant system prompt
+├── data/{raw_documents,archived_documents,metadata,processed,vector_store}/
+├── docs/                                  # Technical docs, Word guides, resume bullets, screenshots
+├── scripts/{docker_entrypoint.sh,evaluate_retrieval.py,run_local.ps1}
+├── tests/                                 # 29 Pytest tests + 10-query retrieval benchmark
+├── run.bat                                # Windows one-click Backend + Frontend launcher
+├── Dockerfile / docker-compose.yml / render.yaml
+├── .env.example / .dockerignore / .gitignore / requirements.txt
+```
 
 ---
 
-## RAG Pipeline Explanation
+## Local Setup & Running (`GROQ_API_KEY`)
 
-1. **Extract (`pdf_extractor.py`):** PyMuPDF reads PDFs page-by-page (`page_number` 1-based) and detects empty/scanned pages.
-2. **Clean & Chunk (`cleaner.py`, `chunking.py`):** NFKC normalization keeping Devanagari & `₹`; `RecursiveCharacterTextSplitter` (`chunk_size=800`, `chunk_overlap=150`) runs per page so page numbers never cross chunks -> **1,434 chunks**.
-3. **Embed & Index (`embeddings.py`, `build_vector_index.py`):** `paraphrase-multilingual-MiniLM-L12-v2` outputs L2-normalized **384-d vectors** saved in `faiss.IndexFlatIP` alongside `chunks_metadata.json`.
-4. **Retrieve & Generate (`retrieval_service.py`, `rag_service.py`):** Filters by `scheme_id` / `government_level`, gates calls on `MIN_EVIDENCE_SCORE=0.25`, wraps passages inside `<RETRIEVED_CONTEXT>` against prompt injection, calls Gemini (`GEMINI_MODEL`), and builds citations strictly from chunk metadata ([docs/RAG_EXPLAINED.md](docs/RAG_EXPLAINED.md)).
+1. **Clone & Create Virtual Environment**
+   ```powershell
+   git clone https://github.com/mehuldangda/SchemeSaathi.git
+   cd SchemeSaathi
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1       # Linux/macOS: source .venv/bin/activate
+   pip install --upgrade pip && pip install -r requirements.txt
+   ```
+2. **Configure `GROQ_API_KEY`**
+   Create a key at `https://console.groq.com/keys`, copy `.env.example` to `.env`, and configure:
+   ```env
+   GROQ_API_KEY=your_groq_api_key_here
+   GROQ_MODEL=openai/gpt-oss-120b
+   ```
+   *(If left blank, Scheme Discovery, Rule Evaluation, Checklists, Comparison, and FAISS Retrieval still work; Ask SchemeSaathi displays retrieved PDF excerpts with citations.)*
+3. **Seed SQLite & Verify/Build FAISS Index**
+   ```powershell
+   python -m app.backend.database.seed
+   python -m app.ingestion.build_vector_index
+   ```
+4. **Run Backend & Frontend**
+   - **Windows Quick Start:** Double-click `run.bat` (starts FastAPI `:8000` + Streamlit `:8501`).
+   - **Manual Two-Terminal Start:**
+     ```powershell
+     uvicorn app.backend.main:app --host 127.0.0.1 --port 8000
+     streamlit run app/frontend/streamlit_app.py --server.port 8501
+     ```
+   Visit `http://127.0.0.1:8501` (App) and `http://127.0.0.1:8000/docs` (Swagger API docs).
 
 ---
 
 ## REST API Endpoints
 
-Postman collection available at [docs/SchemeSaathi.postman_collection.json](docs/SchemeSaathi.postman_collection.json); full schemas in [docs/API_REFERENCE.md](docs/API_REFERENCE.md).
-
-- `GET /health` — Backend readiness, active scheme count (`19`), chunk count (`1434`), Gemini config status
-- `GET /schemes` — List/filter active schemes (`government_level`, `state`, `category`, `search`)
-- `GET /schemes/{scheme_id}` — Detailed rules, document checklist, application steps, and source metadata
-- `POST /eligibility/evaluate` — Deterministic profile evaluation (`PASS`/`FAIL`/`UNKNOWN` + outcome)
-- `POST /schemes/compare` — Side-by-side comparison for 2 to 4 schemes
+- `GET /health` — Backend status, loaded scheme count (`19`), chunk count (`1434`), `groq_configured`, `groq_model`
+- `GET /schemes` — Filter active schemes (`government_level`, `state`, `category`, `search`)
+- `GET /schemes/{scheme_id}` — Scheme details, rules, document checklist, official PDF provenance
+- `POST /eligibility/discover` — Discovery-First classification + unresolved field specs
+- `POST /eligibility/check/{scheme_id}` — Targeted check for one selected scheme
+- `POST /eligibility/evaluate` — Full-profile batch deterministic evaluation
+- `POST /schemes/compare` — Side-by-side comparison (`2`–`4` schemes)
 - `GET /retrieval/search` — Metadata-filtered semantic FAISS search
-- `POST /chat/ask` — Grounded bilingual RAG Q&A with official PDF citations
+- `POST /chat/ask` — Grounded RAG Q&A (`ChatGroq`) with citations and typed error codes
 
----
-
-## Local Setup & Running the Application
-
-### Prerequisites
-- Python 3.11+
-- (Optional) A Google Gemini API key for LLM synthesis in `Ask SchemeSaathi` (all browsing, comparison, deterministic eligibility checks, and semantic retrieval run without a key).
-
-### Fresh Clone Installation (Windows PowerShell / Linux / macOS)
-
-```powershell
-# 1. Clone and enter project
-git clone https://github.com/mehuldangda/SchemeSaathi.git
-cd SchemeSaathi
-
-# 2. Create & activate virtual environment
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1       # Linux/macOS: source .venv/bin/activate
-
-# 3. Install dependencies
-pip install --upgrade pip
-pip install -r requirements.txt
-
-# 4. Configure environment variables
-Copy-Item .env.example .env        # Linux/macOS: cp .env.example .env
-# Edit .env to set GEMINI_API_KEY=<your-key> and GEMINI_MODEL=gemini-3.5-flash-lite
-
-# 5. Seed SQLite & build/verify FAISS index
-python -m app.backend.database.seed
-python -m app.ingestion.build_vector_index
-
-# 6. Run Backend (Terminal 1)
-uvicorn app.backend.main:app --host 127.0.0.1 --port 8000
-
-# 7. Run Frontend (Terminal 2)
-streamlit run app/frontend/streamlit_app.py --server.port 8501
-```
-
-Open `http://127.0.0.1:8501` in your browser (or `http://127.0.0.1:8000/docs` for Swagger UI).
+Postman collection: [docs/SchemeSaathi.postman_collection.json](docs/SchemeSaathi.postman_collection.json) · Schemas: [docs/API_REFERENCE.md](docs/API_REFERENCE.md)
 
 ---
 
 ## Automated Testing & Retrieval Benchmark
 
-Run the full Pytest suite (uses mocked LLM responses—zero Gemini quota consumed):
-
-```powershell
-pytest -v tests/
-```
-
-**Observed result:** **`22 passed in 13.03s`** covering deterministic rules & boundaries (`test_eligibility.py`), PyMuPDF page preservation & scan detection (`test_ingestion.py`), FAISS save/load/filtering & mocked Gemini fallbacks (`test_retrieval.py`), manifest & SQLite seeding (`test_schemes.py`), all 7 FastAPI routes (`test_api.py`), and headless Streamlit `AppTest` rendering across all 4 tabs (`test_frontend.py`).
-
-Run the retrieval benchmark across the 10-query bilingual evaluation dataset (`tests/eval_dataset.json`):
-
-```powershell
-python scripts/evaluate_retrieval.py
-```
-
-**Observed result (`top_k=5`):** **`10/10` Hit@5 (`hit_rate = 1.0`), `MRR = 0.85`** across 9 English and 1 Hindi query.  
-*(Note: Hit@5 and MRR measure document retrieval performance on this 10-query evaluation set—not overall chatbot answer accuracy.)*
+- **Automated Test Suite (`pytest -v tests/`):** Mocked LLM/REST tests covering Groq error classes (`429`, `401`, `404`, `400`, `413`, timeout, `503`), missing API key, Discovery-First state/ANY/ALL/AICTE Pragati/Rajasthan ST regressions, rule boundaries, PyMuPDF scan detection, all 9 REST routes, and Light/Dark headless UI `AppTest`.
+- **Retrieval Benchmark (`python scripts/evaluate_retrieval.py` on `tests/eval_dataset.json`, `top_k=5`):** **`10/10` Hit@5 (`hit_rate = 1.0`), `MRR = 0.85`** across 9 English and 1 Hindi queries *(measures retrieval on the 10-query benchmark set, not overall chatbot answer accuracy)*.
 
 ---
 
-## Deployment Options
+## Hosting Instructions
 
-Detailed step-by-step hosting instructions and verified memory limits (~700–900 MB RSS for PyTorch + MiniLM) are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md):
-- **Docker Compose (`docker-compose.yml`):** Separate `backend` (`:8000`, healthchecked) and `frontend` (`:8501`) services (`docker compose up --build`).
-- **Single Container / Render (`Dockerfile`, `render.yaml`):** Starts FastAPI internally and exposes Streamlit on `$PORT` via `scripts/docker_entrypoint.sh` (use Render Starter 2 GB+ RAM; 512 MB Free tier is insufficient for PyTorch embeddings).
-- **Split Free-Tier Cloud:** Host FastAPI on **Hugging Face Spaces (CPU Basic, 16 GB RAM)** and the lightweight REST-only frontend on **Streamlit Community Cloud** with `BACKEND_URL` in Streamlit Secrets (`.streamlit/secrets.toml.example`).
-
----
-
-## Privacy & Security Measures
-
-- **No Sensitive Personal Identifiers:** Never requests Aadhaar numbers, bank accounts, passwords, or certificate IDs.
-- **Session-Only Profiles:** Profile state remains in `st.session_state`, never written to SQLite or forwarded to Gemini.
-- **Backend-Only Secrets:** `GEMINI_API_KEY` stays strictly in backend `.env`/secrets (excluded via `.gitignore` and `.dockerignore`).
-- **Input Validation & Injection Guard:** Pydantic enforces numeric bounds and `"Prefer not to say"` normalization; retrieved document text is sandboxed inside `<RETRIEVED_CONTEXT>` tags.
+Full specs, memory profile (~700–900 MB RSS for local PyTorch MiniLM), and secrets setup live in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md):
+- **Docker Compose:** `docker compose up --build` (separates `backend :8000` and `frontend :8501`).
+- **Render (`render.yaml`):** Docker service (`Starter` 2 GB+ plan recommended; 512 MB Free tier cannot hold PyTorch + MiniLM in RAM). Set `GROQ_API_KEY` as secret and `GROQ_MODEL=openai/gpt-oss-120b`.
+- **Streamlit Community Cloud + Public FastAPI Host:** Host FastAPI on **Hugging Face Spaces (CPU Basic, 16 GB RAM)** with `GROQ_API_KEY` in backend secrets; host [streamlit_app.py](app/frontend/streamlit_app.py) on Streamlit Community Cloud with only `BACKEND_URL` in Streamlit Secrets (`.streamlit/secrets.toml.example`).
 
 ---
 
-## Limitations & Future Improvements
+## Privacy, Limitations & Future Improvements
 
-- **Limitations:** 3 Rajasthan SJE schemes backed only by un-OCRed scanned PDFs are excluded; dense-only FAISS retrieval may miss exact circular memo codes; 10-query benchmark is a baseline regression check rather than an exhaustive evaluation; free 512 MB PaaS tiers cannot hold PyTorch + SentenceTransformers in memory.
-- **Future Improvements:** Add hybrid BM25 + FAISS retrieval (Reciprocal Rank Fusion), carefully audited OCR pipelines where official portals provide only scanned images, expanded state-scheme coverage, and automated circular freshness checks.
+- **Privacy:** Session-only profiles (`st.session_state`), zero Aadhaar/bank/certificate inputs, backend-only `GROQ_API_KEY`, `.env` & `.venv` excluded from Git and Docker.
+- **Limitations:** 3 image-only scanned Rajasthan circulars are excluded without OCR; dense-only FAISS can miss exact memo numbers; 10-query benchmark is a baseline regression check; live Groq generation requires adding `GROQ_API_KEY` to `.env`.
+- **Future Improvements:** Hybrid BM25 + FAISS retrieval, audited OCR pipeline for scanned state circulars, expanded multi-state schemes, and automated guideline freshness checks.
 
 ---
 
-## Documentation & Interview Study Material
+## Documentation & Interview Guides
 
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — System design & component separation
-- [docs/DATA_SOURCES_AND_PIPELINE.md](docs/DATA_SOURCES_AND_PIPELINE.md) — Portal verification, audit exclusions & PDF pipeline
-- [docs/ELIGIBILITY_ENGINE.md](docs/ELIGIBILITY_ENGINE.md) — Operators, `ALL`/`ANY` tree logic & `UNKNOWN` guarantees
-- [docs/RAG_EXPLAINED.md](docs/RAG_EXPLAINED.md) — Chunking, 384-d embeddings, FAISS & prompt grounding
-- [docs/API_REFERENCE.md](docs/API_REFERENCE.md) — Endpoint specifications & payload examples
-- [docs/PROJECT_WALKTHROUGH.md](docs/PROJECT_WALKTHROUGH.md) — File-by-file codebase guide
-- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) — Docker, Render, Streamlit Cloud & local runbooks
-- [docs/SchemeSaathi_Complete_Study_Guide.docx](docs/SchemeSaathi_Complete_Study_Guide.docx) ([Markdown](docs/SchemeSaathi_Complete_Study_Guide.md)) — 12-chapter complete B.Tech study guide
-- [docs/SchemeSaathi_Interview_QA.docx](docs/SchemeSaathi_Interview_QA.docx) ([Markdown](docs/SchemeSaathi_Interview_QA.md)) — Comprehensive placement interview Q&A
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/DATA_SOURCES_AND_PIPELINE.md](docs/DATA_SOURCES_AND_PIPELINE.md) · [docs/ELIGIBILITY_ENGINE.md](docs/ELIGIBILITY_ENGINE.md) · [docs/RAG_EXPLAINED.md](docs/RAG_EXPLAINED.md) · [docs/API_REFERENCE.md](docs/API_REFERENCE.md) · [docs/PROJECT_WALKTHROUGH.md](docs/PROJECT_WALKTHROUGH.md) · [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+- [docs/SchemeSaathi_Complete_Study_Guide.docx](docs/SchemeSaathi_Complete_Study_Guide.docx) ([Markdown](docs/SchemeSaathi_Complete_Study_Guide.md)) — 13-chapter B.Tech interview study guide
+- [docs/SchemeSaathi_Interview_QA.docx](docs/SchemeSaathi_Interview_QA.docx) ([Markdown](docs/SchemeSaathi_Interview_QA.md)) — Technical Q&A with conceptual & interview-ready answers
 - [docs/SCHEMESAATHI_RESUME_BULLETS.md](docs/SCHEMESAATHI_RESUME_BULLETS.md) — ATS-friendly 4-bullet & 3-bullet resume entries
 
 ---
 
-## Author & Contact
+## Author
 
 **Made by Mehul Dangda** · B.Tech IT Undergrad · SKIT Jaipur  
 - **GitHub:** https://github.com/mehuldangda  

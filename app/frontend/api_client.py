@@ -8,6 +8,8 @@ from typing import Any, Optional
 import httpx
 import streamlit as st
 
+DEFAULT_TIMEOUT = httpx.Timeout(connect=5.0, read=35.0, write=10.0, pool=5.0)
+
 
 def resolve_backend_url() -> str:
     """Resolve BACKEND_URL from env vars first, then Streamlit secrets, defaulting to local API."""
@@ -24,13 +26,18 @@ def resolve_backend_url() -> str:
 
 
 class BackendAPIError(RuntimeError):
-    """Raised when the FastAPI backend is unreachable or returns an error status."""
+    """Raised when the FastAPI backend is unreachable, times out, or returns an error status."""
+
+    def __init__(self, message: str, error_kind: str = "http", status_code: Optional[int] = None) -> None:
+        super().__init__(message)
+        self.error_kind = error_kind
+        self.status_code = status_code
 
 
 class SchemeSaathiClient:
     """Thin REST client wrapping SchemeSaathi FastAPI endpoints."""
 
-    def __init__(self, base_url: Optional[str] = None, timeout: float = 30.0) -> None:
+    def __init__(self, base_url: Optional[str] = None, timeout: httpx.Timeout | float = DEFAULT_TIMEOUT) -> None:
         self.base_url = (base_url or resolve_backend_url()).rstrip("/")
         self.timeout = timeout
 
@@ -39,10 +46,22 @@ class SchemeSaathiClient:
         try:
             with httpx.Client(timeout=self.timeout) as client:
                 response = client.request(method, url, **kwargs)
-        except httpx.RequestError as exc:
+        except httpx.TimeoutException as exc:
+            raise BackendAPIError(
+                "Request to the SchemeSaathi backend timed out while waiting for the server response. "
+                "Please try again or narrow your question to a single scheme.",
+                error_kind="timeout",
+            ) from exc
+        except httpx.ConnectError as exc:
             raise BackendAPIError(
                 f"Unable to connect to the SchemeSaathi backend at {self.base_url}. "
-                "Please ensure the FastAPI server is running."
+                "Please ensure the FastAPI server is running.",
+                error_kind="connect",
+            ) from exc
+        except httpx.RequestError as exc:
+            raise BackendAPIError(
+                f"Network error while communicating with the SchemeSaathi backend ({type(exc).__name__}).",
+                error_kind="network",
             ) from exc
 
         if response.status_code >= 400:
@@ -51,9 +70,19 @@ class SchemeSaathiClient:
                 detail = response.json().get("detail", detail)
             except ValueError:
                 pass
-            raise BackendAPIError(f"Backend returned HTTP {response.status_code}: {detail}")
+            raise BackendAPIError(
+                f"Backend returned HTTP {response.status_code}: {detail}",
+                error_kind="http",
+                status_code=response.status_code,
+            )
 
-        return response.json()
+        try:
+            return response.json()
+        except ValueError as exc:
+            raise BackendAPIError(
+                "Backend returned an invalid JSON payload.",
+                error_kind="invalid_payload",
+            ) from exc
 
     def health(self) -> dict[str, Any]:
         return self._request("GET", "/health")
@@ -98,6 +127,28 @@ class SchemeSaathiClient:
             payload["category_filter"] = category_filter
         return self._request("POST", "/eligibility/evaluate", json=payload)
 
+    def discover_schemes(
+        self,
+        profile: dict[str, Any],
+        central_only: bool = False,
+    ) -> dict[str, Any]:
+        return self._request(
+            "POST",
+            "/eligibility/discover",
+            json={"profile": profile, "central_only": central_only},
+        )
+
+    def check_scheme_eligibility(
+        self,
+        scheme_id: str,
+        profile: dict[str, Any],
+    ) -> dict[str, Any]:
+        return self._request(
+            "POST",
+            f"/eligibility/check/{scheme_id}",
+            json={"profile": profile},
+        )
+
     def compare_schemes(self, scheme_ids: list[str]) -> dict[str, Any]:
         return self._request("POST", "/schemes/compare", json={"scheme_ids": scheme_ids})
 
@@ -120,22 +171,6 @@ class SchemeSaathiClient:
             payload["government_level"] = government_level
         return self._request("POST", "/chat/ask", json=payload)
 
-    def search_documents(
-        self,
-        query: str,
-        top_k: int = 5,
-        scheme_id: Optional[str] = None,
-        government_level: Optional[str] = None,
-    ) -> list[dict[str, Any]]:
-        params: dict[str, Any] = {"query": query, "top_k": top_k}
-        if scheme_id:
-            params["scheme_id"] = scheme_id
-        if government_level:
-            params["government_level"] = government_level
-        return self._request("GET", "/retrieval/search", params=params)
 
-
-@st.cache_resource
 def get_api_client() -> SchemeSaathiClient:
-    """Return cached FastAPI REST client."""
     return SchemeSaathiClient()

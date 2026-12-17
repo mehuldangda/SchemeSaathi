@@ -143,18 +143,21 @@ def test_rag_unrelated_query_and_missing_api_key(tmp_path: Path) -> None:
     assert unrel.llm_status == "insufficient_evidence"
     assert unrel.citations == []
 
-    # Missing Gemini API key -> retrieval works, honest notice, no fake LLM answer
+    # Missing Groq API key -> retrieval works, honest notice, no fake LLM answer
     with patch("app.backend.services.rag_service.get_settings") as mock_settings:
-        mock_settings.return_value.gemini_api_key = ""
-        mock_settings.return_value.gemini_model = "gemini-2.5-flash"
+        mock_settings.return_value.groq_api_key = ""
+        mock_settings.return_value.groq_model = "openai/gpt-oss-120b"
+        mock_settings.return_value.groq_timeout_seconds = 20.0
+        mock_settings.return_value.groq_max_tokens = 1024
+        mock_settings.return_value.groq_temperature = 0.1
         no_key = rag.ask(ChatAskRequest(question="What is CSSS income scholarship limit?"))
         assert no_key.llm_used is False
-        assert no_key.llm_status == "gemini_not_configured"
+        assert no_key.llm_status == "groq_not_configured"
         assert len(no_key.citations) >= 1
         assert no_key.citations[0].page_number == 2
 
 
-def test_rag_with_mocked_llm_and_quota_error(tmp_path: Path) -> None:
+def test_rag_with_mocked_llm_and_groq_error_handling(tmp_path: Path) -> None:
     vs_dir = _build_temp_vector_store(tmp_path)
     retriever = RetrievalService(vector_store_dir=vs_dir)
     retriever._embedder = _DeterministicEmbedder()
@@ -162,33 +165,63 @@ def test_rag_with_mocked_llm_and_quota_error(tmp_path: Path) -> None:
     fake_llm = GenericFakeChatModel(
         messages=iter([AIMessage(content="Under CSSS, the parental income limit is Rs. 4.5 lakh [Source 1].")])
     )
-    rag = RAGService(retrieval_service=retriever, llm_client=fake_llm)
+    rag = RAGService(retrieval_service=retriever, llm_client=fake_llm, sleep_fn=lambda _: None)
 
     with patch("app.backend.services.rag_service.get_settings") as mock_settings:
-        mock_settings.return_value.gemini_api_key = "dummy-test-key"
-        mock_settings.return_value.gemini_model = "gemini-2.5-flash"
+        mock_settings.return_value.groq_api_key = "gsk-dummy-test-key"
+        mock_settings.return_value.groq_model = "openai/gpt-oss-120b"
+        mock_settings.return_value.groq_timeout_seconds = 20.0
+        mock_settings.return_value.groq_max_tokens = 1024
+        mock_settings.return_value.groq_temperature = 0.1
         ok_resp = rag.ask(ChatAskRequest(question="What is the CSSS income limit?"))
         assert ok_resp.llm_used is True
         assert ok_resp.llm_status == "generated"
         assert "4.5 lakh" in ok_resp.answer
         assert ok_resp.citations[0].scheme_id == "central-pm-usp-csss"
 
-    class _FailingLLM:
+    class _StatusError(RuntimeError):
+        def __init__(self, msg: str, status_code: int) -> None:
+            super().__init__(msg)
+            self.status_code = status_code
+
+    class _ConfigurableFailLLM:
+        def __init__(self, exc: Exception) -> None:
+            self.exc = exc
+            self.calls = 0
+
         def __call__(self, *args, **kwargs):
-            raise RuntimeError("429 RESOURCE_EXHAUSTED quota exceeded")
+            self.calls += 1
+            raise self.exc
 
         def invoke(self, *args, **kwargs):
-            raise RuntimeError("429 RESOURCE_EXHAUSTED quota exceeded")
+            self.calls += 1
+            raise self.exc
 
-    rag_err = RAGService(retrieval_service=retriever, llm_client=_FailingLLM())
-    with patch("app.backend.services.rag_service.get_settings") as mock_settings:
-        mock_settings.return_value.gemini_api_key = "dummy-test-key"
-        mock_settings.return_value.gemini_model = "gemini-2.5-flash"
-        err_resp = rag_err.ask(ChatAskRequest(question="What is the CSSS income limit?"))
-        assert err_resp.llm_used is False
-        assert err_resp.llm_status == "gemini_quota_or_api_error"
-        assert "quota" in (err_resp.notice or "").lower()
-        assert len(err_resp.citations) >= 1
+    error_cases = [
+        (_StatusError("429 Too Many Requests rate_limit_exceeded", 429), "groq_rate_limit", 3),
+        (_StatusError("Invalid API key provided", 401), "groq_auth_error", 1),
+        (_StatusError("404 model_not_found", 404), "groq_model_not_found", 1),
+        (_StatusError("400 bad request", 400), "groq_bad_request", 1),
+        (_StatusError("413 Payload Too Large", 413), "groq_payload_too_large", 1),
+        (TimeoutError("Request timed out"), "groq_timeout", 3),
+        (_StatusError("503 Service Unavailable", 503), "groq_upstream_error", 3),
+    ]
+
+    for exc, expected_status, expected_calls in error_cases:
+        failing_llm = _ConfigurableFailLLM(exc)
+        rag_err = RAGService(retrieval_service=retriever, llm_client=failing_llm, sleep_fn=lambda _: None)
+        with patch("app.backend.services.rag_service.get_settings") as mock_settings:
+            mock_settings.return_value.groq_api_key = "gsk-dummy-test-key"
+            mock_settings.return_value.groq_model = "openai/gpt-oss-120b"
+            mock_settings.return_value.groq_timeout_seconds = 20.0
+            mock_settings.return_value.groq_max_tokens = 1024
+            mock_settings.return_value.groq_temperature = 0.1
+            resp = rag_err.ask(ChatAskRequest(question="What is the CSSS income limit?"))
+            assert resp.llm_used is False
+            assert resp.llm_status == expected_status
+            assert failing_llm.calls == expected_calls
+            assert len(resp.citations) >= 1
+            assert len(resp.retrieved_chunks) >= 1
 
 
 def test_production_vector_store_exists_if_built() -> None:
@@ -211,8 +244,11 @@ def test_scheme_filtered_generic_question_retrieves_target_scheme(tmp_path: Path
     )
     rag = RAGService(retrieval_service=retriever, llm_client=fake_llm)
     with patch("app.backend.services.rag_service.get_settings") as mock_settings:
-        mock_settings.return_value.gemini_api_key = "dummy-test-key"
-        mock_settings.return_value.gemini_model = "gemini-3.5-flash-lite"
+        mock_settings.return_value.groq_api_key = "gsk-dummy-test-key"
+        mock_settings.return_value.groq_model = "openai/gpt-oss-120b"
+        mock_settings.return_value.groq_timeout_seconds = 20.0
+        mock_settings.return_value.groq_max_tokens = 1024
+        mock_settings.return_value.groq_temperature = 0.1
         resp = rag.ask(
             ChatAskRequest(
                 question="what is this scheme for",

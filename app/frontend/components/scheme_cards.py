@@ -1,4 +1,4 @@
-"""Reusable display components for scheme cards, inline scheme details, and citations."""
+"""Reusable display components for Discovery results, Follow-Up details, and RAG citations."""
 
 from __future__ import annotations
 
@@ -7,6 +7,13 @@ from typing import Any
 
 import streamlit as st
 
+DISCOVERY_BADGE_META = {
+    "Matches Your Profile": ("green", ":material/check_circle:"),
+    "May Apply — More Details Needed": ("orange", ":material/help:"),
+    "Not Eligible / Does Not Match": ("red", ":material/cancel:"),
+    "Unable to Assess": ("gray", ":material/info:"),
+}
+
 OUTCOME_BADGE_META = {
     "Eligible based on available criteria": ("green", ":material/check_circle:"),
     "Potentially eligible / More information needed": ("orange", ":material/help:"),
@@ -14,9 +21,26 @@ OUTCOME_BADGE_META = {
     "Unable to determine": ("gray", ":material/info:"),
 }
 
+FRIENDLY_FIELD_NAMES = {
+    "state": "State of domicile",
+    "age": "Age",
+    "social_category": "Social category",
+    "annual_family_income": "Annual family income",
+    "education_status": "Student / enrollment status",
+    "education_level": "Course / education level",
+    "gender": "Gender",
+    "previous_exam_percentage": "Qualifying exam %",
+    "has_disability": "Disability status (>=40%)",
+    "disability_percentage": "Disability %",
+    "is_orphan_or_single_parent_child": "Orphan / PM CARES / Shaheed ward",
+    "is_ward_of_beedi_cine_mine_worker": "Beedi / Cine / Mine worker ward",
+}
+
 
 def render_outcome_badge(outcome: str) -> None:
-    color, icon = OUTCOME_BADGE_META.get(outcome, ("gray", ":material/info:"))
+    color, icon = DISCOVERY_BADGE_META.get(
+        outcome, OUTCOME_BADGE_META.get(outcome, ("gray", ":material/info:"))
+    )
     st.badge(outcome, icon=icon, color=color)
 
 
@@ -30,77 +54,113 @@ def _status_pill_html(status: str) -> str:
     return f'<span class="ss-status-pill {cls}">{html.escape(status)}</span>'
 
 
-def render_eligibility_result_card(result: dict[str, Any], on_select_details: Any = None) -> None:
-    """Render one scheme's deterministic eligibility outcome and condition-by-condition breakdown."""
+def render_condition_table(conditions: list[dict[str, Any]]) -> None:
+    """Render deterministic PASS/FAIL/UNKNOWN breakdown as a wrapped responsive HTML table."""
+    if not conditions:
+        return
+    row_html = []
+    for c in conditions:
+        user_val = "Not provided" if c["user_value"] is None else str(c["user_value"])
+        row_html.append(
+            "<tr>"
+            f"<td><strong>{html.escape(str(c['condition_label']))}</strong></td>"
+            f"<td>{_status_pill_html(str(c['status']))}</td>"
+            f"<td>{html.escape(user_val)}</td>"
+            f"<td>{html.escape(str(c['required_condition']))}</td>"
+            f"<td>{html.escape(str(c['explanation']))}</td>"
+            f"<td><code>{html.escape(str(c['source_reference']))}</code></td>"
+            "</tr>"
+        )
+    st.html(
+        "<div class='ss-table-wrap'>"
+        "<table class='ss-table'>"
+        "<thead><tr>"
+        "<th>Condition</th><th>Status</th><th>Your Value</th>"
+        "<th>Required</th><th>Explanation</th><th>Source Ref</th>"
+        "</tr></thead>"
+        f"<tbody>{''.join(row_html)}</tbody>"
+        "</table></div>"
+    )
+
+
+def render_discovery_card(item: dict[str, Any], on_check_eligibility: Any = None) -> None:
+    """Render one categorized Discovery-First card with Check Eligibility action."""
+    bucket = item["discovery_bucket"]
+    elig = item["eligibility_result"]
+
     with st.container(border=True):
-        render_outcome_badge(result["outcome"])
-        st.markdown(f"### {result['scheme_name']}")
-
+        render_outcome_badge(bucket)
+        st.markdown(f"### {item['scheme_name']}")
         st.markdown(
-            f":blue-badge[{result['government_level']} · {result['state']}] "
-            f":gray-badge[{result['scheme_category']}] "
-            f"· **{result['responsible_department']}**"
+            f":blue-badge[{item['government_level']} · {item['state']}] "
+            f":gray-badge[{item['scheme_category']}] "
+            f"· **{item['responsible_department']}**"
         )
-        st.write(result["short_purpose"])
-        st.caption(
-            f"{result['summary_reason']}  "
-            f"(Checks: **{result['passed_count']} PASS**, **{result['failed_count']} FAIL**, **{result['unknown_count']} UNKNOWN**)"
-        )
+        st.write(item["short_purpose"])
+        st.caption(f"**Benefit:** {item['benefits_summary']}")
 
-        conditions = result.get("conditions", [])
+        missing_fields = item.get("missing_fields", [])
+        if bucket == "May Apply — More Details Needed" and missing_fields:
+            friendly = [FRIENDLY_FIELD_NAMES.get(f, f) for f in missing_fields]
+            st.info(
+                f"**Missing details needed to confirm:** {', '.join(friendly)}",
+                icon=":material/help_outline:",
+            )
+        elif bucket == "Matches Your Profile":
+            st.caption(
+                f"Preliminary match ({elig['passed_count']} PASS, 0 FAIL). "
+                "Always verify institution-level criteria and documents before applying."
+            )
+        elif bucket == "Not Eligible / Does Not Match":
+            st.caption(f"**Reason:** {item['summary_reason']}")
+        else:
+            st.caption(item["summary_reason"])
+
+        conditions = elig.get("conditions", [])
         if conditions:
             with st.expander("View rule-by-rule condition breakdown", icon=":material/rule:"):
-                row_html = []
-                for c in conditions:
-                    user_val = "Not provided" if c["user_value"] is None else str(c["user_value"])
-                    row_html.append(
-                        "<tr>"
-                        f"<td><strong>{html.escape(str(c['condition_label']))}</strong></td>"
-                        f"<td>{_status_pill_html(str(c['status']))}</td>"
-                        f"<td>{html.escape(user_val)}</td>"
-                        f"<td>{html.escape(str(c['required_condition']))}</td>"
-                        f"<td>{html.escape(str(c['explanation']))}</td>"
-                        f"<td><code>{html.escape(str(c['source_reference']))}</code></td>"
-                        "</tr>"
-                    )
-                st.html(
-                    "<div class='ss-table-wrap'>"
-                    "<table class='ss-table'>"
-                    "<thead><tr>"
-                    "<th>Condition</th><th>Status</th><th>Your Value</th>"
-                    "<th>Required</th><th>Explanation</th><th>Source Ref</th>"
-                    "</tr></thead>"
-                    f"<tbody>{''.join(row_html)}</tbody>"
-                    "</table></div>"
-                )
+                render_condition_table(conditions)
 
         with st.container(horizontal=True, wrap=True, horizontal_alignment="distribute"):
             st.link_button(
                 "Official source",
-                result["official_source_url"],
+                item["official_source_url"],
                 icon=":material/open_in_new:",
             )
-            if on_select_details is not None:
+            if on_check_eligibility is not None:
+                btn_text = "Check Eligibility" if bucket != "Not Eligible / Does Not Match" else "View Details"
                 if st.button(
-                    "View details & checklist",
-                    key=f"details_btn_{result['scheme_id']}",
-                    icon=":material/description:",
+                    btn_text,
+                    key=f"check_btn_{item['scheme_id']}",
+                    type="primary" if bucket == "May Apply — More Details Needed" else "secondary",
+                    icon=":material/fact_check:",
                 ):
-                    on_select_details(result["scheme_id"])
+                    on_check_eligibility(item["scheme_id"])
 
 
 def render_scheme_detail_view(
     detail: dict[str, Any],
     on_back: Any = None,
     on_ask_scheme: Any = None,
+    check_result: dict[str, Any] | None = None,
 ) -> None:
-    """Render full scheme details, document checklist, application steps, and source provenance."""
+    """Render full scheme details, deterministic condition table, checklist, and provenance."""
     if on_back is not None:
-        if st.button("Back to schemes", icon=":material/arrow_back:"):
+        if st.button("Back to discovery results", icon=":material/arrow_back:"):
             on_back()
 
     with st.container(border=True):
-        st.markdown(f"## {detail['scheme_name']}")
+        if check_result is not None:
+            elig = check_result["eligibility_result"]
+            render_outcome_badge(check_result["discovery_bucket"])
+            st.markdown(f"## {detail['scheme_name']}")
+            st.caption(
+                f"{elig['summary_reason']} "
+                f"(Checks: **{elig['passed_count']} PASS**, **{elig['failed_count']} FAIL**, **{elig['unknown_count']} UNKNOWN**)"
+            )
+        else:
+            st.markdown(f"## {detail['scheme_name']}")
+
         st.markdown(
             f":blue-badge[{detail['government_level']} — {detail['state']}] "
             f":gray-badge[{detail['scheme_category']}] "
@@ -112,7 +172,13 @@ def render_scheme_detail_view(
         c1.markdown(f"**Department:** {detail['responsible_department']}")
         c2.markdown(f"**Period / Academic year:** {detail.get('academic_year_or_period') or 'Not specified'}")
 
-        with st.container(horizontal=True):
+        if detail.get("limitations_or_notes"):
+            st.warning(
+                f"**Official verification & institutional requirements:** {detail['limitations_or_notes']}",
+                icon=":material/verified:",
+            )
+
+        with st.container(horizontal=True, wrap=True):
             st.link_button("Official guidelines PDF", detail["official_source_url"], icon=":material/open_in_new:")
             if detail.get("application_portal_url"):
                 st.link_button(
@@ -123,6 +189,12 @@ def render_scheme_detail_view(
             if on_ask_scheme is not None:
                 if st.button("Ask SchemeSaathi about this scheme", type="primary", icon=":material/forum:"):
                     on_ask_scheme(detail["scheme_id"])
+
+    if check_result is not None and check_result["eligibility_result"].get("conditions"):
+        with st.container(border=True):
+            st.markdown("#### :material/rule: Deterministic rule evaluation breakdown")
+            st.caption(check_result.get("disclaimer", ""))
+            render_condition_table(check_result["eligibility_result"]["conditions"])
 
     col_left, col_right = st.columns(2)
 
@@ -185,8 +257,6 @@ def render_scheme_detail_view(
             )
             if sdoc.get("source_notes"):
                 st.caption(sdoc["source_notes"])
-        if detail.get("limitations_or_notes"):
-            st.info(detail["limitations_or_notes"], icon=":material/info:")
 
 
 def render_citations(citations: list[dict[str, Any]]) -> None:

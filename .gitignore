@@ -28,6 +28,7 @@ data/processed/*.db
 # Logs & temporary files
 logs/
 *.log
+~$*
 .DS_Store
 Thumbs.db
 tmp/

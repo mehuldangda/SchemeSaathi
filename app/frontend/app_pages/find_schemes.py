@@ -1,4 +1,4 @@
-"""Find Schemes page: simplified profile entry, deterministic matches, and inline details."""
+"""Find Schemes page: Discovery First -> Scheme Selection -> Scheme-Specific Follow-Up Verification."""
 
 from __future__ import annotations
 
@@ -6,21 +6,26 @@ import streamlit as st
 
 from app.frontend.api_client import BackendAPIError, get_api_client
 from app.frontend.components.layout import render_footer, render_page_header
-from app.frontend.components.profile_form import render_profile_form
+from app.frontend.components.profile_form import (
+    build_profile_payload_from_draft,
+    default_profile_state,
+    render_followup_questions_form,
+    render_profile_form,
+)
 from app.frontend.components.scheme_cards import (
-    render_eligibility_result_card,
+    render_discovery_card,
     render_scheme_detail_view,
 )
 
 client = get_api_client()
 
 
-def open_scheme_details(scheme_id: str) -> None:
+def open_scheme_check(scheme_id: str) -> None:
     st.session_state["selected_scheme_id"] = scheme_id
     st.rerun()
 
 
-def close_scheme_details() -> None:
+def close_scheme_check() -> None:
     st.session_state["selected_scheme_id"] = None
     st.rerun()
 
@@ -30,104 +35,157 @@ def ask_about_scheme(scheme_id: str) -> None:
     st.switch_page("app_pages/ask_assistant.py")
 
 
-# Inline Scheme Details View when a user clicks "View details & checklist"
+# -----------------------------------------------------------------------------
+# Stage 2 & 3: Selected Scheme Verification + Unresolved Follow-Up Questions
+# -----------------------------------------------------------------------------
 selected_id = st.session_state.get("selected_scheme_id")
 if selected_id:
     render_page_header(
-        "SCHEME DETAILS & CHECKLIST",
-        "Official guidelines & required documents",
-        "Review verified benefits, eligibility criteria, application steps, and document checklists.",
+        "STEP 02 · CHECK SCHEME ELIGIBILITY",
+        "Verify scheme eligibility & required documents",
+        "Answer only unresolved scheme-specific questions, inspect rules, and review your official document checklist.",
     )
+    st.session_state.setdefault("profile_draft", default_profile_state())
+    session_profile = st.session_state.get("submitted_profile_payload")
+    if session_profile is None:
+        session_profile = build_profile_payload_from_draft(st.session_state["profile_draft"])
+
     try:
         detail = client.get_scheme(selected_id)
-        render_scheme_detail_view(
-            detail,
-            on_back=close_scheme_details,
-            on_ask_scheme=ask_about_scheme,
-        )
+        check_res = client.check_scheme_eligibility(selected_id, session_profile)
     except BackendAPIError as exc:
         st.error(str(exc), icon=":material/error:")
-        if st.button("Back to schemes", icon=":material/arrow_back:"):
-            close_scheme_details()
+        if st.button("Back to discovery results", icon=":material/arrow_back:"):
+            close_scheme_check()
+        render_footer()
+        st.stop()
+
+    missing_specs = check_res.get("missing_field_specs", [])
+    if missing_specs and check_res.get("discovery_bucket") == "May Apply — More Details Needed":
+        updates, updated_submitted = render_followup_questions_form(selected_id, missing_specs)
+        if updated_submitted and updates:
+            draft = st.session_state["profile_draft"]
+            for k, v in updates.items():
+                draft[k] = v
+                if k == "education_status":
+                    if v == "Enrolled / Studying":
+                        draft["is_student"] = True
+                    elif v == "Not Enrolled":
+                        draft["is_student"] = False
+            merged_payload = build_profile_payload_from_draft(draft)
+            st.session_state["submitted_profile_payload"] = merged_payload
+            try:
+                central_only = bool(st.session_state.get("submitted_central_only", draft.get("central_only", False)))
+                st.session_state["discovery_results"] = client.discover_schemes(
+                    profile=merged_payload,
+                    central_only=central_only,
+                )
+            except BackendAPIError:
+                pass
+            st.rerun()
+
+    render_scheme_detail_view(
+        detail,
+        on_back=close_scheme_check,
+        on_ask_scheme=ask_about_scheme,
+        check_result=check_res,
+    )
     render_footer()
     st.stop()
 
-# Default Find Schemes View
+
+# -----------------------------------------------------------------------------
+# Stage 1: Discovery-First Minimal Profile & Categorized Results
+# -----------------------------------------------------------------------------
 render_page_header(
-    "STEP 01 · PROFILE & ELIGIBILITY",
+    "STEP 01 · DISCOVERY FIRST",
     "Find relevant schemes",
-    "Fill in what you know—any field left blank or 'Prefer not to say' is marked UNKNOWN rather than assumed.",
+    "Start with just your State of residence. Optional fields refine your matches without blocking discovery.",
 )
 
-profile_payload, submitted = render_profile_form()
+profile_payload, central_only, submitted = render_profile_form()
 
 if submitted and profile_payload is not None:
-    with st.spinner("Evaluating structured eligibility rules..."):
+    with st.spinner("Discovering schemes matching your profile..."):
         try:
-            response = client.evaluate_eligibility(profile=profile_payload)
+            response = client.discover_schemes(profile=profile_payload, central_only=central_only)
             st.session_state["submitted_profile_payload"] = profile_payload
-            st.session_state["evaluated_results"] = response
+            st.session_state["submitted_central_only"] = central_only
+            st.session_state["discovery_results"] = response
         except BackendAPIError as exc:
             st.error(str(exc), icon=":material/error:")
 
-evaluated = st.session_state.get("evaluated_results")
+discovery = st.session_state.get("discovery_results")
 
-if evaluated:
-    results = evaluated.get("results", [])
-    st.markdown("### Your eligibility results")
-    st.caption(evaluated.get("disclaimer", ""))
-
-    eligible_cnt = sum(1 for r in results if r["outcome"] == "Eligible based on available criteria")
-    potential_cnt = sum(1 for r in results if r["outcome"] == "Potentially eligible / More information needed")
-    not_elig_cnt = sum(1 for r in results if r["outcome"] == "Not eligible based on stated criteria")
-    unknown_cnt = sum(1 for r in results if r["outcome"] == "Unable to determine")
+if discovery:
+    st.markdown("### Scheme discovery results")
+    st.caption(discovery.get("disclaimer", ""))
 
     c1, c2, c3, c4 = st.columns(4)
-    c1.metric("Eligible (available criteria)", eligible_cnt)
-    c2.metric("More info needed", potential_cnt)
-    c3.metric("Not eligible", not_elig_cnt)
-    c4.metric("Unable to determine", unknown_cnt)
+    c1.metric("Matches Your Profile", discovery.get("matches_count", 0))
+    c2.metric("May Apply (Need Details)", discovery.get("may_apply_count", 0))
+    c3.metric("Not Eligible", discovery.get("not_eligible_count", 0))
+    c4.metric("Unable to Assess", discovery.get("unable_count", 0))
 
-    f1, f2, f3, f4 = st.columns(4)
-    levels = ["All", "Central", "State"]
-    states = ["All"] + sorted({r["state"] for r in results})
-    categories = ["All"] + sorted({r["scheme_category"] for r in results})
-    outcomes = [
-        "All",
-        "Eligible based on available criteria",
-        "Potentially eligible / More information needed",
-        "Not eligible based on stated criteria",
-        "Unable to determine",
-    ]
-
+    f1, f2 = st.columns(2)
+    all_items = (
+        discovery.get("matches", [])
+        + discovery.get("may_apply", [])
+        + discovery.get("not_eligible", [])
+        + discovery.get("unable_to_assess", [])
+    )
     with f1:
-        sel_level = st.selectbox("Government level", levels)
+        sel_level = st.selectbox("Filter by Government level", ["All", "Central", "State"])
     with f2:
-        sel_state = st.selectbox("Scope / State", states)
-    with f3:
-        sel_cat = st.selectbox("Category", categories)
-    with f4:
-        sel_outcome = st.selectbox("Eligibility status", outcomes)
+        sel_cat = st.selectbox(
+            "Filter by Category",
+            ["All"] + sorted({r["scheme_category"] for r in all_items}),
+        )
 
-    filtered = [
-        r
-        for r in results
-        if (sel_level == "All" or r["government_level"] == sel_level)
-        and (sel_state == "All" or r["state"] == sel_state)
-        and (sel_cat == "All" or r["scheme_category"] == sel_cat)
-        and (sel_outcome == "All" or r["outcome"] == sel_outcome)
-    ]
+    def _keep(item: dict) -> bool:
+        return (sel_level == "All" or item["government_level"] == sel_level) and (
+            sel_cat == "All" or item["scheme_category"] == sel_cat
+        )
 
-    if not filtered:
-        st.info("No schemes match the selected filters. Try broadening one of the filter dropdowns.")
-    else:
-        st.caption(f"Showing {len(filtered)} of {len(results)} evaluated schemes.")
-        for res in filtered:
-            render_eligibility_result_card(res, on_select_details=open_scheme_details)
+    matches = [x for x in discovery.get("matches", []) if _keep(x)]
+    may_apply = [x for x in discovery.get("may_apply", []) if _keep(x)]
+    not_eligible = [x for x in discovery.get("not_eligible", []) if _keep(x)]
+    unable = [x for x in discovery.get("unable_to_assess", []) if _keep(x)]
+
+    if matches:
+        st.markdown("#### :material/check_circle: Matches Your Profile")
+        st.caption(
+            "All currently checked mandatory criteria pass. Click 'Check Eligibility' to verify documents and institutional conditions."
+        )
+        for item in matches:
+            render_discovery_card(item, on_check_eligibility=open_scheme_check)
+
+    if may_apply:
+        st.markdown("#### :material/help: May Apply — More Details Needed")
+        st.caption(
+            "No rules failed based on your current inputs. Click 'Check Eligibility' on any scheme below to answer its missing questions."
+        )
+        for item in may_apply:
+            render_discovery_card(item, on_check_eligibility=open_scheme_check)
+
+    if not matches and not may_apply:
+        st.info("No matching or potentially eligible schemes match the selected category/level filter.")
+
+    if not_eligible:
+        with st.expander(f"Not Eligible / Does Not Match ({len(not_eligible)})", expanded=False):
+            st.caption("Collapsed automatically because at least one verified mandatory criterion failed.")
+            for item in not_eligible:
+                render_discovery_card(item, on_check_eligibility=open_scheme_check)
+
+    if unable:
+        with st.expander(f"Unable to Assess ({len(unable)})", expanded=False):
+            st.caption("Official structured criteria are incomplete or unverified for these entries.")
+            for item in unable:
+                render_discovery_card(item, on_check_eligibility=open_scheme_check)
 else:
-    st.markdown("### Browse verified schemes")
+    st.markdown("### Browse active verified schemes")
     st.caption(
-        "Submit your profile above to evaluate PASS / FAIL / UNKNOWN eligibility, or browse the active verified schemes below."
+        "Click **Discover Relevant Schemes** above to filter by eligibility, or inspect any scheme directly below."
     )
     try:
         all_schemes = client.list_schemes()
@@ -145,7 +203,7 @@ else:
                 ["All"] + sorted({s["scheme_category"] for s in all_schemes}),
             )
         with f3:
-            browse_search = st.text_input("Search by name or department", placeholder="e.g., AICTE, CSSS, SC")
+            browse_search = st.text_input("Search by name or department", placeholder="e.g., AICTE, CSSS, ST")
 
         shown = [
             s
@@ -154,26 +212,30 @@ else:
             and (browse_cat == "All" or s["scheme_category"] == browse_cat)
             and (
                 not browse_search.strip()
-                or browse_search.strip().lower()
-                in (s["scheme_name"] + " " + s["short_purpose"] + " " + s["responsible_department"]).lower()
+                or browse_search.strip().lower() in s["scheme_name"].lower()
+                or browse_search.strip().lower() in s["responsible_department"].lower()
+                or browse_search.strip().lower() in s["short_purpose"].lower()
             )
         ]
-        st.caption(f"Showing {len(shown)} of {len(all_schemes)} verified schemes.")
-        for s in shown:
+
+        st.caption(f"Showing {len(shown)} of {len(all_schemes)} verified active schemes.")
+        for sch in shown:
             with st.container(border=True):
-                st.markdown(f"#### {s['scheme_name']}")
+                st.markdown(f"#### {sch['scheme_name']}")
                 st.markdown(
-                    f":blue-badge[{s['government_level']} · {s['state']}] "
-                    f":gray-badge[{s['scheme_category']}] · **{s['responsible_department']}**"
+                    f":blue-badge[{sch['government_level']} · {sch['state']}] "
+                    f":gray-badge[{sch['scheme_category']}] "
+                    f"· **{sch['responsible_department']}**"
                 )
-                st.write(s["short_purpose"])
-                with st.container(horizontal=True, horizontal_alignment="distribute"):
-                    st.link_button("Official source", s["official_source_url"], icon=":material/open_in_new:")
+                st.write(sch["short_purpose"])
+                st.caption(f"**Benefits:** {sch['benefits_summary']}")
+                with st.container(horizontal=True, wrap=True, horizontal_alignment="distribute"):
+                    st.link_button("Official source", sch["official_source_url"], icon=":material/open_in_new:")
                     if st.button(
-                        "View details & checklist",
-                        key=f"browse_det_{s['scheme_id']}",
-                        icon=":material/description:",
+                        "Check Eligibility",
+                        key=f"browse_det_{sch['scheme_id']}",
+                        icon=":material/fact_check:",
                     ):
-                        open_scheme_details(s["scheme_id"])
+                        open_scheme_check(sch["scheme_id"])
 
 render_footer()

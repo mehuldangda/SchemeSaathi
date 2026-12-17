@@ -20,14 +20,14 @@ st.html(
         <span class="ss-hero-serif">before you apply</span><span class="ss-accent-dot">.</span>
       </h1>
       <p class="ss-hero-lead">
-        Enter a few basic profile details to check eligibility against verified official rules—never LLM
-        guesses—and ask questions grounded in official Central &amp; Rajasthan PDF guidelines with exact page citations.
+        Discover relevant Central &amp; Rajasthan schemes with just your state, verify scheme-specific eligibility
+        deterministically—never LLM guesses—and ask English or Hindi questions grounded in official PDF citations.
       </p>
     </section>
     """
 )
 
-with st.container(horizontal=True):
+with st.container(horizontal=True, wrap=True):
     if st.button("Find Relevant Schemes", type="primary", icon=":material/person_search:"):
         st.session_state["selected_scheme_id"] = None
         st.switch_page("app_pages/find_schemes.py")
@@ -45,10 +45,10 @@ with s1:
         st.html(
             """
             <div class="ss-step-badge">01</div>
-            <div class="ss-card-title">Enter basic profile details</div>
+            <div class="ss-card-title">Discover with minimal info</div>
             <p class="ss-card-copy">
-              Share core information like age, state, annual family income, social category, and student status.
-              Optional fields stay tucked away, and no Aadhaar or bank details are ever requested.
+              Start with only your state of residence (and optional age, category, student status, or income).
+              Missing fields never penalize your results, and Aadhaar or bank details are never asked.
             </p>
             """
         )
@@ -58,10 +58,10 @@ with s2:
         st.html(
             """
             <div class="ss-step-badge">02</div>
-            <div class="ss-card-title">Discover matching schemes</div>
+            <div class="ss-card-title">Verify scheme-specific rules</div>
             <p class="ss-card-copy">
-              A deterministic rule engine evaluates your profile with explicit PASS, FAIL, or UNKNOWN status per
-              criterion. Missing details are never treated as passing.
+              Select any scheme and click Check Eligibility to answer only its unresolved criteria.
+              Our pure-Python rule engine outputs transparent PASS, FAIL, or UNKNOWN verdicts.
             </p>
             """
         )
@@ -71,10 +71,10 @@ with s3:
         st.html(
             """
             <div class="ss-step-badge">03</div>
-            <div class="ss-card-title">Understand rules &amp; ask sources</div>
+            <div class="ss-card-title">Review checklists &amp; ask PDFs</div>
             <p class="ss-card-copy">
-              Inspect document checklists, compare schemes side by side, or ask SchemeSaathi in English or Hindi
-              with verifiable PDF and page-number citations.
+              Inspect required document checklists, compare schemes side by side, or ask SchemeSaathi via Groq + FAISS
+              in English or Hindi with exact PDF and page-number citations.
             </p>
             """
         )
@@ -99,8 +99,8 @@ with left:
             "- **Official PDFs as primary sources:** Built exclusively from text-extractable circulars and FAQs "
             "published on the National Scholarship Portal (`scholarships.gov.in`), Rajasthan HTE (`hte.rajasthan.gov.in`), "
             "and Rajasthan SJE (`sje.rajasthan.gov.in`).\n"
-            "- **Deterministic eligibility, never LLM guessing:** The LLM never approves or rejects applicants; every "
-            "condition is evaluated by structured Python rules.\n"
+            "- **Deterministic eligibility, never LLM guessing:** Groq never approves or rejects applicants; every "
+            "condition is evaluated by structured Python rules with three-valued (`PASS`/`FAIL`/`UNKNOWN`) logic.\n"
             "- **Grounded citations & honest exclusions:** Responses cite exact PDF names and page numbers. Schemes "
             "whose official PDFs are un-OCRed image scans are excluded rather than guessed from unofficial blogs."
         )
@@ -110,7 +110,7 @@ with right:
         st.markdown("#### :material/inventory_2: Verified active coverage")
         st.markdown(
             f"- **{schemes_count} verified active schemes** (16 Central · 3 Rajasthan)\n"
-            "- **33 official guideline & FAQ PDFs** indexed by page\n"
+            "- **33 official guideline & FAQ PDFs** (**1,434 indexed chunks**)\n"
             "- **Covers:** Higher education, technical degree/diploma (AICTE), merit (CSSS/NMMSS/SVS), "
             "SC/ST/OBC/EBC/DNT, disability (DEPwD/Saksham), coaching, and worker welfare\n"
             "- **Excluded & archived:** 3 scanned/incomplete state entries logged transparently in our audit manifest"

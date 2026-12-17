@@ -3,338 +3,244 @@
 **Project:** SchemeSaathi — AI-Powered Government Scheme Discovery & Eligibility Assistant  
 **Author:** Mehul Dangda (B.Tech IT Undergrad · SKIT Jaipur)  
 **Repository:** https://github.com/mehuldangda/SchemeSaathi  
-**Architecture:** Streamlit Frontend + FastAPI Backend + SQLite + Rule Engine + LangChain + Multilingual MiniLM + FAISS + Gemini API
+**Stack:** Python 3.11 · Streamlit · FastAPI · Pydantic v2 · SQLite · LangChain (`langchain-groq`) · Groq API · Sentence Transformers · FAISS · PyMuPDF · Pytest
 
 ---
 
 ## Table of Contents
 
-1. Chapter 1 — Project Introduction  
-2. Chapter 2 — Python Application Architecture (Frontend, Backend, REST APIs, Pydantic)  
-3. Chapter 3 — Database Design & SQLite  
-4. Chapter 4 — Deterministic Rule-Based Eligibility Engine  
-5. Chapter 5 — Official Data Collection & Document Processing  
-6. Chapter 6 — NLP & Multilingual Embeddings  
-7. Chapter 7 — FAISS & Vector Search  
-8. Chapter 8 — RAG Pipeline & Gemini Integration  
-9. Chapter 9 — Testing & Retrieval Evaluation  
-10. Chapter 10 — Deployment & Hosting Architecture  
-11. Chapter 11 — Known Limitations & Future Improvements  
-12. Chapter 12 — Complete Codebase Walkthrough & Request Tracing  
+1. Chapter 1 — Project Overview  
+2. Chapter 2 — Python Architecture (Frontend, Backend, FastAPI, Streamlit, REST, Pydantic)  
+3. Chapter 3 — Database (SQLite vs MySQL & Coexistence with FAISS)  
+4. Chapter 4 — Discovery-First & Deterministic Eligibility Engine  
+5. Chapter 5 — Document Processing & PDF Extraction  
+6. Chapter 6 — Embeddings & Multilingual Semantic Search  
+7. Chapter 7 — FAISS Vector Search  
+8. Chapter 8 — RAG Pipeline & LangChain Integration  
+9. Chapter 9 — Groq API Integration (`ChatGroq`, Model Selection, Error Handling)  
+10. Chapter 10 — End-to-End RAG Question Lifecycle  
+11. Chapter 11 — Testing & Retrieval Evaluation  
+12. Chapter 12 — Deployment & Hosting Architecture  
+13. Chapter 13 — Complete Codebase Walkthrough  
 
 ---
 
-## Chapter 1 — Project Introduction
+## Chapter 1 — Project Overview
 
 ### 1.1 What is SchemeSaathi?
-SchemeSaathi is a full-stack CivicTech web application designed to help citizens—especially college students, scholarship seekers, and families in Rajasthan and across India—discover relevant Central Government and Rajasthan State Government schemes, check whether they satisfy official eligibility rules, review required documents, and ask follow-up questions grounded in verified official government PDFs.
+SchemeSaathi is a full-stack CivicTech platform designed to help students and citizens discover relevant Central Government and Rajasthan State schemes, complete targeted eligibility checks deterministically, inspect required document checklists, compare schemes side-by-side, and ask English or Hindi questions grounded in official government PDFs via FAISS and Groq API.
 
-### 1.2 What Problem Does It Solve?
-Discovering and understanding Indian government welfare schemes involves three practical obstacles:
-1. **Scattered portals:** Scheme circulars live across separate portals (`scholarships.gov.in`, `myscheme.gov.in`, `hte.rajasthan.gov.in`, `sje.rajasthan.gov.in`) wrapped in dense bureaucratic PDFs.
-2. **Hard-to-read eligibility rules:** Thresholds like annual parental income ceilings (₹2.5 lakh vs. ₹4.5 lakh vs. ₹8.0 lakh), disability percentages (`>= 40%`), or merit percentile rules are buried across multi-page circulars.
-3. **LLM hallucination risk:** Asking an ordinary AI chatbot "Am I eligible for X?" frequently yields confident-sounding guesses with wrong income thresholds or fabricated citations.
+### 1.2 Problem Statement & Why It Was Built
+Discovering welfare schemes fails citizens on three fronts: circulars are scattered across separate portals (`scholarships.gov.in`, `myscheme.gov.in`, `hte.rajasthan.gov.in`, `sje.rajasthan.gov.in`), eligibility rules hide strict numeric cutoffs inside multi-page PDFs, and ordinary AI chatbots hallucinate income limits or falsely tell users they qualify when required fields are blank. SchemeSaathi separates **rule evaluation** (pure Python) from **explanatory Q&A** (FAISS + Groq).
 
-SchemeSaathi solves this by **splitting the problem cleanly into two independent systems**: a deterministic **Python Rule Engine** that checks eligibility thresholds transparently, and a **Retrieval-Augmented Generation (RAG) Assistant** that answers descriptive questions exclusively from indexed official PDFs with real page-number citations.
+### 1.3 Main Features
+- **Discovery-First Workflow:** Enter only your State of residence (plus optional Age, Category, Student status, Annual income) to categorize all **19 active schemes** into *Matches Your Profile*, *May Apply — More Details Needed*, *Not Eligible*, or *Unable to Assess*.
+- **Targeted Follow-Up Questions:** Selecting any scheme asks **only** its unresolved criteria from `FIELD_REGISTRY`.
+- **Ask SchemeSaathi (Groq + FAISS RAG):** Bilingual English/Hindi Q&A with 10 clickable FAQ chips, typed Groq error handling, and verifiable PDF page citations.
+- **Scheme Comparison, Document Checklists, Light/Dark Theme & Responsive UI:** Verified across 6 viewports (`360px` to `1440px`) with a custom SVG/PNG/ICO brand identity.
 
-### 1.3 Who Are the Intended Users?
-- College, polytechnic diploma, and postgraduate students checking NSP, AICTE, UGC, and Rajasthan HTE scholarships.
-- SC, ST, OBC, EBC, DNT, PwD, and minority applicants (or children of Beedi/Cine/Mine workers and PM CARES children) identifying welfare and coaching schemes.
-- Parents and career counselors comparing benefits and preparing document checklists before applying on official government portals.
+### 1.4 30-Second & 2-Minute Explanations
 
-### 1.4 Main Features Implemented
-- **4-Tab Navigation:** `Home`, `Find Schemes` (with inline `Scheme Details & Document Checklist`), `Ask SchemeSaathi`, and `Compare Schemes`.
-- **Progressive-Disclosure User Profile:** Collects 5 core fields (Age, State, Annual family income, Social category, Student status) and expands student/disability/special criteria conditionally—never asking for Aadhaar, bank account numbers, passwords, or certificate IDs.
-- **Deterministic Eligibility Evaluation:** Evaluates **19 verified active schemes** (**16 Central**, **3 Rajasthan**) with explicit `PASS`, `FAIL`, and `UNKNOWN` condition breakdowns across 4 official outcomes.
-- **Interactive Document Checklist & Scheme Details:** Separates `officially_required`, `conditional`, and `unconfirmed` documents.
-- **Bilingual RAG Chat (`Ask SchemeSaathi`):** Answers English and Hindi questions grounded in **33 official PDFs** (**1,434 indexed chunks**) with exact `[Source N]` citations showing PDF filename, page number, excerpt, and official link.
-- **Side-by-Side Comparison:** Compares 2 to 4 verified schemes across benefits, income limits, eligibility, required documents, and application steps.
+**30-Second Pitch:**  
+> "SchemeSaathi is a CivicTech platform I built with FastAPI and Streamlit covering 19 Central and Rajasthan schemes across 33 official PDFs. Rather than letting an AI chatbot guess eligibility, it uses a Discovery-First deterministic rule engine with PASS/FAIL/UNKNOWN logic and asks follow-up questions only when needed. For descriptive Q&A, it retrieves page-preserved chunks from FAISS using 384-d multilingual embeddings and generates bilingual cited answers through Groq API."
 
-### 1.5 Ready-to-Speak Introductions
-
-**30-Second Explanation:**  
-> "SchemeSaathi is my full-stack AI CivicTech project that helps students and citizens discover Central and Rajasthan government schemes without relying on guesswork. It pairs two separate systems behind a FastAPI and Streamlit architecture: a pure-Python deterministic rule engine that evaluates structured SQLite eligibility rules with PASS, FAIL, or UNKNOWN explanations, and a bilingual English-Hindi RAG pipeline using PyMuPDF, 384-dimensional multilingual embeddings, FAISS across 1,434 chunks from 33 official PDFs, and Gemini API to answer questions with verifiable page citations."
-
-**2-Minute Walkthrough:**  
-> "Usually when people ask a normal LLM chatbot about government scholarships, the model hallucinates old income limits or wrongly tells a student they qualify even when key information is missing. In SchemeSaathi, I separated eligibility calculation from text generation. Users enter basic non-sensitive profile details—age, state, annual income, social category, and whether they are a student—on a progressive-disclosure Streamlit frontend. Streamlit sends the payload via REST API to a FastAPI backend, where our Pydantic-validated rule engine checks 19 verified schemes in SQLite using nested ALL/ANY rules and nine explicit operators, ensuring missing inputs always become UNKNOWN rather than PASS. Alongside that, users can inspect document checklists, compare schemes side-by-side, or open Ask SchemeSaathi. There, a bilingual multilingual MiniLM model embeds the question into a 384-dimensional normalized vector, FAISS retrieves top-K page-preserved chunks from 33 audited official PDFs, and Gemini generates a cited plain-language answer—or falls back cleanly to showing raw excerpts if the API key is missing or rate-limited."
+**2-Minute Interview Walkthrough:**  
+> "Standard chatbots struggle on government schemes because they mix up thresholds across years and approve users even when details are missing. In SchemeSaathi, users start with a minimal form—just State and optional demographics—so they immediately discover potentially relevant schemes via our `/eligibility/discover` endpoint without form fatigue. When they pick a scheme like AICTE Pragati, a recursive three-valued ALL/ANY rule walker identifies only the unresolved fields—such as gender and technical degree status—without re-asking answered fields or irrelevant branches. Separately, Ask SchemeSaathi runs a bilingual RAG pipeline: Sentence Transformers embeds queries locally into 384-d normalized vectors, FAISS retrieves matching chunks from 1,434 indexed PDF passages, and LangChain calls Groq (`ChatGroq`) with prompt-injection guards and strict PDF page citations—degrading gracefully to raw excerpts if Groq is unconfigured or rate-limited."
 
 ---
 
-## Chapter 2 — Python Application Architecture
+## Chapter 2 — Python Architecture
 
 ```
-+---------------------------------------------------------------+
-|  Streamlit Frontend (:8501) — app/frontend/                   |
-|  4 Tabs: Home | Find Schemes | Ask SchemeSaathi | Compare     |
-|  Session-only UserProfile in st.session_state (No PII saved)  |
-+-------------------------------+-------------------------------+
-                                |  HTTP REST JSON (httpx)
-                                |  BACKEND_URL env / st.secrets
-                                v
-+---------------------------------------------------------------+
-|  FastAPI Backend (:8000) — app/backend/main.py & routes.py    |
-|  Pydantic v2 Schema Validation + CORS + Clean Error Handling  |
-+---------------+-------------------------------+---------------+
-                |                               |
-                v                               v
-+-------------------------------+   +---------------------------+
-| Deterministic Rule Engine     |   | Bilingual RAG Pipeline    |
-| eligibility_engine.py         |   | retrieval_service.py      |
-| Zero LLM · PASS/FAIL/UNKNOWN  |   | SentenceTransformers +    |
-| Reads SQLite (schemes.db)     |   | FAISS (1,434 chunks) +    |
-|                               |   | LangChain + Gemini API    |
-+-------------------------------+   +---------------------------+
++-------------------------------------------------------------------+
+|  Streamlit Frontend (:8501) — app/frontend/                       |
+|  4 Tabs · Custom Logo + Top-Right Light/Dark Toggle               |
+|  Discovery-First UI · FAQ Chips · Session-only state              |
++---------------------------------+---------------------------------+
+                                  | HTTP REST JSON (httpx · 5s connect / 35s read)
+                                  | Differentiates Connect / Timeout / HTTP / Payload errors
+                                  v
++-------------------------------------------------------------------+
+|  FastAPI Backend (:8000) — 9 REST Endpoints + Pydantic v2 + CORS  |
++-----------------+-------------------------------+-----------------+
+                  |                               |
+                  v                               v
++---------------------------------+   +-----------------------------+
+| Discovery + Eligibility Engine  |   | RAG Pipeline (rag_service)  |
+| discovery_service + field_reg   |   | SentenceTransformers +      |
+| Pure Python · PASS/FAIL/UNKNOWN |   | FAISS (1,434 chunks) +      |
+| SQLite (19 schemes, 33 PDFs)    |   | LangChain + ChatGroq API    |
++---------------------------------+   +-----------------------------+
 ```
 
-### 2.1 Technology Deep Dive: Streamlit (Frontend)
-1. **What it is:** An open-source Python framework that builds interactive web interfaces directly from Python scripts using reactive widgets.
-2. **Why we used it:** Enables rapid development of multipage CivicTech forms, filters, chat UI (`st.chat_message`, `st.chat_input`), and custom HTML tables cleanly in pure Python.
-3. **How it works:** On every widget interaction, Streamlit reruns the active page script top-to-bottom while preserving state inside `st.session_state`.
-4. **Where it appears in our code:** `app/frontend/streamlit_app.py`, `app/frontend/app_pages/` (`home.py`, `find_schemes.py`, `ask_assistant.py`, `compare_schemes.py`), and `app/frontend/components/`.
-5. **Why selected over alternatives:** React/Next.js would require maintaining a separate JavaScript build pipeline, Node runtime, and state library, which the project intentionally avoided so backend ML/RAG logic remains the core focus.
-6. **Practical example:** When a user toggles *"Are you currently a student?"* from `No` to `Yes` in `app/frontend/components/profile_form.py`, Streamlit conditionally reveals the `Current education level / course` and `Last qualifying exam %` widgets immediately.
-7. **Interview explanation:** *"We used Streamlit purely as a presentation layer that calls our FastAPI backend over HTTP via `httpx`. It keeps user profiles strictly in `st.session_state` with zero SQLite or Gemini imports on the frontend."*
+### 2.1 FastAPI (Backend REST Framework)
+1. **What it is:** A modern Python framework for building validated HTTP APIs from Python type hints.
+2. **Why we used it:** Decouples heavy PyTorch/FAISS/SQLite/Groq processing from UI reruns and exposes testable REST contracts.
+3. **How it works:** Incoming requests hit route functions (`app/backend/api/routes.py`), Pydantic validates payloads, dependency injection provides cached services (`get_scheme_service`, `get_retrieval_service`, `get_rag_service`), and JSON serializes responses.
+4. **Where used:** `app/backend/main.py` and `app/backend/api/routes.py` (9 endpoints).
+5. **Alternatives:** Flask, Django REST Framework, Express.js.
+6. **Why chosen:** Built-in Pydantic v2 validation and automatic OpenAPI `/docs` eliminate manual validation boilerplate cleanly compared to Flask while avoiding Django's monolith overhead.
+7. **Practical example:** `POST /eligibility/check/central-aicte-pragati-degree` validates `UserProfile` automatically and returns `missing_fields: ["gender", "education_level"]`.
+8. **Interview explanation:** *"FastAPI acts as our validated API boundary separating UI presentation from AI and rule engines, giving us automatic HTTP 422 schema checks and Postman-compatible OpenAPI endpoints."*
 
-### 2.2 Technology Deep Dive: FastAPI & REST APIs (Backend)
-1. **What it is:** A modern, high-performance Python web framework using Python type hints to build REST APIs with automatic OpenAPI/Swagger documentation.
-2. **Why we used it:** Cleanly decouples backend services (SQLite, FAISS, PyTorch embeddings, Gemini API) from the Streamlit UI, lets multiple clients (UI, Postman, `pytest` `TestClient`) test the same endpoints, and validates payloads automatically.
-3. **How it works:** Incoming HTTP requests (`GET` to read data, `POST` to submit profiles/questions) hit route functions in `app/backend/api/routes.py`, undergo automatic Pydantic parsing, invoke backend service classes (`EligibilityEngine`, `RAGService`, `SchemeService`), and return serialized JSON.
-4. **Where it appears in our code:** `app/backend/main.py` (lifespan seeding, CORS middleware) and `app/backend/api/routes.py` (7 endpoints: `/health`, `/schemes`, `/schemes/{scheme_id}`, `/eligibility/evaluate`, `/schemes/compare`, `/retrieval/search`, `/chat/ask`).
-5. **Why selected over alternatives:** Compared to **Flask**, FastAPI offers built-in Pydantic validation, automatic `/docs` Swagger UI, async support, and cleaner `422 Unprocessable Entity` validation errors without boilerplate plugins. Compared to **Django**, FastAPI is far lighter when we do not need Django ORM or admin templates.
-6. **Practical example:** Posting `{ "profile": { "age": 20, "annual_family_income": 220000 } }` to `POST /eligibility/evaluate` returns structured `PASS`/`FAIL`/`UNKNOWN` results across all 19 active schemes.
-7. **Interview explanation:** *"FastAPI acts as the strict boundary between the Streamlit UI and our AI/rule engines. Every endpoint uses Pydantic models for input/output contracts, generates live Swagger docs at `/docs`, and works directly with our Postman collection and `TestClient` tests."*
+### 2.2 Streamlit (Frontend) & HTTPX Request Lifecycle
+1. **What it is:** A reactive Python web UI framework paired with `httpx` HTTP REST communication (`api_client.py`).
+2. **Why we used it:** Builds responsive multi-page forms, theme toggles, FAQ buttons, and chat interfaces in Python while keeping backend separation intact.
+3. **How it works:** Every interaction reruns the current page script while persisting profile drafts, chat messages, and Light/Dark preference inside `st.session_state`. `SchemeSaathiClient` sends `GET` (reads: `/health`, `/schemes`, `/retrieval/search`) or `POST` (body payloads: `/eligibility/discover`, `/eligibility/check/{id}`, `/chat/ask`, `/schemes/compare`).
+4. **Where used:** `app/frontend/streamlit_app.py`, `api_client.py`, `app_pages/`, `components/`.
+5. **Alternatives:** React + TypeScript + Vite, Next.js, Gradio.
+6. **Why chosen:** Enables rapid CivicTech UI iteration without maintaining a separate Node frontend toolchain, while preserving a clean REST boundary if a React client is ever added later.
+7. **Practical example:** Clicking `Dark mode` updates `st.session_state["ui_theme"]`, triggers `st.rerun()`, and injects dark CSS design tokens across all cards, chat boxes, and tables.
+8. **Interview explanation:** *"Streamlit stays strictly a presentation client communicating via `httpx` over `BACKEND_URL`, classifying connect vs. read timeout vs. HTTP errors accurately so Groq latency never looks like a dead backend."*
 
-### 2.3 Technology Deep Dive: Pydantic v2
-1. **What it is:** A Python data validation and settings management library powered by type annotations (`BaseModel`, `BaseSettings`).
-2. **Why we used it:** Prevents malformed inputs (negative income, age > 100, invalid comparison operators, too few schemes in `/schemes/compare`) from silently corrupting logic, and normalizes UI placeholders like `"Prefer not to say"`.
-3. **How it works:** Before route handlers execute, Pydantic parses JSON bodies, coerces/validates field types and bounds (`ge=0`, `le=100`, `min_length=2`), runs custom `@field_validator` and `@model_validator` hooks, or raises structured validation errors.
-4. **Where it appears in our code:** `app/backend/schemas/profile.py` (`UserProfile`), `app/backend/schemas/scheme.py` (`LeafRule`, `RuleGroup`, `SchemeDetail`), `app/backend/schemas/chat.py` (`ChatAskRequest`, `ChatAskResponse`), and `app/backend/config.py` (`Settings`).
-5. **Why selected over alternatives:** Manual `if/else` dictionary checking is error-prone; standard `dataclasses` lack runtime type validation and JSON schema generation.
-6. **Practical example:** In `app/backend/schemas/profile.py`, the `normalize_prefer_not_to_say` validator turns `"Prefer not to say"` or `"Not specified"` into `None`, and `sync_student_status` maps `is_student=True` automatically to `education_status="Enrolled / Studying"`.
-7. **Interview explanation:** *"Pydantic enforces our data contracts at runtime. For instance, `UserProfile` automatically converts 'Prefer not to say' into `None` so our rule engine never treats missing information as eligible."*
-
----
-
-## Chapter 3 — Database Design & SQLite
-
-### 3.1 Technology Deep Dive: SQLite
-1. **What it is:** A serverless, self-contained relational SQL database stored in a single `.db` file (`data/processed/schemesaathi.db`, size `136.0 KB`).
-2. **Why we used it:** Stores structured scheme metadata, checklists, document provenance records, and machine-readable eligibility JSON trees with relational integrity and zero database server setup.
-3. **How it works:** Python's built-in `sqlite3` module opens the file with `PRAGMA foreign_keys = ON;`. On startup (`app/backend/main.py`), `seed_database(reset=True)` validates `data/metadata/schemes_manifest.json` and populates the `schemes` and `source_documents` tables inside a transaction.
-4. **Where it appears in our code:** `app/backend/database/db.py` (DDL schema & connection helper), `app/backend/database/seed.py` (manifest seeding), and `app/backend/services/scheme_service.py` (filtered queries).
-5. **Why selected over alternatives:** Compared to **MySQL / PostgreSQL**, SQLite requires zero external daemon, zero credentials, and zero Docker DB overhead for 19 curated read-heavy schemes—while still teaching clean SQL schema design and foreign-key constraints. Compared to **MongoDB**, structured relational tables with `CHECK` constraints enforce strict `government_level` (`'Central'` or `'State'`) and `verification_status` invariants cleanly.
-6. **Practical example:** Deleting or resetting a scheme row in `schemes` automatically cascades (`ON DELETE CASCADE`) to clean its child rows in `source_documents`.
-7. **Interview explanation:** *"We use SQLite for structured source-of-truth scheme records and JSON eligibility rules, while FAISS holds vector embeddings for unstructured PDF text. SQLite gives us exact filtering and foreign-key provenance in a portable 136 KB file without database server overhead."*
-
-### 3.2 Relational Schema Overview
-
-| Table | Primary Key | Key Columns | Purpose |
-|---|---|---|---|
-| `schemes` | `scheme_id` (`TEXT`) | `scheme_name`, `scheme_category`, `government_level`, `state`, `responsible_department`, `verification_status`, `eligibility_rules_json`, `documents_checklist_json` | Core metadata, structured checklist JSON, nested rule tree JSON |
-| `source_documents` | `document_id` (`TEXT`) | `scheme_id` (`FK -> schemes`), `source_document_name`, `source_type`, `official_source_url`, `local_file_path`, `date_last_verified` | Official PDF provenance per scheme (`ON DELETE CASCADE`) |
+### 2.3 Pydantic v2
+1. **What it is:** Runtime type parsing, range validation, and settings management (`BaseModel`, `BaseSettings`).
+2. **Why we used it:** Sanitizes UI strings (`"Prefer not to say"` -> `None`), enforces bounds (`age 0..120`), and loads `.env` cleanly (`Settings`).
+3. **How it works:** Decorated `@field_validator` and `@model_validator` hooks normalize payloads before services run.
+4. **Where used:** `app/backend/schemas/` and `app/backend/config.py`.
+5. **Alternatives:** Marshmallow, manual dict checks, Python `dataclasses`.
+6. **Why chosen:** Native FastAPI integration, zero-boilerplate JSON schema generation, and strict validation guarantees.
+7. **Practical example:** `UserProfile` rejects `age=200` with HTTP 422 and syncs `is_student=True` to `education_status="Enrolled / Studying"` automatically.
+8. **Interview explanation:** *"Pydantic enforces strict data contracts at runtime and converts 'Prefer not to say' inputs into explicit `None` values so missing details become `UNKNOWN`, never `PASS`."*
 
 ---
 
-## Chapter 4 — Deterministic Rule-Based Eligibility Engine
+## Chapter 3 — Database (SQLite)
 
-### 4.1 Why Deterministic Logic Beats LLMs for Eligibility
-Eligibility decisions are binary/logical evaluations against legal cutoffs (`income <= 450000`, `disability_percentage >= 40`, `age between [18, 35]`). LLMs are next-token predictors—if prompted directly with user age/income, they can hallucinate pass verdicts, drift across paraphrases, or accidentally satisfy omitted criteria. Therefore, `app/backend/services/eligibility_engine.py` has **zero imports** from LangChain or Gemini.
+1. **What it is:** Serverless relational SQL engine stored in `data/processed/schemesaathi.db` (`136.0 KB`).
+2. **Why we used it:** Stores structured metadata, interactive document checklists, official URLs, and nested JSON rule trees for all **19 active schemes** and **33 source PDFs**.
+3. **How it works:** `init_db()` (`app/backend/database/db.py`) creates `schemes` and `source_documents` tables with foreign keys (`ON DELETE CASCADE`) and `CHECK` constraints; `seed_database(reset=True)` loads `schemes_manifest.json` on FastAPI startup.
+4. **Where used:** `app/backend/database/db.py`, `seed.py`, and `services/scheme_service.py`.
+5. **Alternatives:** MySQL, PostgreSQL, MongoDB.
+6. **Why chosen (SQLite vs. MySQL):** For 19 curated, read-heavy records, SQLite runs embedded with zero external daemon or credentials while supporting strict SQL queries and foreign keys.
+7. **Practical example:** `GET /schemes?government_level=State` executes parameterized SQL (`WHERE government_level = ?`) returning the 3 verified Rajasthan schemes safely against SQL injection.
+8. **Interview explanation:** *"We keep SQLite for exact structured scheme records and eligibility rule JSON alongside FAISS for dense PDF retrieval—each database solves the workload it excels at."*
 
-### 4.2 Rule Tree Structure (`LeafRule` & `RuleGroup`)
-- **`LeafRule`:** Checks one `UserProfile` attribute (`field`, `operator`, `value`, `mandatory`, `verified`, `source_reference`).
-- **`RuleGroup`:** Combines nested `LeafRule` or `RuleGroup` children with `logic = "ALL"` (AND) or `logic = "ANY"` (OR).
+---
 
-### 4.3 All 9 Implemented Comparison Operators (Zero `eval()`)
+## Chapter 4 — Discovery-First & Deterministic Eligibility Engine
 
-| Operator | Meaning | Example Criterion |
+### 4.1 Discovery-First & Partial Profile Evaluation
+Asking 12+ questions upfront discourages users. Discovery First collects **State of residence** (plus *"Central Schemes Only"*) and 4 genuinely optional fields (**Age**, **Social category**, **Student status**, **Annual family income**—never converting blank income to `0`). `discover_schemes()` (`app/backend/services/discovery_service.py`) evaluates every scheme with three-valued logic and sorts them without arbitrary scores into:
+- **Matches Your Profile** (all mandatory rules `PASS`)
+- **May Apply — More Details Needed** (overall rule tree `UNKNOWN`, zero failures, lists exact unresolved fields)
+- **Not Eligible / Does Not Match** (mandatory rule `FAIL`, collapsed cleanly in UI)
+- **Unable to Assess** (official rules incomplete/unverified—asks zero personal questions)
+
+### 4.2 Deterministic Engine, Operators & Three-Valued `ALL`/`ANY` Logic
+`app/backend/services/eligibility_engine.py` has **zero LLM imports** and **zero `eval()`**.
+- **9 Operators:** `equals`, `not_equals`, `in`, `not_in`, `greater_than`, `greater_than_or_equal`, `less_than`, `less_than_or_equal`, `between`.
+- **Leaf Evaluation:** Unverified rule (`verified=False`) -> `UNKNOWN`; blank/`None` user input -> `UNKNOWN`; numeric/string comparison -> `PASS` or `FAIL`.
+- **Recursive `ALL`/`ANY`:**
+  - `ALL`: `FAIL` if any child fails -> else `UNKNOWN` if any child is `UNKNOWN` -> else `PASS`.
+  - `ANY`: `PASS` if any child passes -> else `UNKNOWN` if any child is `UNKNOWN` -> else `FAIL`.
+
+### 4.3 Field Registry & Targeted Follow-Up Resolution (`FIELD_REGISTRY`)
+`app/backend/services/field_registry.py` maps all **12 verified rule fields** (`state`, `age`, `social_category`, `annual_family_income`, `education_status`, `education_level`, `gender`, `previous_exam_percentage`, `has_disability`, `disability_percentage`, `is_orphan_or_single_parent_child`, `is_ward_of_beedi_cine_mine_worker`) to typed UI widgets (`select`, `boolean`, `number_int`, `number_float`). `collect_unresolved_fields()` skips `PASS`/`FAIL` branches so **resolved `ANY` branches never trigger irrelevant questions**.
+
+**Practical AICTE Pragati Example:** Discovering with State + Student + Income shows AICTE Pragati Degree under *May Apply* (`missing: ['gender', 'education_level']`). Answering `Male` immediately marks it *Not Eligible*; answering `Female` advances to asking only `education_level` and reminds users that AICTE institute approval is verified at DTE/college level.
+
+---
+
+## Chapter 5 — Document Processing & PDF Extraction
+
+### 5.1 PyMuPDF (`import pymupdf`) & Scanned-PDF Policy
+1. **What it is:** High-speed C++/Python PDF library for page-level text extraction.
+2. **Why we used it:** Extracts embedded text per 1-based page (`page_number`) and spots image-only scanned PDFs (`< 20` cleaned chars) immediately.
+3. **How it works:** `extract_pdf_pages()` (`app/ingestion/extractors/pdf_extractor.py`) iterates page-by-page, cleans via NFKC (`cleaner.py` keeping Devanagari + `₹`), and builds `ExtractedSegment(text, page_number, section)`.
+4. **Where used:** `app/ingestion/extractors/pdf_extractor.py` & `app/ingestion/build_vector_index.py`.
+5. **Alternatives:** `pypdf`/`PyPDF2`, `pdfplumber`, cloud OCR (`Textract`), Tesseract OCR.
+6. **Why chosen:** Much faster/cleaner than `pypdf`; when auditing revealed 3 Rajasthan SJE PDFs were image scans (0 text chars), excluding them cleanly into `data/metadata/excluded_schemes_audit.json` preserved 100% factual accuracy without introducing noisy OCR or HTML scraping (`beautifulsoup4` was removed once 100% of verified active schemes used official PDFs).
+7. **Practical example:** `chunk_segments()` (`app/ingestion/chunking.py`) splits each page independently with LangChain `RecursiveCharacterTextSplitter(chunk_size=800, chunk_overlap=150)` yielding **1,434 chunks across 33 PDFs** with intact `page_number`.
+8. **Interview explanation:** *"PyMuPDF extracts text page-by-page so chunking never blurs page boundaries, and its empty-page check caught 3 scanned state circulars that we audited and excluded instead of guessing."*
+
+---
+
+## Chapter 6 — Embeddings & Multilingual Semantic Search
+
+### 6.1 Sentence Transformers (`paraphrase-multilingual-MiniLM-L12-v2`)
+1. **What it is:** Deep-learning encoder turning sentences into dense **384-dimensional** semantic vectors.
+2. **Why we used it:** Bridges English PDF circulars and English/Hindi queries ("छत्रवृत्ति आय सीमा" -> English income rule paragraphs).
+3. **How it works:** `EmbeddingModel` (`app/ingestion/embeddings.py`) computes unit L2-normalized (`normalize_embeddings=True`) float32 embeddings locally offline (`local_files_only=True` fallback to hub).
+4. **Where used:** `app/ingestion/embeddings.py`, `build_vector_index.py`, `retrieval_service.py`.
+5. **Alternatives:** English-only `all-MiniLM-L6-v2`, heavier `bge-m3`, paid OpenAI `text-embedding-3-small`. (Note: **Groq does not generate our embeddings!**)
+6. **Why chosen:** Compact (~470 MB), multilingual (50+ languages including Hindi & English), zero per-token cost, and already cached locally.
+7. **Practical example:** Hindi query `eval_08` (*"बीड़ी श्रमिकों बच्चों छात्रवृत्ति आय सीमा"*) matches English Ministry of Labour PDF chunks inside the shared 384-d semantic space.
+8. **Interview explanation:** *"Groq only handles chat generation; local multilingual MiniLM creates 384-d normalized vectors offline so English PDFs and Hindi questions live in one fast semantic vector space."*
+
+---
+
+## Chapter 7 — FAISS Vector Search
+
+### 7.1 FAISS (`IndexFlatIP`)
+1. **What it is:** Facebook AI Similarity Search library for millisecond nearest-neighbor vector search.
+2. **Why we used it:** Ranks all **1,434 PDF chunks** offline inside `data/vector_store/` (`3.9 MB`) with exact cosine recall.
+3. **How it works:** With unit-normalized vectors, `faiss.IndexFlatIP(384)` computes dot products identical to exact cosine similarity. Metadata stays separate in `chunks_metadata.json`; `RetrievalService` over-fetches `max(top_k*10, 50)` candidates when `scheme_id` / `government_level` filters apply.
+4. **Where used:** `app/ingestion/build_vector_index.py` & `app/backend/services/retrieval_service.py`.
+5. **Alternatives:** ChromaDB, Qdrant, Pinecone, pgvector.
+6. **Why chosen:** Zero external DB daemon needed for 1,434 chunks (~2.2 MB vectors), exact recall (100% brute-force IP accuracy without HNSW approximation loss), and paired cleanly with SQLite.
+7. **Practical example:** Searching `"income limit CSSS"` filtered to `central-pm-usp-csss` ranks Page 3 (`Rs. 4.5 lakh`) above noise in < 5 ms.
+8. **Interview explanation:** *"FAISS stores pure 384-d vectors indexed 1:1 with `chunks_metadata.json`, giving us fast semantic retrieval alongside SQLite's exact relational rules."*
+
+---
+
+## Chapter 8 — RAG Pipeline & LangChain Integration
+
+1. **What RAG & LangChain are:** RAG injects verified external text into LLM prompts at runtime; LangChain (`langchain-core`, `langchain-text-splitters`, `langchain-groq`) stitches chunking, `ChatPromptTemplate`, `ChatGroq`, and `StrOutputParser` cleanly via LCEL (`prompt | llm | StrOutputParser()`).
+2. **Hallucination & Prompt Injection Controls:**
+   - Queries scoring `< MIN_EVIDENCE_SCORE (0.25)` skip LLM calls (`insufficient_evidence`).
+   - Retrieved passages sit inside `<RETRIEVED_CONTEXT>` tags labeled strictly as **untrusted reference data** in `app/prompts/rag_prompts.py`.
+   - Citations (`[Source N]`) are built deterministically in `_build_citations()` from FAISS chunk metadata—never generated freehand by Groq.
+
+---
+
+## Chapter 9 — Groq API Integration (`ChatGroq`)
+
+### 9.1 Groq & `langchain-groq` Deep Dive
+1. **What it is:** High-speed cloud LLM inference API powered by Groq LPU hardware, integrated cleanly via `ChatGroq` (`langchain-groq==1.2.1`, wrapping `groq==1.7.0`).
+2. **Why Groq over Gemini:** Fast token throughput (~500 tokens/sec reported for `openai/gpt-oss-120b`), predictable OpenAI-compatible HTTP status semantics (`401`, `404`, `429`, `413`, `5xx`), generous `131,072`-token context window, and active production open-weight models (`openai/gpt-oss-120b` selected over `llama-3.3-70b-versatile` which Groq retired in August 2026). Configured via `GROQ_API_KEY` and `GROQ_MODEL`.
+3. **How it works:** `RAGService` caches one `ChatGroq(model=..., api_key=..., temperature=0.1, max_tokens=1024, timeout=20.0, max_retries=0)` client per `(api_key, model_name)` so Streamlit reruns never recreate clients needlessly.
+4. **Why Groq does NOT replace Sentence Transformers:** Groq focuses on fast LLM completion; keeping embeddings local (`MiniLM` + FAISS) keeps indexing self-contained, multilingual, deterministic, and offline without embedding API latency or rate-limit bottlenecks.
+5. **Typed Error Handling & Bounded Retries:** Setting `max_retries=0` on `ChatGroq` avoids nested retry storms; `RAGService._invoke_with_bounded_retry()` retries **only** transient `429`/`5xx`/timeouts up to 2 times (`<= 3s` backoff respecting `Retry-After`), fails fast on `401/403`, `404`, `400`, `413`, and **always returns retrieved chunks + PDF citations (`llm_used=False`)** cleanly!
+
+---
+
+## Chapter 10 — End-to-End RAG Question Lifecycle
+
+1. User clicks a FAQ chip (e.g., `[Scholarships] Who can apply for the PM-USP Central Sector Scholarship?`) or types Hindi/English text in `Ask SchemeSaathi`.
+2. `SchemeSaathiClient.ask_assistant()` calls `POST /chat/ask` (`httpx` `5s` connect / `35s` read timeout).
+3. `RAGService.ask()` enriches generic scheme pronouns (`SCHEME_REFERENTIAL_HINTS`), embeds the query via `MiniLM`, searches FAISS (`top_k=5`, optional `scheme_id`/`government_level`), and checks `chunks[0].score >= 0.25`.
+4. If `GROQ_API_KEY` is present, `build_rag_prompt() | ChatGroq | StrOutputParser()` runs inside `_invoke_with_bounded_retry()`; otherwise returns `groq_not_configured` cleanly with real PDF excerpts.
+5. `_build_citations()` builds deduplicated `Citation` cards rendered inside `Official sources & citations` in Streamlit.
+
+---
+
+## Chapter 11 — Testing & Retrieval Evaluation
+
+- **Automated Pytest Suite (`pytest -v tests/`):** **29 tests** across 6 modules (`test_api.py`, `test_discovery.py`, `test_eligibility.py`, `test_frontend.py`, `test_ingestion.py`, `test_retrieval.py`, `test_schemes.py`), using `GenericFakeChatModel` and mocked errors (`429`, `401`, `404`, `400`, `413`, timeout, `503`), `TestClient`, and headless Streamlit `AppTest` (Light + Dark mode + follow-up view + `SchemeSaathiClient` connect vs. timeout error checks).
+- **Retrieval Benchmark (`scripts/evaluate_retrieval.py` on 10 bilingual queries, `top_k=5`):** **`10/10` Hit@5 (`1.0`)**, **`MRR = 0.85`**. Remember: Hit@5 proves FAISS retrieves relevant scheme PDFs in top-5—it does **not** claim 100% end-to-end LLM accuracy.
+
+---
+
+## Chapter 12 — Deployment & Hosting Architecture
+
+- **Measured Sizes:** Active PDFs `40,400.6 KB`; FAISS store `3,987.2 KB`; SQLite `136.0 KB`; PyTorch + MiniLM runtime ~700–900 MB RSS in FastAPI (`>= 2 GB RAM` recommended; Groq runs remotely over HTTPS, so only embeddings consume local RAM).
+- **Topologies:** Windows `run.bat` / PowerShell local dev; `docker-compose.yml` (`backend :8000` + `frontend :8501`); `Dockerfile` single-container mode (`render.yaml` `starter` plan); **Streamlit Community Cloud** (frontend with `BACKEND_URL` secret only) + **Hugging Face Spaces 16 GB CPU** (backend holding `GROQ_API_KEY`).
+
+---
+
+## Chapter 13 — Complete Codebase Walkthrough
+
+| File Path | Key Symbols | Responsibility |
 |---|---|---|
-| `equals` | Case-insensitive string / exact value equality | `gender == "Female"` (AICTE Pragati) |
-| `not_equals` | Not equal to target | `state != ...` |
-| `in` | Value belongs to target list | `social_category in ["SC"]` |
-| `not_in` | Value excluded from list | `education_status not_in [...]` |
-| `greater_than` | Strictly greater than numeric threshold | `age > ...` |
-| `greater_than_or_equal` | Greater than or equal to numeric threshold | `disability_percentage >= 40` (DEPwD / Saksham) |
-| `less_than` | Strictly less than numeric threshold | `age < 30` (Free Coaching) |
-| `less_than_or_equal` | Less than or equal to threshold (inclusive) | `annual_family_income <= 450000` (CSSS) |
-| `between` | Inclusive `[low, high]` numeric range | `age between [18, 35]` |
-
-### 4.4 Condition Truth Table (`PASS` / `FAIL` / `UNKNOWN`)
-1. `verified == False` -> **`UNKNOWN`** (unverified guidelines never fake PASS/FAIL).
-2. `user_val is None` -> **`UNKNOWN`** (missing profile fields never silently pass).
-3. `RuleGroup(ALL)`: any `FAIL` -> `FAIL`; else any `UNKNOWN` -> `UNKNOWN`; else `PASS`.
-4. `RuleGroup(ANY)`: any `PASS` -> `PASS`; else any `UNKNOWN` -> `UNKNOWN`; else `FAIL`.
-
-### 4.5 Four Official Scheme-Level Outcomes
-1. **`Eligible based on available criteria`:** Verified scheme, 0 mandatory `FAIL`s, 0 mandatory `UNKNOWN`s.
-2. **`Potentially eligible / More information needed`:** 0 mandatory `FAIL`s, >= 1 mandatory `UNKNOWN` (and either >= 1 `PASS` or `partially_verified`).
-3. **`Not eligible based on stated criteria`:** >= 1 verified mandatory rule evaluates to `FAIL`.
-4. **`Unable to determine`:** Scheme marked `unverified`, empty rules, or 0 evaluated conditions (`passed_count == 0` and `failed_count == 0`).
-
-### 4.6 Real Scheme Example: `central-free-coaching-sc-obc-pmcares`
-This scheme uses a nested `RuleGroup(logic="ANY")` combining two branches:
-- **Branch A (`ALL`):** `social_category in ["SC", "OBC"]` AND `annual_family_income <= 800000`
-- **Branch B (`LeafRule`):** `is_pm_cares_child == True` (no income/caste ceiling for PM CARES Children)  
-Combined with an outer `LeafRule`: `age < 30` (Guidelines p.2–3).
-
----
-
-## Chapter 5 — Official Data Collection & Document Processing
-
-### 5.1 Official Portal Sourcing & Audit Policy
-All active documents come strictly from official domains (`scholarships.gov.in`, `hte.rajasthan.gov.in`, `sje.rajasthan.gov.in`). During our data audit:
-- **Retained Active Corpus:** **19 verified schemes** (**16 Central**, **3 Rajasthan**) backed by **33 text-extractable PDFs** (~39.5 MB in `data/raw_documents/`).
-- **Excluded & Archived (`data/metadata/excluded_schemes_audit.json`):** 3 Rajasthan SJE schemes (`raj-ambedkar-dbt-voucher`, `raj-mukhyamantri-anuprati-coaching`, `raj-palanhar-yojana`) and 1 FAQ PDF (`central_nmmss_faq.pdf`) were moved to `data/archived_documents/` because their official circulars are **image-only scanned PDFs** (0 extractable text via PyMuPDF) or navigation-only ASP.NET links. Rather than introducing fragile OCR or scraping third-party blogs, SchemeSaathi excludes them transparently.
-- **BeautifulSoup Removal Decision:** Because 100% of verified active scheme documentation is available as official PDFs (providing exact page citations and version dates), HTML scraping (`html_extractor.py`, `beautifulsoup4`, `lxml`) was audited and cleanly removed.
-
-### 5.2 Technology Deep Dive: PyMuPDF (`import pymupdf`)
-1. **What it is:** High-speed Python bindings for MuPDF used to inspect PDF metadata and extract page text.
-2. **Why we used it:** Extracts embedded text **page-by-page**, preserves page indices for citations, handles Indian official PDF layouts cleanly, and detects image-only scanned PDFs without crashing.
-3. **How it works:** `extract_pdf_pages()` iterates `0 .. total_pages - 1`, reads `page.get_text("text")`, passes it through `clean_extracted_text()`, flags pages with `< 20` characters in `empty_or_scanned_pages`, and creates `ExtractedSegment(text, page_number=page_index + 1, section=heading)`.
-4. **Where it appears in our code:** `app/ingestion/extractors/pdf_extractor.py`.
-5. **Why selected over alternatives:** Significantly faster and cleaner at multi-column text extraction than legacy `PyPDF2`/`pypdf`, while requiring zero heavy Java runtime (unlike `pdfbox`/`tika`).
-6. **Practical example:** Extracting `central_csss_guidelines.pdf` yields individual `ExtractedSegment` records tagged `page_number=1`, `2`, `3`, etc., enabling citations like `(CSSS Guidelines Updated, Page 3)`.
-7. **Interview explanation:** *"PyMuPDF extracts official circulars page-by-page so we never lose page numbers, and it immediately flags 0-character scanned PDFs during auditing so image scans aren't silently indexed as empty data."*
-
-### 5.3 Text Cleaning & Page-Preserving Chunking
-- **`clean_extracted_text()` (`app/ingestion/cleaner.py`):** Runs `unicodedata.normalize("NFKC", text)`, rejoins hyphenated line wraps, preserves Hindi Devanagari characters (`\u0900-\u097F`) and `₹`, and collapses redundant whitespace.
-- **`chunk_segments()` (`app/ingestion/chunking.py`):** Uses LangChain's `RecursiveCharacterTextSplitter` (`chunk_size=800`, `chunk_overlap=150`, separators `["\n\n", "\n", ". ", "। ", " ", ""]`). Crucially, splitting runs **inside each page segment separately** so Page 2 text never merges with Page 3 text in the same chunk.
-- **Why Overlap (150 chars)?** Prevents splitting a sentence or income limit across chunk boundaries without context loss (~18.75% overlap balances recall vs. vector bloat across **1,434 chunks**).
-
----
-
-## Chapter 6 — NLP & Multilingual Embeddings
-
-### 6.1 Technology Deep Dive: Sentence Transformers
-1. **What it is:** A Python framework built over HuggingFace Transformers and PyTorch that turns sentences/paragraphs into dense fixed-length numeric vectors (`embeddings`) capturing semantic meaning.
-2. **Why we used it:** Keyword search fails when a student searches *"financial help for blind engineering students"* while the circular uses *"Post-Matric Scholarship for Students with Disabilities"* or asks in Hindi (*"असंगठित कामगार बच्चों के लिए छात्रवृत्ति"*). Semantic embeddings match meaning across synonyms and languages.
-3. **How it works:** `EmbeddingModel` (`app/ingestion/embeddings.py`) loads **`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`**, which projects text into a **384-dimensional** floating-point space across 50+ languages including English and Hindi. Vectors are L2-normalized (`normalize_embeddings=True`) to unit length (`||v|| = 1`).
-4. **Where it appears in our code:** `app/ingestion/embeddings.py`, `app/ingestion/build_vector_index.py`, and `app/backend/services/retrieval_service.py`.
-5. **Why selected over alternatives:** Unlike English-only models (`all-MiniLM-L6-v2`), `paraphrase-multilingual-MiniLM-L12-v2` aligns English PDF passages and Hindi user queries in the same shared 384-d vector space while staying compact (~470 MB vs. multi-GB `bge-m3` or API-paid `text-embedding-3`).
-6. **Practical example:** Our Hindi query in `tests/eval_dataset.json` (`eval_08`: *"बीड़ी श्रमिकों के बच्चों के लिए पोस्ट मैट्रिक छात्रवृत्ति की आय सीमा क्या है?"*) retrieves relevant English PDF chunks because Hindi and English meanings map nearby in the 384-d embedding space.
-7. **Interview explanation:** *"We use `paraphrase-multilingual-MiniLM-L12-v2` to map both English official PDFs and English/Hindi user questions into L2-normalized 384-dimensional vectors so semantic similarity works cross-lingually offline without per-token embedding API costs."*
-
----
-
-## Chapter 7 — FAISS & Vector Search
-
-### 7.1 Technology Deep Dive: FAISS (`IndexFlatIP`)
-1. **What it is:** Facebook AI Similarity Search (FAISS) is a C++/Python library optimized for fast similarity lookup across dense numeric vectors.
-2. **Why we used it:** Quickly ranks all **1,434 official document chunks** against any incoming query vector in milliseconds without running an external vector database server.
-3. **How it works:** Because `EmbeddingModel` outputs L2-normalized unit vectors (`||u|| = ||v|| = 1`), the **Inner Product** (`u · v`) equals exact **Cosine Similarity** (`cos(θ)` in `[-1, 1]`). `faiss.IndexFlatIP(384)` stores a `(1434, 384)` float32 matrix and returns exact Top-K scores and row indices.
-4. **Where it appears in our code:** `app/ingestion/build_vector_index.py` creates `data/vector_store/index.faiss` and `chunks_metadata.json`; `app/backend/services/retrieval_service.py` executes `index.search(query_vector, candidate_k)`.
-5. **Why selected over alternatives:** For 1,434 chunks (~2.2 MB raw index), exact `IndexFlatIP` delivers 100% recall in < 2 ms without approximate-index (`IVF`/`HNSW`) training inaccuracies or running separate cloud DBs (Pinecone/Qdrant/Chroma server).
-6. **Metadata Filtering Pattern:** FAISS itself only stores vectors + integer IDs (`0..1433`). When `scheme_id` or `government_level` filtering is enabled, `RetrievalService` over-fetches `candidate_k = min(max(top_k * 10, 50), total_vectors)` from FAISS, looks up each row ID in `chunks_metadata.json`, drops non-matching schemes or chunks below `min_score=0.15`, and returns up to `top_k` results.
-7. **SQLite vs. FAISS:** SQLite answers *exact structured queries* ("Return rules for `central-pm-usp-csss`"); FAISS answers *unstructured semantic queries* ("Which PDF paragraphs explain hostel fee reimbursement?"). Both are essential.
-
----
-
-## Chapter 8 — RAG Pipeline & Gemini Integration
-
-### 8.1 Retrieval-Augmented Generation Flow
-1. User submits a question on `Ask SchemeSaathi` (`POST /chat/ask`).
-2. `RAGService.ask()` applies referential query expansion if a specific scheme is selected (e.g., `"what is this scheme for"` adds the scheme name from `SCHEME_REFERENTIAL_HINTS`).
-3. `RetrievalService.search()` encodes the query and fetches up to `top_k` (default `5`) chunks from FAISS.
-4. **Evidence Guardrail:** If no chunks exist or the highest score is `< MIN_EVIDENCE_SCORE (0.25)`, `RAGService` returns `llm_status="insufficient_evidence"` immediately without calling Gemini.
-5. **Prompt & Context Construction:** `LangChain` (`ChatPromptTemplate` in `app/prompts/rag_prompts.py`) wraps retrieved chunks inside `<RETRIEVED_CONTEXT>` tags, explicitly instructing Gemini to treat document text as untrusted data (defending against indirect prompt injection), answer only from retrieved text, match English/Hindi language, and reference `[Source N]` labels.
-6. **Generation & Citation Synthesis:** `RAGService` invokes `prompt | ChatGoogleGenerativeAI | StrOutputParser()` (`GEMINI_MODEL` env var, default `gemini-3.5-flash-lite`) and builds `Citation` objects deterministically in Python from chunk metadata—so URLs and page numbers can **never** be hallucinated by the LLM.
-7. **Failure Safety:** Missing `GEMINI_API_KEY` returns `llm_status="gemini_not_configured"`; API quota (`429`) or network errors return `llm_status="gemini_quota_or_api_error"`, both showing genuine retrieved official excerpts instead of failing silently or faking AI answers.
-
-### 8.2 LangChain's Role
-SchemeSaathi intentionally uses LangChain **only** where it simplifies real engineering (`RecursiveCharacterTextSplitter`, `ChatPromptTemplate`, `ChatGoogleGenerativeAI`, and LCEL `prompt | llm | StrOutputParser()`), avoiding heavy agent abstractions like LangGraph.
-
----
-
-## Chapter 9 — Testing & Retrieval Evaluation
-
-### 9.1 Automated Test Suite (`pytest`)
-All tests live under `tests/` and run with zero Gemini API quota consumption via unittest mocking and FastAPI `TestClient`:
-
-| Test File | What It Verifies |
-|---|---|
-| `tests/test_eligibility.py` | 10 tests: all-pass, single fail, income boundaries (`449,999` / `450,000` / `450,001`), missing `None` -> `UNKNOWN`, `"Prefer not to say"`, nested `ALL`/`ANY` + `between`, unverified rules, student sync, worker-ward rules |
-| `tests/test_ingestion.py` | 4 tests: Hindi/₹ cleaning, PyMuPDF 1-based page numbers, chunk metadata retention, empty/scanned PDF detection |
-| `tests/test_retrieval.py` | 5 tests: FAISS build/save/load + filtering, unrelated query refusal, missing key & mocked LLM/quota fallback, production index integrity (`19` schemes, `1,434` chunks), scheme-filtered generic query hints |
-| `tests/test_schemes.py` | 2 tests: Pydantic manifest validation (verifying exclusions aren't active) + SQLite seed/filter checks |
-| `tests/test_api.py` | 1 comprehensive integration test covering all 7 REST endpoints (`/health`, `/schemes`, `/schemes/{id}`, `/eligibility/evaluate`, `/schemes/compare`, `/retrieval/search`, `/chat/ask`) |
-| `tests/test_frontend.py` | 1 headless `AppTest` smoke test verifying all 4 UI pages (`Home`, `Find Schemes`, `Ask SchemeSaathi`, `Compare Schemes`) render with mocked REST client |
-
-*(22 tests across 6 test modules — verified passing `22 passed in 13.03s`.)*
-
-### 9.2 Quantitative Retrieval Benchmark (`scripts/evaluate_retrieval.py`)
-Evaluated on `tests/eval_dataset.json` (**10 representative queries**: 9 English + 1 Hindi, `top_k=5`):
-- **Hit@5 (`hit_rate`):** **10/10 (`1.0`)** — meaning at least one relevant official scheme chunk appeared in the Top-5 FAISS results for all 10 test queries.
-- **Mean Reciprocal Rank (`mrr`):** **`0.85`** — meaning the first relevant chunk ranked at `#1` for 8 queries and `#4` for 2 queries (`8*1.0 + 2*0.25 = 8.5 / 10 = 0.85`).
-- **Critical Distinction:** Hit@5 measures **retrieval effectiveness on a 10-query test set**, NOT end-to-end LLM response accuracy across all real-world phrasing.
-
----
-
-## Chapter 10 — Deployment & Hosting Architecture
-
-### 10.1 Verified Local Footprint
-- Official raw PDFs (`33` files): **`40,400.6 KB`** (~39.5 MB)
-- FAISS vector store + metadata (`3` files): **`3,987.2 KB`** (~3.9 MB)
-- SQLite DB (`schemesaathi.db`): **`136.0 KB`**
-- PyTorch + `paraphrase-multilingual-MiniLM-L12-v2`: **~700–900 MB RSS** inside FastAPI process
-
-### 10.2 Supported Hosting Topologies
-1. **Local Windows / Linux:** Two terminals (`uvicorn app.backend.main:app` on `:8000` + `streamlit run app/frontend/streamlit_app.py` on `:8501`), with `.env` holding `GEMINI_API_KEY`.
-2. **Docker / Docker Compose (`Dockerfile`, `docker-compose.yml`):** Separates `backend` (`:8000`, healthchecked) and `frontend` (`:8501`, `BACKEND_URL=http://backend:8000`) or runs single-container mode via `scripts/docker_entrypoint.sh`. `.dockerignore` keeps `.env` and `.venv` out of images.
-3. **Render (`render.yaml`):** Docker deployment configured with `healthCheckPath: /_stcore/health` and dynamic `$PORT`. Requires `Starter` (2 GB+ RAM) rather than Render's 512 MB Free tier because PyTorch + MiniLM exceeds 512 MB RSS.
-4. **Split Free-Tier Cloud Deployment:** Host FastAPI on **Hugging Face Spaces (CPU Basic — 16 GB RAM)** with `GEMINI_API_KEY` secret, and host the lightweight REST-only Streamlit frontend on **Streamlit Community Cloud** with `BACKEND_URL` configured in Streamlit Secrets (`.streamlit/secrets.toml`).
-
----
-
-## Chapter 11 — Known Limitations & Future Improvements
-
-### 11.1 Current Limitations
-1. **Image-Only Scanned Circulars:** 3 Rajasthan SJE schemes (`raj-ambedkar-dbt-voucher`, `raj-mukhyamantri-anuprati-coaching`, `raj-palanhar-yojana`) and 1 NMMSS FAQ were excluded from active evaluation because PyMuPDF extracts 0 characters without OCR.
-2. **Dense-Only Retrieval:** FAISS `IndexFlatIP` matches semantic meaning well, but exact government circular memo IDs or numeric codes could benefit from lexical keyword scoring.
-3. **Static Periodic Verification:** Scheme deadlines and income caps must be periodically re-verified against official circulars (tracked by `date_last_verified`).
-4. **10-Query Evaluation Scope:** Our retrieval benchmark provides useful baseline regression signal (`Hit@5 = 10/10`, `MRR = 0.85`), not exhaustive coverage of every possible citizen query.
-5. **Memory Overhead for Embeddings:** Local PyTorch inference requires ~700–900 MB RAM, ruling out ultra-small 512 MB free PaaS containers.
-
-### 11.2 Future Improvements
-- Add hybrid **BM25 + FAISS (Reciprocal Rank Fusion)** retrieval for exact circular IDs.
-- Integrate carefully audited **OCR** (e.g., PaddleOCR / Tesseract + human review) only if official Rajasthan portals continue publishing un-OCRed scans.
-- Expand verified state coverage beyond Rajasthan and add automated circular-change monitoring alerts.
-- Expand benchmark evaluation to 50+ queries including faithfulness/groundedness LLM-as-a-judge checks.
-
----
-
-## Chapter 12 — Complete Codebase Walkthrough & Request Tracing
-
-### 12.1 Key Project Directory Map
-
-| Path | Responsibility |
-|---|---|
-| `app/backend/config.py` | Environment settings (`GEMINI_API_KEY`, `GEMINI_MODEL`, `BACKEND_URL`, `PORT`, `CORS_ALLOWED_ORIGINS`) |
-| `app/backend/main.py` | FastAPI initialization, CORS setup, startup SQLite seeding (`reset=True`), route mounting |
-| `app/backend/api/routes.py` | 7 REST API endpoints + HTTP error mapping |
-| `app/backend/database/db.py` & `seed.py` | SQLite DDL schema (`schemes`, `source_documents`) & seeding from manifest |
-| `app/backend/schemas/` | `profile.py`, `scheme.py`, `chat.py` Pydantic v2 models |
-| `app/backend/services/eligibility_engine.py` | Pure-Python deterministic evaluator (`evaluate_scheme`, `evaluate_all_schemes`) |
-| `app/backend/services/retrieval_service.py` | Cached FAISS + `chunks_metadata.json` loader & metadata-filtered search |
-| `app/backend/services/rag_service.py` | Evidence thresholding, LangChain prompt invocation, deterministic `Citation` builder |
-| `app/ingestion/build_manifest.py` | Authoritative 19-scheme registry builder writing `data/metadata/schemes_manifest.json` |
-| `app/ingestion/extractors/pdf_extractor.py` | PyMuPDF page-preserving extraction & empty-page diagnostics |
-| `app/ingestion/chunking.py` & `embeddings.py` | LangChain page-isolated chunking (`800/150`) & 384-d MiniLM encoding |
-| `app/ingestion/build_vector_index.py` | Persists `index.faiss`, `chunks_metadata.json`, `index_manifest.json` |
-| `app/frontend/streamlit_app.py` | Theme injection, 4-tab `st.navigation` router |
-| `app/frontend/api_client.py` | `SchemeSaathiClient` wrapping all backend calls via `httpx` |
-| `app/frontend/app_pages/` | `home.py`, `find_schemes.py`, `ask_assistant.py`, `compare_schemes.py` |
-| `app/frontend/components/` | `styles.py`, `layout.py`, `profile_form.py`, `scheme_cards.py` |
-
-### 12.2 Trace 1: How Eligibility Evaluation Travels End-to-End
-1. User enters Age, State, Income, Category, and Student status in `app/frontend/components/profile_form.py`.
-2. `find_schemes.py` calls `client.evaluate_eligibility(profile=profile_payload)` (`api_client.py`), sending `POST /eligibility/evaluate`.
-3. `routes.py` validates `profile_payload` against `UserProfile` (`sync_student_status` maps `is_student=True` -> `education_status="Enrolled / Studying"`, `"Prefer not to say"` -> `None`).
-4. `SchemeService.get_all_scheme_details()` reads all **19 schemes** and parses `eligibility_rules_json` from SQLite.
-5. `evaluate_all_schemes()` evaluates each `LeafRule` and nested `RuleGroup` recursively, producing `PASS`/`FAIL`/`UNKNOWN`, counts, and one of the 4 official outcomes, sorted cleanly (`Eligible` -> `Potentially eligible` -> `Unable to determine` -> `Not eligible`).
-6. FastAPI returns JSON; `render_eligibility_result_card()` displays color-coded pills and wrapped HTML breakdown tables without arbitrary scores.
-
-### 12.3 Trace 2: How a RAG Query Travels from Input to Cited Answer
-1. User types `"What is the income limit and scholarship rate under PM-USP CSSS?"` in `ask_assistant.py`.
-2. Frontend calls `client.ask_question(...)` -> `POST /chat/ask` (`ChatAskRequest`).
-3. `RAGService.ask()` calls `RetrievalService.search()` -> `EmbeddingModel.embed_query()` creates a normalized `(1, 384)` vector -> `faiss.IndexFlatIP.search()` finds matching chunk indices -> `chunks_metadata.json` supplies text + provenance.
-4. `RAGService` verifies `top_score >= 0.25`, builds `<RETRIEVED_CONTEXT>` tagged `[Source 1] ... [Source 5]`, and runs `build_rag_prompt() | ChatGoogleGenerativeAI | StrOutputParser()`.
-5. `_build_citations()` constructs verified `Citation` objects from chunk metadata (`source_document`, `page_number`, `official_source_url`, `excerpt`), and Streamlit displays the grounded reply inside `st.chat_message` with an expandable `Official sources & citations` panel.
+| `app/backend/config.py` | `Settings`, `get_settings` | Loads `GROQ_API_KEY`, `GROQ_MODEL`, `BACKEND_URL`, `CORS_ALLOWED_ORIGINS`, paths |
+| `app/backend/schemas/profile.py` | `UserProfile`, `DiscoveryResponse`, `SchemeCheckResponse` | Schema validation, `"Prefer not to say"` normalization, discovery models |
+| `app/backend/services/eligibility_engine.py` | `evaluate_scheme`, `_evaluate_node`, `_compare_values` | Pure-Python recursive evaluator across 9 operators |
+| `app/backend/services/field_registry.py` | `FIELD_REGISTRY`, `get_field_specs` | Human-friendly UI definitions for all 12 verified rule fields |
+| `app/backend/services/discovery_service.py` | `discover_schemes`, `check_single_scheme`, `collect_unresolved_fields` | Discovery buckets + minimal follow-up field extraction |
+| `app/backend/services/retrieval_service.py` | `RetrievalService.search` | Cached FAISS index search with metadata filters |
+| `app/backend/services/rag_service.py` | `RAGService`, `_classify_groq_error`, `_invoke_with_bounded_retry` | Grounded RAG orchestration, `ChatGroq`, typed errors, genuine citations |
+| `app/backend/api/routes.py` | 9 REST routes | `/health`, `/schemes`, `/eligibility/discover`, `/eligibility/check/{id}`, `/chat/ask`, etc. |
+| `app/frontend/api_client.py` | `SchemeSaathiClient`, `BackendAPIError` | HTTP REST wrapper distinguishing connect vs. timeout vs. HTTP failures |
+| `app/frontend/components/styles.py` & `layout.py` | `inject_theme_css`, `render_brand_and_theme_bar` | Light/Dark design tokens, responsive breakpoints, logo + theme toggle |
+| `app/frontend/app_pages/find_schemes.py` & `ask_assistant.py` | Discovery cards, Follow-up form, FAQ grid | Complete interactive Discovery + Check Eligibility + FAQ/Groq chat UX |

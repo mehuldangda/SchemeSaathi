@@ -1,45 +1,38 @@
-# Deterministic Rule-Based Eligibility Engine
+# Discovery-First Workflow & Deterministic Eligibility Engine
 
-## 1. Why Eligibility Evaluation Cannot Be Left to an LLM
+## 1. Two-Stage User Journey: Discovery First -> Follow-Up Verification
 
-Government scholarships and welfare schemes enforce non-negotiable numeric cutoffs (for instance, parental income `<= ₹4,50,000`, `<= ₹2,50,000`, or `<= ₹8,00,000`; disability percentage `>= 40%`; minimum Class 12 marks `>= 80%`) and compound category clauses. Probabilistic language models can miscompare thresholds, assume missing details pass, or give non-reproducible verdicts across identical runs.
+Forcing users to answer 12–15 demographic questions up front creates friction and causes cautious rejections on minor gaps. SchemeSaathi uses a transparent two-stage deterministic flow powered by the same zero-LLM rule engine:
 
-`app/backend/services/eligibility_engine.py` has **zero LLM imports** and evaluates structured rules deterministically in pure Python.
+1. **Stage 1 — Minimal Profile Discovery (`POST /eligibility/discover`):**
+   - Required: **State of residence** (or *"Central Schemes Only (Skip State)"*).
+   - Optional: **Age**, **Social category**, **Student status**, **Annual family income** (never defaulting missing income to `0`).
+   - Classifies all applicable schemes into 4 clear buckets without arbitrary match percentages or ML scoring:
+     - **Matches Your Profile:** All mandatory conditions resolve to `PASS` (preliminary match, not government approval).
+     - **May Apply — More Details Needed:** Rule tree resolves to `UNKNOWN` with no failures; displays exact unresolved user fields.
+     - **Not Eligible / Does Not Match:** At least one mandatory condition definitively resolves to `FAIL` (collapsed by default in UI with exact failing reason).
+     - **Unable to Assess:** Official source/rules are incomplete or unverified (`verification_status == "unverified"` or empty rules)—does not prompt the user for personal inputs.
+2. **Stage 2 — Scheme-Specific Follow-Up (`POST /eligibility/check/{scheme_id}`):**
+   - Clicking **Check Eligibility** walks the selected scheme's rule tree with three-valued logic (`collect_unresolved_fields()` in `app/backend/services/discovery_service.py`), skipping any already-answered field and any irrelevant/failed branch of satisfied/failed `ANY` groups.
+   - Maps remaining field keys (`12` verified fields total across active rules) via `FIELD_REGISTRY` (`app/backend/services/field_registry.py`) into one compact UI form.
+   - Submitting merges answers into session state and refreshes both the scheme verdict and overall discovery results.
 
-## 2. Rule Schema (`app/backend/schemas/scheme.py`)
+## 2. Three-Valued Rule Tree & Recursive Evaluation
 
-Rules are validated at load and seed time via Pydantic v2 models and stored as JSON in SQLite (`schemes.eligibility_rules_json`):
+`app/backend/services/eligibility_engine.py` has **zero imports** from LangChain or Groq.
 
-- **`LeafRule`**: Evaluates a single `UserProfile` attribute using one of 9 explicit operators—never `eval()` or arbitrary code strings:
+- **`LeafRule` (9 safe operators, zero `eval()`):**
   `equals`, `not_equals`, `in`, `not_in`, `greater_than`, `greater_than_or_equal`, `less_than`, `less_than_or_equal`, `between`
-- **`RuleGroup`**: Recursively combines child `LeafRule` or `RuleGroup` nodes under:
-  - `ALL` (logical AND — every child must satisfy)
-  - `ANY` (logical OR — at least one child satisfies)
-  For example, `central-free-coaching-sc-obc-pmcares` uses an `ANY` group combining *(SC or OBC with family income `<= ₹8,00,000`)* OR *(PM CARES Children beneficiary)*.
+- **`RuleGroup` (`ALL` / `ANY`):**
+  - `ALL`: `FAIL` if any child fails -> else `UNKNOWN` if any child is `UNKNOWN` -> else `PASS`.
+  - `ANY`: `PASS` if any child passes -> else `UNKNOWN` if any child is `UNKNOWN` -> else `FAIL`.
+  *(Example: `central-free-coaching-sc-obc-pmcares` uses `ANY` combining SC/OBC `<= ₹8L` OR orphan/PM CARES child—if a candidate is `ST`, Branch 1 fails, so the engine asks ONLY the PM CARES branch rather than asking for family income unnecessarily.)*
 
-Every rule carries `mandatory`, `verified`, `label`, `description`, and `source_reference` (e.g., `"CSSS Guidelines p.2"`).
+## 3. Regression Verification Cases
 
-## 3. Condition Status: `PASS`, `FAIL`, `UNKNOWN`
-
-`_evaluate_leaf()` applies three strict rules:
-1. If `rule.verified == False` -> **`UNKNOWN`** (unverified rules never pass or fail).
-2. If `profile_dict.get(rule.field)` is `None` (unanswered or normalized from `"Prefer not to say"` / `"Not specified"`) -> **`UNKNOWN`**. Missing profile input **never** silently counts as passing.
-3. Otherwise `_compare_values()` runs the deterministic comparison -> **`PASS`** or **`FAIL`**.
-
-`_evaluate_node()` aggregates `RuleGroup` children cleanly:
-- **`ALL`**: any `FAIL` -> `FAIL`; else any `UNKNOWN` -> `UNKNOWN`; else `PASS`.
-- **`ANY`**: any `PASS` -> `PASS`; else any `UNKNOWN` -> `UNKNOWN`; else `FAIL`.
-
-## 4. Progressive Disclosure & Student Profile Synchronization
-
-`UserProfile` (`app/backend/schemas/profile.py`) keeps the UI compact using 5 core inputs (`age`, `state`, `annual_family_income`, `social_category`, `is_student`) plus conditional/optional fields (`gender`, `education_level`, `previous_exam_percentage`, `disability_status`, `disability_percentage`, `residence_type`, `is_minority`, `is_orphan_or_single_parent_child`, `is_pm_cares_child`, `is_ward_of_armed_forces_or_paramilitary`, `is_ward_of_beedi_cine_mine_worker`). A Pydantic `model_validator` (`sync_student_status`) automatically sets `education_status` from `is_student` when `education_status` is unset (`True -> "Enrolled / Studying"`, `False -> "Not Enrolled"`).
-
-## 5. Scheme-Level Outcomes
-
-`evaluate_scheme()` assigns exactly one of four outcomes:
-1. **`Eligible based on available criteria`**: `verification_status == "verified"`, zero mandatory `FAIL`s, and zero mandatory `UNKNOWN`s.
-2. **`Potentially eligible / More information needed`**: Zero mandatory `FAIL`s, with one or more mandatory `UNKNOWN`s (when at least one condition passed, or scheme is `partially_verified`).
-3. **`Not eligible based on stated criteria`**: One or more verified mandatory criteria evaluated to `FAIL`.
-4. **`Unable to determine`**: Scheme is `unverified`, has no rules, all mandatory rules are unverified, or insufficient user data was supplied to decide any condition (`passed_count == 0` and `failed_count == 0`).
-
-All responses explicitly state that results are preliminary and informational only.
+- **AICTE Pragati Technical Degree (`central-aicte-pragati-degree`):**
+  - Discovery with State + Income + Student reveals missing `[gender, education_level]`.
+  - Providing `Gender = Male` immediately returns `Not Eligible / Does Not Match` (`FAIL` on `Female applicant`).
+  - Providing `Gender = Female` asks only `education_level`. Passing `Undergraduate / Technical Degree` completes machine-checkable criteria (`Matches Your Profile`) while displaying official institutional verification notes (`limitations_or_notes` reminding applicants that AICTE college approval and max 2 girl children per family are verified at institute/DTE level).
+- **Rajasthan ST Student (`raj-pms-st`):**
+  - Selecting `Rajasthan` + `ST` narrows category-exclusive schemes cleanly (`raj-pms-st` in `May Apply`, `raj-pms-obc-ebc-dnt` & SC schemes collapsed in `Not Eligible`).

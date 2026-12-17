@@ -1,4 +1,4 @@
-"""Simplified progressive-disclosure, session-only user profile form."""
+"""Minimal Discovery-First profile form and scheme-specific follow-up input form."""
 
 from __future__ import annotations
 
@@ -7,11 +7,11 @@ from typing import Any
 import streamlit as st
 
 PREFER_NOT_TO_SAY = "Prefer not to say"
-NOT_SPECIFIED = "Not specified"
+CENTRAL_ONLY_OPTION = "Central Schemes Only (Skip State)"
 
 INDIAN_STATES = [
-    PREFER_NOT_TO_SAY,
     "Rajasthan",
+    CENTRAL_ONLY_OPTION,
     "Andhra Pradesh",
     "Assam",
     "Bihar",
@@ -37,47 +37,26 @@ INDIAN_STATES = [
 ]
 
 CATEGORY_OPTIONS = [PREFER_NOT_TO_SAY, "General", "OBC", "EBC", "SC", "ST", "EWS", "MBC", "DNT"]
-STUDENT_OPTIONS = ["Yes", "No", PREFER_NOT_TO_SAY]
-GENDER_OPTIONS = [PREFER_NOT_TO_SAY, "Female", "Male", "Transgender"]
-RESIDENCE_OPTIONS = [NOT_SPECIFIED, "Rural", "Urban"]
-YES_NO_PREFER = [PREFER_NOT_TO_SAY, "Yes", "No"]
-
-EDUCATION_LEVELS = [
-    PREFER_NOT_TO_SAY,
-    "Class 8",
-    "Class 9-10",
-    "Class 11-12",
-    "Diploma / ITI",
-    "Undergraduate / Technical Degree",
-    "Postgraduate",
-    "PhD / Research",
-]
-
-NON_STUDENT_STATUS_OPTIONS = [
-    PREFER_NOT_TO_SAY,
-    "Preparing for Competitive Exams",
-    "Completed",
-    "Not Enrolled",
-]
+STUDENT_OPTIONS = [PREFER_NOT_TO_SAY, "Yes", "No"]
 
 
 def default_profile_state() -> dict[str, Any]:
+    """Return initial session-only profile draft (all optional fields start unset)."""
     return {
+        "state": "Rajasthan",
+        "central_only": False,
         "age": None,
-        "state": PREFER_NOT_TO_SAY,
+        "social_category": None,
+        "is_student": None,
         "annual_family_income": None,
-        "social_category": PREFER_NOT_TO_SAY,
-        "is_student": "Yes",
-        "education_level": PREFER_NOT_TO_SAY,
-        "education_status_non_student": PREFER_NOT_TO_SAY,
+        "education_level": None,
+        "education_status": None,
+        "gender": None,
         "previous_exam_percentage": None,
-        "gender": PREFER_NOT_TO_SAY,
-        "residence_type": NOT_SPECIFIED,
-        "is_minority": PREFER_NOT_TO_SAY,
-        "has_disability": PREFER_NOT_TO_SAY,
+        "has_disability": None,
         "disability_percentage": None,
-        "is_orphan_or_single_parent_child": PREFER_NOT_TO_SAY,
-        "is_ward_of_beedi_cine_mine_worker": PREFER_NOT_TO_SAY,
+        "is_orphan_or_single_parent_child": None,
+        "is_ward_of_beedi_cine_mine_worker": None,
     }
 
 
@@ -91,7 +70,7 @@ def _to_bool_or_none(choice: str) -> bool | None:
 
 def _to_str_or_none(choice: str) -> str | None:
     cleaned = (choice or "").strip()
-    if not cleaned or cleaned in {PREFER_NOT_TO_SAY, NOT_SPECIFIED}:
+    if not cleaned or cleaned in {PREFER_NOT_TO_SAY, CENTRAL_ONLY_OPTION}:
         return None
     return cleaned
 
@@ -99,181 +78,120 @@ def _to_str_or_none(choice: str) -> str | None:
 def _reset_profile() -> None:
     st.session_state["profile_draft"] = default_profile_state()
     for k in list(st.session_state.keys()):
-        if k.startswith("prof_w_"):
+        if k.startswith("prof_w_") or k.startswith("followup_w_"):
             st.session_state.pop(k, None)
-    st.session_state.pop("evaluated_results", None)
+    st.session_state.pop("discovery_results", None)
     st.session_state.pop("submitted_profile_payload", None)
+    st.session_state.pop("submitted_central_only", None)
+    st.session_state.pop("selected_scheme_id", None)
 
 
-def render_profile_form() -> tuple[dict[str, Any] | None, bool]:
-    """Render a minimal progressive-disclosure profile form.
+def build_profile_payload_from_draft(draft: dict[str, Any]) -> dict[str, Any]:
+    """Build clean API UserProfile payload from session draft without leaking defaults."""
+    payload: dict[str, Any] = {}
+    for key in (
+        "age",
+        "state",
+        "social_category",
+        "annual_family_income",
+        "is_student",
+        "education_level",
+        "education_status",
+        "gender",
+        "previous_exam_percentage",
+        "has_disability",
+        "disability_percentage",
+        "is_orphan_or_single_parent_child",
+        "is_ward_of_beedi_cine_mine_worker",
+    ):
+        val = draft.get(key)
+        if val is not None:
+            payload[key] = val
+    return payload
 
-    Core fields are shown first; student/disability sub-fields only appear when applicable.
+
+def render_profile_form() -> tuple[dict[str, Any] | None, bool, bool]:
+    """Render compact single-page Discovery-First profile form.
+
+    Returns:
+        (profile_payload, central_only, submitted)
     """
     st.session_state.setdefault("profile_draft", default_profile_state())
     draft = st.session_state["profile_draft"]
 
+    current_state_choice = (
+        CENTRAL_ONLY_OPTION
+        if draft.get("central_only")
+        else (draft.get("state") or "Rajasthan")
+    )
+    if current_state_choice not in INDIAN_STATES:
+        current_state_choice = "Rajasthan"
+
+    current_cat_choice = draft.get("social_category") or PREFER_NOT_TO_SAY
+    if current_cat_choice not in CATEGORY_OPTIONS:
+        current_cat_choice = PREFER_NOT_TO_SAY
+
+    if draft.get("is_student") is True:
+        current_student_choice = "Yes"
+    elif draft.get("is_student") is False:
+        current_student_choice = "No"
+    else:
+        current_student_choice = PREFER_NOT_TO_SAY
+
     with st.container(border=True):
+        st.info(
+            "Add more details to receive more relevant scheme suggestions. You can skip any optional field.",
+            icon=":material/tune:",
+        )
         st.caption(
-            "Session-only privacy: Your inputs stay in this browser session and are never persisted or "
-            "asked for Aadhaar, bank details, passwords, or certificate numbers."
+            "Session-only privacy: Your inputs stay in this browser session. Aadhaar numbers, "
+            "bank details, passwords, and certificate IDs are never collected."
         )
 
-        # Core 5 fields
-        c1, c2, c3 = st.columns(3)
+        c1, c2 = st.columns(2)
         with c1:
-            age_str = st.text_input(
-                "Age (optional)",
-                value="" if draft["age"] is None else str(draft["age"]),
-                placeholder="e.g., 20",
-                key="prof_w_age",
-            )
-            social_category = st.selectbox(
-                "Social category",
-                CATEGORY_OPTIONS,
-                index=CATEGORY_OPTIONS.index(draft["social_category"])
-                if draft["social_category"] in CATEGORY_OPTIONS
-                else 0,
-                key="prof_w_category",
-            )
-
-        with c2:
-            state = st.selectbox(
-                "State of residence",
+            state_choice = st.selectbox(
+                "State of residence (Required — or choose Central Schemes Only)",
                 INDIAN_STATES,
-                index=INDIAN_STATES.index(draft["state"]) if draft["state"] in INDIAN_STATES else 0,
+                index=INDIAN_STATES.index(current_state_choice),
                 key="prof_w_state",
             )
+            age_str = st.text_input(
+                "Age (optional)",
+                value="" if draft.get("age") is None else str(draft["age"]),
+                placeholder="e.g., 20 (leave blank to skip)",
+                key="prof_w_age",
+            )
             student_choice = st.segmented_control(
-                "Are you currently a student?",
+                "Are you currently a student? (optional)",
                 STUDENT_OPTIONS,
-                default=draft["is_student"] if draft["is_student"] in STUDENT_OPTIONS else "Yes",
+                default=current_student_choice,
                 key="prof_w_is_student",
             )
             if student_choice is None:
                 student_choice = PREFER_NOT_TO_SAY
 
-        with c3:
+        with c2:
+            social_category = st.selectbox(
+                "Social category (optional)",
+                CATEGORY_OPTIONS,
+                index=CATEGORY_OPTIONS.index(current_cat_choice),
+                key="prof_w_category",
+            )
             income_str = st.text_input(
                 "Annual family income in INR (optional)",
-                value="" if draft["annual_family_income"] is None else str(draft["annual_family_income"]),
-                placeholder="e.g., 250000",
-                help="Exact annual household income helps evaluate statutory income limits cleanly. Leave blank if unknown.",
+                value="" if draft.get("annual_family_income") is None else str(draft["annual_family_income"]),
+                placeholder="e.g., 250000 (never defaults to 0)",
+                help="Leave blank if unknown. Missing income stays UNKNOWN rather than 0.",
                 key="prof_w_income",
             )
 
-        # Progressive disclosure: Student vs Non-student
-        education_level = PREFER_NOT_TO_SAY
-        exam_pct_str = ""
-        non_student_status = PREFER_NOT_TO_SAY
-
-        if student_choice == "Yes":
-            s1, s2 = st.columns(2)
-            with s1:
-                education_level = st.selectbox(
-                    "Current education level / course (optional)",
-                    EDUCATION_LEVELS,
-                    index=EDUCATION_LEVELS.index(draft["education_level"])
-                    if draft["education_level"] in EDUCATION_LEVELS
-                    else 0,
-                    key="prof_w_edu_level",
-                )
-            with s2:
-                exam_pct_str = st.text_input(
-                    "Last qualifying exam % (optional — for merit schemes)",
-                    value="" if draft["previous_exam_percentage"] is None else str(draft["previous_exam_percentage"]),
-                    placeholder="e.g., 82.5",
-                    key="prof_w_exam_pct",
-                )
-        elif student_choice == "No":
-            non_student_status = st.selectbox(
-                "Current education / exam preparation status (optional)",
-                NON_STUDENT_STATUS_OPTIONS,
-                index=NON_STUDENT_STATUS_OPTIONS.index(draft["education_status_non_student"])
-                if draft["education_status_non_student"] in NON_STUDENT_STATUS_OPTIONS
-                else 0,
-                key="prof_w_non_student_status",
-            )
-
-        # Progressive disclosure: Scheme-specific optional attributes
-        with st.expander("Optional scheme-specific criteria (gender, residence, disability, special categories)", expanded=False):
-            o1, o2, o3 = st.columns(3)
-            with o1:
-                gender = st.selectbox(
-                    "Gender (relevant for women-specific schemes)",
-                    GENDER_OPTIONS,
-                    index=GENDER_OPTIONS.index(draft["gender"]) if draft["gender"] in GENDER_OPTIONS else 0,
-                    key="prof_w_gender",
-                )
-                residence_type = st.selectbox(
-                    "Residence type (optional)",
-                    RESIDENCE_OPTIONS,
-                    index=RESIDENCE_OPTIONS.index(draft["residence_type"])
-                    if draft["residence_type"] in RESIDENCE_OPTIONS
-                    else 0,
-                    key="prof_w_residence",
-                )
-            with o2:
-                is_minority = st.selectbox(
-                    "Minority community status (optional)",
-                    YES_NO_PREFER,
-                    index=YES_NO_PREFER.index(draft["is_minority"])
-                    if draft["is_minority"] in YES_NO_PREFER
-                    else 0,
-                    key="prof_w_minority",
-                )
-                has_disability = st.selectbox(
-                    "Benchmark disability (>=40%)?",
-                    YES_NO_PREFER,
-                    index=YES_NO_PREFER.index(draft["has_disability"])
-                    if draft["has_disability"] in YES_NO_PREFER
-                    else 0,
-                    help="Used for AICTE Saksham and DEPwD Disability Scholarships.",
-                    key="prof_w_disability",
-                )
-            with o3:
-                orphan_choice = st.selectbox(
-                    "Orphan / Covid-bereaved / Shaheed ward?",
-                    YES_NO_PREFER,
-                    index=YES_NO_PREFER.index(draft["is_orphan_or_single_parent_child"])
-                    if draft["is_orphan_or_single_parent_child"] in YES_NO_PREFER
-                    else 0,
-                    help="Used for AICTE Swanath and PM CARES Free Coaching.",
-                    key="prof_w_orphan",
-                )
-                worker_choice = st.selectbox(
-                    "Parent is a Beedi/Cine/Mine worker?",
-                    YES_NO_PREFER,
-                    index=YES_NO_PREFER.index(draft["is_ward_of_beedi_cine_mine_worker"])
-                    if draft["is_ward_of_beedi_cine_mine_worker"] in YES_NO_PREFER
-                    else 0,
-                    help="Used for Ministry of Labour Worker Education Assistance.",
-                    key="prof_w_worker",
-                )
-
-            disability_pct_str = ""
-            if has_disability == "Yes":
-                disability_pct_str = st.text_input(
-                    "Disability percentage (optional)",
-                    value="" if draft["disability_percentage"] is None else str(draft["disability_percentage"]),
-                    placeholder="e.g., 40",
-                    key="prof_w_disability_pct",
-                )
-
-        with st.container(horizontal=True, horizontal_alignment="right"):
-            reset_clicked = st.button("Reset profile", icon=":material/restart_alt:")
-            submit_clicked = st.button(
-                "Find matching schemes",
-                type="primary",
-                icon=":material/fact_check:",
-            )
-
-    if reset_clicked:
-        _reset_profile()
-        st.rerun()
+        with st.container(horizontal=True, wrap=True, vertical_alignment="center"):
+            submit_clicked = st.button("Discover Relevant Schemes", type="primary", icon=":material/search:")
+            st.button("Reset Profile", icon=":material/restart_alt:", on_click=_reset_profile)
 
     if not submit_clicked:
-        return None, False
+        return None, bool(draft.get("central_only", False)), False
 
     errors: list[str] = []
     age_val: int | None = None
@@ -283,82 +201,129 @@ def render_profile_form() -> tuple[dict[str, Any] | None, bool]:
             if not (0 <= age_val <= 120):
                 errors.append("Age must be between 0 and 120.")
         except ValueError:
-            errors.append("Age must be a valid whole number.")
+            errors.append("Age must be a whole number (or leave blank).")
 
     income_val: int | None = None
     if income_str.strip():
+        cleaned_inc = income_str.replace(",", "").strip()
         try:
-            income_val = int(income_str.strip().replace(",", ""))
-            if income_val < 0:
-                errors.append("Annual family income cannot be negative.")
+            income_val = int(cleaned_inc)
+            if income_val < 0 or income_val > 100_000_000:
+                errors.append("Annual family income must be between 0 and 10,00,00,000 INR.")
         except ValueError:
-            errors.append("Annual family income must be a valid whole number in INR.")
-
-    exam_pct_val: float | None = None
-    if exam_pct_str.strip():
-        try:
-            exam_pct_val = float(exam_pct_str.strip())
-            if not (0.0 <= exam_pct_val <= 100.0):
-                errors.append("Last qualifying exam percentage must be between 0 and 100.")
-        except ValueError:
-            errors.append("Last qualifying exam percentage must be numeric.")
-
-    disability_pct_val: int | None = None
-    if disability_pct_str.strip():
-        try:
-            disability_pct_val = int(disability_pct_str.strip())
-            if not (0 <= disability_pct_val <= 100):
-                errors.append("Disability percentage must be between 0 and 100.")
-        except ValueError:
-            errors.append("Disability percentage must be a whole number.")
+            errors.append("Annual family income must be a whole number in INR (or leave blank).")
 
     if errors:
         for err in errors:
-            st.error(err, icon=":material/error:")
+            st.error(err, icon=":material/warning:")
+        return None, False, False
+
+    is_central_only = state_choice == CENTRAL_ONLY_OPTION
+    is_student_bool = _to_bool_or_none(student_choice)
+
+    draft["central_only"] = is_central_only
+    draft["state"] = None if is_central_only else _to_str_or_none(state_choice)
+    draft["age"] = age_val
+    draft["social_category"] = _to_str_or_none(social_category)
+    draft["annual_family_income"] = income_val
+    draft["is_student"] = is_student_bool
+    if is_student_bool is True and draft.get("education_status") is None:
+        draft["education_status"] = "Enrolled / Studying"
+    elif is_student_bool is False and draft.get("education_status") == "Enrolled / Studying":
+        draft["education_status"] = "Not Enrolled"
+    elif is_student_bool is None and draft.get("education_status") in ("Enrolled / Studying", "Not Enrolled"):
+        draft["education_status"] = None
+
+    return build_profile_payload_from_draft(draft), is_central_only, True
+
+
+def render_followup_questions_form(
+    scheme_id: str,
+    missing_specs: list[dict[str, Any]],
+) -> tuple[dict[str, Any] | None, bool]:
+    """Render one compact form containing only unresolved scheme-specific fields."""
+    if not missing_specs:
         return None, False
 
-    is_student_bool = _to_bool_or_none(student_choice)
-    edu_status_val: str | None
-    if is_student_bool is True:
-        edu_status_val = "Enrolled / Studying"
-    elif is_student_bool is False:
-        edu_status_val = _to_str_or_none(non_student_status) or "Not Enrolled"
-    else:
-        edu_status_val = None
+    with st.container(border=True):
+        st.markdown("#### :material/quiz: Complete missing criteria to verify this scheme")
+        st.caption(
+            "SchemeSaathi asks only the unresolved questions needed for this scheme's official rules. "
+            "Leave any field unanswered to keep it as UNKNOWN."
+        )
 
-    st.session_state["profile_draft"] = {
-        "age": age_val,
-        "state": state,
-        "annual_family_income": income_val,
-        "social_category": social_category,
-        "is_student": student_choice,
-        "education_level": education_level,
-        "education_status_non_student": non_student_status,
-        "previous_exam_percentage": exam_pct_val,
-        "gender": gender,
-        "residence_type": residence_type,
-        "is_minority": is_minority,
-        "has_disability": has_disability,
-        "disability_percentage": disability_pct_val,
-        "is_orphan_or_single_parent_child": orphan_choice,
-        "is_ward_of_beedi_cine_mine_worker": worker_choice,
-    }
+        raw_inputs: dict[str, tuple[str, Any]] = {}
+        cols = st.columns(2 if len(missing_specs) > 1 else 1)
+        for idx, spec in enumerate(missing_specs):
+            field = spec["field"]
+            label = spec["label"]
+            ftype = spec["input_type"]
+            help_text = spec.get("help_text") or None
+            widget_key = f"followup_w_{scheme_id}_{field}"
 
-    payload = {
-        "age": age_val,
-        "state": _to_str_or_none(state),
-        "gender": _to_str_or_none(gender),
-        "social_category": _to_str_or_none(social_category),
-        "annual_family_income": income_val,
-        "is_student": is_student_bool,
-        "residence_type": _to_str_or_none(residence_type),
-        "is_minority": _to_bool_or_none(is_minority),
-        "education_level": _to_str_or_none(education_level) if is_student_bool is not False else None,
-        "education_status": edu_status_val,
-        "has_disability": _to_bool_or_none(has_disability),
-        "disability_percentage": disability_pct_val if has_disability == "Yes" else None,
-        "is_orphan_or_single_parent_child": _to_bool_or_none(orphan_choice),
-        "is_ward_of_beedi_cine_mine_worker": _to_bool_or_none(worker_choice),
-        "previous_exam_percentage": exam_pct_val if is_student_bool is not False else None,
-    }
-    return payload, True
+            with cols[idx % len(cols)]:
+                if ftype == "select":
+                    opts = [PREFER_NOT_TO_SAY] + list(spec.get("options", []))
+                    val = st.selectbox(label, opts, key=widget_key, help=help_text)
+                    raw_inputs[field] = (ftype, val)
+                elif ftype == "boolean":
+                    opts = [PREFER_NOT_TO_SAY, "Yes", "No"]
+                    val = st.selectbox(label, opts, key=widget_key, help=help_text)
+                    raw_inputs[field] = (ftype, val)
+                elif ftype in ("number_int", "number_float"):
+                    val = st.text_input(
+                        label,
+                        value="",
+                        placeholder=spec.get("placeholder") or "Leave blank if unknown",
+                        key=widget_key,
+                        help=help_text,
+                    )
+                    raw_inputs[field] = (ftype, val)
+
+        submitted = st.button(
+            "Update & Re-Check Eligibility",
+            key=f"followup_submit_{scheme_id}",
+            type="primary",
+            icon=":material/fact_check:",
+        )
+
+    if not submitted:
+        return None, False
+
+    updates: dict[str, Any] = {}
+    errors: list[str] = []
+    spec_map = {s["field"]: s for s in missing_specs}
+
+    for field, (ftype, val) in raw_inputs.items():
+        if ftype == "select":
+            cleaned = _to_str_or_none(str(val))
+            if cleaned is not None:
+                updates[field] = cleaned
+        elif ftype == "boolean":
+            bval = _to_bool_or_none(str(val))
+            if bval is not None:
+                updates[field] = bval
+        elif ftype in ("number_int", "number_float"):
+            txt = str(val).replace(",", "").strip()
+            if not txt:
+                continue
+            spec = spec_map[field]
+            try:
+                num = int(txt) if ftype == "number_int" else float(txt)
+                min_v = spec.get("min_value")
+                max_v = spec.get("max_value")
+                if min_v is not None and num < min_v:
+                    errors.append(f"{spec['label']} must be >= {min_v}.")
+                elif max_v is not None and num > max_v:
+                    errors.append(f"{spec['label']} must be <= {max_v}.")
+                else:
+                    updates[field] = num
+            except ValueError:
+                errors.append(f"Please enter a valid numeric value for '{spec['label']}'.")
+
+    if errors:
+        for err in errors:
+            st.error(err, icon=":material/warning:")
+        return None, False
+
+    return updates, True

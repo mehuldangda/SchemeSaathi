@@ -15,7 +15,7 @@ class _MockRAGService:
             answer=f"Mock grounded answer for: {request.question} [Source 1]",
             llm_used=True,
             llm_status="generated",
-            model_name="mock-gemini",
+            model_name="openai/gpt-oss-120b",
             citations=[
                 Citation(
                     scheme_id="central-pm-usp-csss",
@@ -43,6 +43,24 @@ def test_api_endpoints() -> None:
         assert h.status_code == 200
         assert h.json()["status"] == "ok"
         assert h.json()["schemes_loaded"] == 19
+        assert "groq_configured" in h.json()
+        assert "groq_model" in h.json()
+
+        # Discovery-first endpoint (state-only & single scheme follow-up)
+        disc = client.post("/eligibility/discover", json={"profile": {"state": "Rajasthan"}})
+        assert disc.status_code == 200
+        assert disc.json()["total_schemes"] == 19
+        assert disc.json()["may_apply_count"] == 19
+
+        chk = client.post(
+            "/eligibility/check/central-aicte-pragati-degree",
+            json={"profile": {"state": "Rajasthan", "is_student": True, "annual_family_income": 200000}},
+        )
+        assert chk.status_code == 200
+        assert chk.json()["missing_fields"] == ["gender", "education_level"]
+
+        chk_missing = client.post("/eligibility/check/nonexistent-id", json={"profile": {}})
+        assert chk_missing.status_code == 404
 
         # List & Get scheme
         schemes = client.get("/schemes", params={"government_level": "State"})

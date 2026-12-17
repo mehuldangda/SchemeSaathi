@@ -18,8 +18,11 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    gemini_api_key: str = ""
-    gemini_model: str = "gemini-3.5-flash-lite"
+    groq_api_key: str = ""
+    groq_model: str = "openai/gpt-oss-120b"
+    groq_timeout_seconds: float = 20.0
+    groq_max_tokens: int = 1024
+    groq_temperature: float = 0.1
     embedding_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
     api_host: str = "0.0.0.0" if os.getenv("PORT") else "127.0.0.1"

@@ -1,12 +1,14 @@
-"""RAG orchestration service combining FAISS retrieval, LangChain prompts, and Gemini generation."""
+"""RAG orchestration service combining FAISS retrieval, LangChain prompts, and Groq generation."""
 
 from __future__ import annotations
 
 import logging
+import time
 from typing import Any, Optional
 
+import groq
 from langchain_core.output_parsers import StrOutputParser
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_groq import ChatGroq
 
 from app.backend.config import get_settings
 from app.backend.schemas.chat import ChatAskRequest, ChatAskResponse, Citation, RetrievedChunk
@@ -16,6 +18,8 @@ from app.prompts.rag_prompts import build_rag_prompt
 logger = logging.getLogger(__name__)
 
 MIN_EVIDENCE_SCORE = 0.25
+MAX_TRANSIENT_RETRIES = 2
+MAX_RETRY_BACKOFF_SECONDS = 3.0
 
 SCHEME_REFERENTIAL_HINTS = (
     "this scheme",
@@ -74,7 +78,7 @@ def _format_context_blocks(chunks: list[RetrievedChunk]) -> str:
         location = (
             f"Page {ch.page_number}"
             if ch.page_number is not None
-            else f"Section: {ch.section or 'Official Webpage'}"
+            else f"Section: {ch.section or 'Official Document'}"
         )
         blocks.append(
             f"[Source {idx}]\n"
@@ -98,25 +102,152 @@ def _format_history(request: ChatAskRequest) -> str:
     return "\n".join(lines)
 
 
+def _extract_status_code(exc: Exception) -> Optional[int]:
+    status_code = getattr(exc, "status_code", None)
+    if isinstance(status_code, int):
+        return status_code
+    response = getattr(exc, "response", None)
+    if response is not None:
+        code = getattr(response, "status_code", None)
+        if isinstance(code, int):
+            return code
+    return None
+
+
+def _extract_retry_after_seconds(exc: Exception) -> Optional[float]:
+    response = getattr(exc, "response", None)
+    if response is None:
+        return None
+    headers = getattr(response, "headers", None)
+    if not headers:
+        return None
+    raw = headers.get("retry-after") or headers.get("Retry-After")
+    if not raw:
+        return None
+    try:
+        return max(0.0, float(raw))
+    except (TypeError, ValueError):
+        return None
+
+
+def _is_transient_groq_error(exc: Exception) -> bool:
+    """Retry only transient 429, 5xx, timeout, and network transport errors."""
+    if isinstance(exc, (groq.RateLimitError, groq.InternalServerError, groq.APITimeoutError, groq.APIConnectionError)):
+        return True
+    if isinstance(exc, TimeoutError):
+        return True
+    status = _extract_status_code(exc)
+    if status in (429, 500, 502, 503, 504):
+        return True
+    msg = str(exc).lower()
+    return any(tok in msg for tok in ("429", "rate limit", "timed out", "timeout", "502", "503", "504"))
+
+
+def _classify_groq_error(exc: Exception, model_name: str) -> tuple[str, Optional[int], str]:
+    """Map Groq / transport exceptions into distinct, non-misleading user statuses."""
+    status = _extract_status_code(exc)
+    msg = str(exc).lower()
+
+    if isinstance(exc, groq.RateLimitError) or status == 429 or "rate_limit" in msg or "429" in msg:
+        return (
+            "groq_rate_limit",
+            status or 429,
+            "Groq API rate limit reached (HTTP 429). Showing retrieved official PDF passages instead.",
+        )
+
+    if isinstance(exc, (groq.AuthenticationError, groq.PermissionDeniedError)) or status in (401, 403):
+        return (
+            "groq_auth_error",
+            status or 401,
+            "Groq API authentication failed (HTTP 401/403). Check GROQ_API_KEY on the backend. "
+            "Showing retrieved official PDF passages instead.",
+        )
+
+    if isinstance(exc, groq.NotFoundError) or status == 404 or "model_not_found" in msg:
+        return (
+            "groq_model_not_found",
+            status or 404,
+            f"Configured Groq model '{model_name}' was not found or is unavailable (HTTP 404). "
+            "Verify GROQ_MODEL in .env. Showing retrieved official PDF passages instead.",
+        )
+
+    if status == 413 or "413" in msg or "payload too large" in msg or "request entity too large" in msg:
+        return (
+            "groq_payload_too_large",
+            413,
+            "Retrieved prompt context exceeded Groq request limits (HTTP 413). "
+            "Try filtering by a specific scheme. Showing retrieved official passages instead.",
+        )
+
+    if isinstance(exc, groq.BadRequestError) or status == 400:
+        return (
+            "groq_bad_request",
+            status or 400,
+            "Groq API rejected the request parameters (HTTP 400). Showing retrieved official PDF passages instead.",
+        )
+
+    if isinstance(exc, (groq.APITimeoutError, TimeoutError)) or "timeout" in msg or "timed out" in msg:
+        return (
+            "groq_timeout",
+            status,
+            "Groq API request timed out before completing generation. Showing retrieved official PDF passages instead.",
+        )
+
+    return (
+        "groq_upstream_error",
+        status,
+        "Groq API upstream error or connection failure. Showing retrieved official PDF passages instead.",
+    )
+
+
 class RAGService:
-    """Coordinates retrieval + Gemini generation with strict evidence grounding and safe fallbacks."""
+    """Coordinates FAISS retrieval + Groq generation with evidence gating and bounded retries."""
 
     def __init__(
         self,
         retrieval_service: Optional[RetrievalService] = None,
         llm_client: Optional[Any] = None,
+        sleep_fn: Optional[Any] = None,
     ) -> None:
         self.retrieval_service = retrieval_service or RetrievalService()
         self._injected_llm = llm_client
+        self._sleep = sleep_fn or time.sleep
+        self._cached_clients: dict[tuple[str, str], ChatGroq] = {}
 
-    def _get_llm(self, api_key: str, model_name: str) -> Any:
+    def _get_llm(self, api_key: str, model_name: str, timeout: float, max_tokens: int, temperature: float) -> Any:
         if self._injected_llm is not None:
             return self._injected_llm
-        return ChatGoogleGenerativeAI(
-            model=model_name,
-            google_api_key=api_key,
-            max_retries=1,
-        )
+        cache_key = (api_key, model_name)
+        if cache_key not in self._cached_clients:
+            # max_retries=0 prevents duplicate SDK retries inside our bounded retry loop.
+            self._cached_clients[cache_key] = ChatGroq(
+                model=model_name,
+                api_key=api_key,
+                temperature=temperature,
+                max_tokens=max_tokens,
+                timeout=timeout,
+                max_retries=0,
+            )
+        return self._cached_clients[cache_key]
+
+    def _invoke_with_bounded_retry(self, chain: Any, payload: dict[str, Any]) -> str:
+        last_exc: Optional[Exception] = None
+        for attempt in range(MAX_TRANSIENT_RETRIES + 1):
+            try:
+                result = chain.invoke(payload)
+                return str(result).strip()
+            except Exception as exc:
+                last_exc = exc
+                if attempt >= MAX_TRANSIENT_RETRIES or not _is_transient_groq_error(exc):
+                    raise
+                retry_after = _extract_retry_after_seconds(exc)
+                backoff = 0.75 * (2**attempt)
+                wait_seconds = min(retry_after if retry_after is not None else backoff, MAX_RETRY_BACKOFF_SECONDS)
+                logger.info("Transient Groq error (attempt %d); retrying in %.2fs", attempt + 1, wait_seconds)
+                if wait_seconds > 0:
+                    self._sleep(wait_seconds)
+        assert last_exc is not None
+        raise last_exc
 
     def _build_search_query(self, request: ChatAskRequest) -> str:
         """Include focused scheme name for pronoun/generic questions like 'what is this scheme for'."""
@@ -130,7 +261,8 @@ class RAGService:
         return request.question
 
     def ask(self, request: ChatAskRequest) -> ChatAskResponse:
-        """Retrieve relevant official chunks and generate a grounded answer when Gemini is configured."""
+        """Retrieve relevant official chunks and generate a grounded answer when Groq is configured."""
+        t0 = time.perf_counter()
         settings = get_settings()
         search_query = self._build_search_query(request)
         chunks = self.retrieval_service.search(
@@ -154,73 +286,72 @@ class RAGService:
                 llm_used=False,
                 llm_status="insufficient_evidence",
                 model_name=None,
+                latency_ms=round((time.perf_counter() - t0) * 1000, 1),
                 citations=[],
                 retrieved_chunks=chunks,
                 notice="No sufficiently relevant official passages were retrieved for this query.",
             )
 
         citations = _build_citations(chunks)
-        api_key = (settings.gemini_api_key or "").strip()
+        api_key = (settings.groq_api_key or "").strip()
 
         if not api_key and self._injected_llm is None:
             return ChatAskResponse(
                 answer=(
-                    "Gemini API key (`GEMINI_API_KEY`) is not configured on the backend, so AI answer "
-                    "synthesis is currently disabled. However, the semantic retrieval pipeline found the "
-                    "relevant official document passages shown in the citations below.\n\n"
-                    "To enable full AI answers, add your `GEMINI_API_KEY` to `.env` and restart the backend."
+                    "Groq API key (`GROQ_API_KEY`) is not configured on the backend, so AI answer "
+                    "synthesis is currently paused. However, the semantic retrieval pipeline found the "
+                    "relevant official PDF passages shown in the Citations panel below.\n\n"
+                    "To enable Groq-powered answers, add `GROQ_API_KEY` to `.env` (or backend secrets) and restart the backend."
                 ),
                 llm_used=False,
-                llm_status="gemini_not_configured",
+                llm_status="groq_not_configured",
                 model_name=None,
+                latency_ms=round((time.perf_counter() - t0) * 1000, 1),
                 citations=citations,
                 retrieved_chunks=chunks,
-                notice="GEMINI_API_KEY not configured. Showing retrieved official evidence only.",
+                notice="GROQ_API_KEY not configured. Showing retrieved official evidence only.",
             )
 
         prompt = build_rag_prompt()
-        llm = self._get_llm(api_key=api_key, model_name=settings.gemini_model)
+        llm = self._get_llm(
+            api_key=api_key,
+            model_name=settings.groq_model,
+            timeout=settings.groq_timeout_seconds,
+            max_tokens=settings.groq_max_tokens,
+            temperature=settings.groq_temperature,
+        )
         chain = prompt | llm | StrOutputParser()
+        invoke_payload = {
+            "question": request.question,
+            "history_text": _format_history(request),
+            "context_text": _format_context_blocks(chunks),
+        }
 
         try:
-            answer_text = chain.invoke(
-                {
-                    "question": request.question,
-                    "history_text": _format_history(request),
-                    "context_text": _format_context_blocks(chunks),
-                }
-            )
+            answer_text = self._invoke_with_bounded_retry(chain, invoke_payload)
             return ChatAskResponse(
-                answer=str(answer_text).strip(),
+                answer=answer_text,
                 llm_used=True,
                 llm_status="generated",
-                model_name=settings.gemini_model,
+                model_name=settings.groq_model,
+                latency_ms=round((time.perf_counter() - t0) * 1000, 1),
                 citations=citations,
                 retrieved_chunks=chunks,
                 notice=None,
             )
         except Exception as exc:
-            logger.warning("Gemini generation error (%s): %s", type(exc).__name__, exc)
-            err_str = str(exc).lower()
-            is_quota = "quota" in err_str or "429" in err_str or "rate" in err_str or "resource_exhausted" in err_str
-            is_not_found = "404" in err_str or "not_found" in err_str or "no longer available" in err_str
-            if is_quota:
-                notice = "Gemini API rate limit or quota exceeded. Showing retrieved official document passages instead."
-            elif is_not_found:
-                notice = (
-                    f"Configured Gemini model '{settings.gemini_model}' was not found or is deprecated. "
-                    "Update GEMINI_MODEL in .env (e.g., gemini-3.5-flash-lite). Showing retrieved official passages instead."
-                )
-            else:
-                notice = "Gemini API request failed. Showing retrieved official document passages instead."
+            logger.warning("Groq generation error (%s): %s", type(exc).__name__, exc)
+            status_label, err_code, notice = _classify_groq_error(exc, settings.groq_model)
             return ChatAskResponse(
                 answer=(
                     f"{notice}\n\n"
-                    "You can review the retrieved official excerpts and source links in the Citations panel below."
+                    "You can review the retrieved official PDF excerpts and source links in the Citations panel below."
                 ),
                 llm_used=False,
-                llm_status="gemini_quota_or_api_error",
-                model_name=settings.gemini_model,
+                llm_status=status_label,  # type: ignore[arg-type]
+                model_name=settings.groq_model,
+                error_code=err_code,
+                latency_ms=round((time.perf_counter() - t0) * 1000, 1),
                 citations=citations,
                 retrieved_chunks=chunks,
                 notice=notice,

@@ -5,7 +5,11 @@ from __future__ import annotations
 from pathlib import Path
 from unittest.mock import patch
 
+import httpx
+import pytest
 from streamlit.testing.v1 import AppTest
+
+from app.frontend.api_client import BackendAPIError, SchemeSaathiClient
 
 ENTRY_SCRIPT = str(Path(__file__).resolve().parents[1] / "app" / "frontend" / "streamlit_app.py")
 
@@ -17,8 +21,8 @@ class _MockClient:
             "schemes_loaded": 19,
             "vector_store_ready": True,
             "indexed_chunks": 1434,
-            "gemini_configured": False,
-            "gemini_model": "gemini-3.5-flash-lite",
+            "groq_configured": False,
+            "groq_model": "openai/gpt-oss-120b",
         }
 
     def list_schemes(self, **kwargs):
@@ -127,10 +131,82 @@ class _MockClient:
         return {
             "answer": "Grounded answer",
             "llm_used": False,
-            "llm_status": "gemini_not_configured",
+            "llm_status": "groq_not_configured",
             "citations": [],
             "retrieved_chunks": [],
             "notice": "No key",
+        }
+
+    def discover_schemes(self, **kwargs):
+        return {
+            "total_schemes": 1,
+            "matches_count": 0,
+            "may_apply_count": 1,
+            "not_eligible_count": 0,
+            "unable_count": 0,
+            "matches": [],
+            "may_apply": [
+                {
+                    "scheme_id": "central-aicte-pragati-degree",
+                    "scheme_name": "AICTE Pragati (Degree)",
+                    "government_level": "Central",
+                    "state": "All India",
+                    "scheme_category": "Technical Education",
+                    "responsible_department": "AICTE",
+                    "short_purpose": "Supports girl students.",
+                    "benefits_summary": "Rs. 50,000/yr",
+                    "official_source_url": "https://scholarships.gov.in/",
+                    "verification_status": "verified",
+                    "discovery_bucket": "May Apply — More Details Needed",
+                    "summary_reason": "Needs gender and course info.",
+                    "missing_fields": ["gender", "education_level"],
+                    "missing_field_specs": [],
+                    "eligibility_result": {
+                        "scheme_id": "central-aicte-pragati-degree",
+                        "scheme_name": "AICTE Pragati (Degree)",
+                        "government_level": "Central",
+                        "state": "All India",
+                        "scheme_category": "Technical Education",
+                        "responsible_department": "AICTE",
+                        "short_purpose": "Supports girl students.",
+                        "official_source_url": "https://scholarships.gov.in/",
+                        "verification_status": "verified",
+                        "outcome": "Potentially eligible / More information needed",
+                        "conditions": [],
+                        "passed_count": 1,
+                        "failed_count": 0,
+                        "unknown_count": 2,
+                        "summary_reason": "Missing fields",
+                    },
+                    "limitations_or_notes": "AICTE approval verified at institute level.",
+                }
+            ],
+            "not_eligible": [],
+            "unable_to_assess": [],
+            "disclaimer": "Preliminary only.",
+        }
+
+    def check_scheme_eligibility(self, scheme_id, profile):
+        return {
+            "scheme_id": scheme_id,
+            "scheme_name": "PM-USP CSSS",
+            "discovery_bucket": "May Apply — More Details Needed",
+            "eligibility_result": self.evaluate_eligibility()["results"][0],
+            "missing_fields": ["previous_exam_percentage"],
+            "missing_field_specs": [
+                {
+                    "field": "previous_exam_percentage",
+                    "label": "Qualifying exam %?",
+                    "input_type": "number_float",
+                    "options": [],
+                    "min_value": 0.0,
+                    "max_value": 100.0,
+                    "placeholder": "80",
+                    "help_text": "Merit cutoff",
+                }
+            ],
+            "limitations_or_notes": "",
+            "disclaimer": "Preliminary only.",
         }
 
 
@@ -142,9 +218,19 @@ def test_streamlit_pages_render_without_exceptions() -> None:
         patch("app.frontend.api_client.SchemeSaathiClient.get_scheme", side_effect=mock_client.get_scheme),
         patch("app.frontend.api_client.SchemeSaathiClient.compare_schemes", side_effect=mock_client.compare_schemes),
         patch("app.frontend.api_client.SchemeSaathiClient.evaluate_eligibility", side_effect=mock_client.evaluate_eligibility),
+        patch("app.frontend.api_client.SchemeSaathiClient.discover_schemes", side_effect=mock_client.discover_schemes),
+        patch(
+            "app.frontend.api_client.SchemeSaathiClient.check_scheme_eligibility",
+            side_effect=mock_client.check_scheme_eligibility,
+        ),
         patch("app.frontend.api_client.SchemeSaathiClient.ask_assistant", side_effect=mock_client.ask_assistant),
     ):
         at = AppTest.from_file(ENTRY_SCRIPT, default_timeout=20).run()
+        assert not at.exception
+
+        # Toggle theme to dark and confirm zero exceptions
+        at.session_state["ui_theme"] = "dark"
+        at.run()
         assert not at.exception
 
         for page_path in [
@@ -155,7 +241,24 @@ def test_streamlit_pages_render_without_exceptions() -> None:
             at.switch_page(page_path).run()
             assert not at.exception, f"Exception on {page_path}: {at.exception}"
 
-        # Also test inline Scheme Details rendering inside Find Schemes
+        # Test inline Check Eligibility + follow-up rendering inside Find Schemes
         at.session_state["selected_scheme_id"] = "central-pm-usp-csss"
         at.switch_page("app_pages/find_schemes.py").run()
         assert not at.exception
+
+
+def test_api_client_error_classification() -> None:
+    client = SchemeSaathiClient(base_url="http://127.0.0.1:8000")
+
+    with patch("app.frontend.api_client.httpx.Client.request", side_effect=httpx.ReadTimeout("timed out")):
+        with pytest.raises(BackendAPIError) as exc_info:
+            client.health()
+        assert exc_info.value.error_kind == "timeout"
+
+    with patch(
+        "app.frontend.api_client.httpx.Client.request",
+        side_effect=httpx.ConnectError("connection refused"),
+    ):
+        with pytest.raises(BackendAPIError) as exc_info:
+            client.health()
+        assert exc_info.value.error_kind == "connect"

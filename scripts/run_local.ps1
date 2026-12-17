@@ -6,7 +6,7 @@ Set-Location $Root
 
 if (-not (Test-Path ".env")) {
     Copy-Item ".env.example" ".env"
-    Write-Host "Created .env from .env.example. Add your GEMINI_API_KEY in .env to enable Gemini synthesis." -ForegroundColor Yellow
+    Write-Host "Created .env from .env.example. Add your GROQ_API_KEY in .env to enable Groq synthesis." -ForegroundColor Yellow
 }
 
 $Python = Join-Path $Root ".venv\Scripts\python.exe"

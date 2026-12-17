@@ -1,89 +1,63 @@
 # SchemeSaathi Deployment Guide
 
-SchemeSaathi runs locally without paid accounts or external infrastructure and includes verified configurations for Docker, Render, and a Streamlit Community Cloud + Backend split topology.
+SchemeSaathi runs locally without paid accounts and supports Docker, Render, and a split Streamlit Community Cloud + public FastAPI backend deployment.
 
-## Resource & Storage Profile (Verified Locally)
+## Verified Resource Footprint
 
 | Component | Measured Size / Memory |
 |---|---|
-| Official active PDFs (`data/raw_documents/`, 33 PDFs) | `40,400.6 KB` (~39.5 MB) |
+| Official active PDFs (`data/raw_documents/`, 33 files) | `40,400.6 KB` (~39.5 MB) |
 | FAISS vector store + metadata (`data/vector_store/`, 3 files) | `3,987.2 KB` (~3.9 MB) |
 | SQLite database (`data/processed/schemesaathi.db`) | `136.0 KB` |
-| SentenceTransformer model (`paraphrase-multilingual-MiniLM-L12-v2`) + PyTorch runtime | ~470 MB weights; ~700–900 MB process RSS |
+| SentenceTransformers (`paraphrase-multilingual-MiniLM-L12-v2`) + PyTorch in FastAPI | ~470 MB weights; ~700–900 MB process RSS |
 
-Because FastAPI holds the embedding model and FAISS index in memory (`@lru_cache`), the backend should run on an environment with **>= 2 GB RAM** (1 GB minimum with swap; 512 MB containers will OOM).
+Because FastAPI holds PyTorch + FAISS in memory (`>= 2 GB` RAM recommended), ultra-small `512 MB` PaaS free tiers are insufficient for the backend service. Note that Groq handles LLM inference remotely over HTTPS, so **only embeddings** use local PyTorch RAM.
 
 ---
 
-## 1. Local Development Setup (Windows PowerShell / Linux)
+## 1. Local Setup (Windows `run.bat` / PowerShell / Linux)
 
-```powershell
-# 1. Create & activate Python 3.11 virtual environment
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1   # Linux/macOS: source .venv/bin/activate
-
-# 2. Install pinned dependencies
-pip install -r requirements.txt
-
-# 3. Configure environment variables
-Copy-Item .env.example .env    # Add GEMINI_API_KEY inside .env (optional for non-LLM features)
-
-# 4. Seed SQLite & build/verify FAISS index
-python -m app.backend.database.seed
-python -m app.ingestion.build_vector_index
-
-# 5. Terminal 1 — FastAPI Backend
-uvicorn app.backend.main:app --host 127.0.0.1 --port 8000
-
-# 6. Terminal 2 — Streamlit Frontend
-streamlit run app/frontend/streamlit_app.py --server.port 8501
-```
-
-Open `http://127.0.0.1:8501` (Frontend) and `http://127.0.0.1:8000/docs` (Swagger UI).
+1. Copy `.env.example` to `.env` and set `GROQ_API_KEY` (get a key at `https://console.groq.com/keys`; leave blank to run non-LLM Discovery, Eligibility, Comparison, and raw FAISS Retrieval). Optional: set `GROQ_MODEL=openai/gpt-oss-120b`.
+2. Double-click `run.bat` on Windows (or run `./scripts/run_local.ps1`), OR launch manually:
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   python -m app.backend.database.seed
+   python -m app.ingestion.build_vector_index
+   uvicorn app.backend.main:app --host 127.0.0.1 --port 8000
+   # In Terminal 2:
+   streamlit run app/frontend/streamlit_app.py --server.port 8501
+   ```
 
 ---
 
 ## 2. Docker & Docker Compose
 
-SchemeSaathi includes a multi-process `Dockerfile` (`scripts/docker_entrypoint.sh`) plus `docker-compose.yml` separating the `backend` and `frontend` services. Never bake `.env` or secrets into images (`.dockerignore` blocks `.env` and `.venv/`).
-
-### Multi-container Local Stack (`docker-compose.yml`)
-```bash
-# Ensure .env exists locally (never committed)
-docker compose up --build
-```
-- `backend` builds the image, seeds SQLite, initializes FAISS inside the `vector_store_data` volume if missing, exposes `:8000`, and defines a `/health` check.
-- `frontend` sets `BACKEND_URL=http://backend:8000`, waits for `backend` health, and serves Streamlit on `:8501`.
-
-### Single-Container PaaS Mode (`Dockerfile` + `scripts/docker_entrypoint.sh`)
-Starts FastAPI on `127.0.0.1:${API_PORT:-8000}`, polls `/health`, and starts Streamlit on `0.0.0.0:${PORT:-8501}` with `BACKEND_URL=http://127.0.0.1:8000`.
+- **Multi-container (`docker-compose.yml`):**
+  ```bash
+  docker compose up --build
+  ```
+  `backend` builds the Python 3.11 image, seeds SQLite, initializes FAISS inside a named volume if needed, passes `/health`, and serves `:8000`. `frontend` sets `BACKEND_URL=http://backend:8000` and serves `:8501`.
+- **Single-container PaaS (`Dockerfile` + `scripts/docker_entrypoint.sh`):**
+  Runs FastAPI on `127.0.0.1:${API_PORT:-8000}` and Streamlit on `0.0.0.0:${PORT:-8501}`. `.dockerignore` blocks `.env` and `.venv/` from images.
 
 ---
 
 ## 3. Render (`render.yaml`)
 
-`render.yaml` defines a Docker web service (`schemesaathi-app`, `plan: starter` recommended for >= 2 GB RAM, `healthCheckPath: /_stcore/health`).
-
-- **Important Free-Tier Limitation:** Render's free web service tier provides **512 MB RAM**, which is insufficient for PyTorch + `paraphrase-multilingual-MiniLM-L12-v2` (~700–900 MB RSS) and causes OOM crashes, plus spins down after 15 minutes of inactivity. Use Render Starter (`2 GB RAM`) or the split Hugging Face Spaces + Streamlit Community Cloud topology below.
-- **Required Render Environment Variables:**
-  - `GEMINI_API_KEY` (Secret, `sync: false`)
-  - `GEMINI_MODEL=gemini-3.5-flash-lite`
+`render.yaml` deploys the Docker service (`plan: starter` recommended for 2 GB RAM; 512 MB Free tier will OOM PyTorch) with `healthCheckPath: /_stcore/health`:
+- Required Secrets / Env Vars on Render:
+  - `GROQ_API_KEY` (`sync: false` secret)
+  - `GROQ_MODEL=openai/gpt-oss-120b`
   - `API_PORT=8000`
   - `CORS_ALLOWED_ORIGINS=https://<your-render-app>.onrender.com`
 
 ---
 
-## 4. Streamlit Community Cloud (Frontend) + Public FastAPI Host (Backend)
+## 4. Streamlit Community Cloud + Separate FastAPI Backend
 
-Streamlit Community Cloud runs a single Python entrypoint (`app/frontend/streamlit_app.py`) rather than managing a separate Uvicorn worker automatically. To host there:
-
-1. **Deploy FastAPI Backend separately** (recommended free-tier option: **Hugging Face Spaces — CPU Basic, 16 GB RAM, 2 vCPU** with `GEMINI_API_KEY` in Space Secrets, serving `uvicorn app.backend.main:app --host 0.0.0.0 --port 7860`).
-2. **Deploy Streamlit Frontend on Streamlit Community Cloud:**
-   - **Repository / Branch:** `mehuldangda/SchemeSaathi` (`main`)
-   - **Main file path:** `app/frontend/streamlit_app.py`
-   - **Secrets (`.streamlit/secrets.toml` template in `.streamlit/secrets.toml.example`):**
-     ```toml
-     BACKEND_URL = "https://<your-backend-host>"
-     ```
-   - Set `CORS_ALLOWED_ORIGINS` on the backend to your Streamlit Cloud URL (`https://<your-app>.streamlit.app`).
-   - Note: Streamlit Community Cloud sleeps inactive apps and enforces memory limits (~690 MB to ~2.7 GB), which the lightweight REST-only frontend easily stays within because PyTorch/FAISS live solely on the backend.
+Streamlit Community Cloud hosts only the Python UI entrypoint (`app/frontend/streamlit_app.py`) and does not launch a separate Uvicorn backend automatically:
+1. Deploy **FastAPI Backend** on a RAM-sufficient host (for free tier: **Hugging Face Spaces — CPU Basic, 16 GB RAM**) with `GROQ_API_KEY` and `GROQ_MODEL=openai/gpt-oss-120b` set cleanly in **Backend Space Secrets only**.
+2. Deploy **Streamlit Frontend** on Streamlit Community Cloud pointing to `app/frontend/streamlit_app.py`. Add **ONLY** `BACKEND_URL` in Streamlit Secrets (`.streamlit/secrets.toml.example`)—never store `GROQ_API_KEY` in frontend secrets or send it in frontend HTTP headers.
+3. Add your Streamlit Cloud URL (`https://<your-app>.streamlit.app`) to `CORS_ALLOWED_ORIGINS` on the backend.

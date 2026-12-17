@@ -8,13 +8,21 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 
 from app.backend.config import get_settings
 from app.backend.schemas.chat import ChatAskRequest, ChatAskResponse, RetrievedChunk
-from app.backend.schemas.profile import EligibilityEvaluateRequest, EligibilityEvaluateResponse
+from app.backend.schemas.profile import (
+    DiscoveryRequest,
+    DiscoveryResponse,
+    EligibilityEvaluateRequest,
+    EligibilityEvaluateResponse,
+    SchemeCheckRequest,
+    SchemeCheckResponse,
+)
 from app.backend.schemas.scheme import (
     SchemeComparisonRequest,
     SchemeComparisonResponse,
     SchemeDetail,
     SchemeSummary,
 )
+from app.backend.services.discovery_service import check_single_scheme, discover_schemes
 from app.backend.services.eligibility_engine import evaluate_all_schemes
 from app.backend.services.rag_service import RAGService
 from app.backend.services.retrieval_service import RetrievalService
@@ -56,7 +64,7 @@ def health_check(
     scheme_service: SchemeService = Depends(get_scheme_service),
     retrieval_service: RetrievalService = Depends(get_retrieval_service),
 ) -> dict:
-    """Report backend, SQLite, FAISS vector store, and Gemini configuration status."""
+    """Report backend, SQLite, FAISS vector store, and Groq configuration status."""
     settings = get_settings()
     retrieval_service.load()
     return {
@@ -65,8 +73,8 @@ def health_check(
         "schemes_loaded": scheme_service.count_schemes(),
         "vector_store_ready": retrieval_service.is_ready,
         "indexed_chunks": retrieval_service.total_chunks,
-        "gemini_configured": bool((settings.gemini_api_key or "").strip()),
-        "gemini_model": settings.gemini_model,
+        "groq_configured": bool((settings.groq_api_key or "").strip()),
+        "groq_model": settings.groq_model,
         "embedding_model": settings.embedding_model,
     }
 
@@ -121,6 +129,29 @@ def evaluate_eligibility(
     )
 
 
+@router.post("/eligibility/discover", response_model=DiscoveryResponse)
+def discover_schemes_endpoint(
+    payload: DiscoveryRequest,
+    scheme_service: SchemeService = Depends(get_scheme_service),
+) -> DiscoveryResponse:
+    """Discovery-first classification grouping schemes by match, follow-up fields, fail, or unverified."""
+    schemes = scheme_service.get_all_scheme_details()
+    return discover_schemes(schemes, payload.profile, central_only=payload.central_only)
+
+
+@router.post("/eligibility/check/{scheme_id}", response_model=SchemeCheckResponse)
+def check_scheme_endpoint(
+    scheme_id: str,
+    payload: SchemeCheckRequest,
+    scheme_service: SchemeService = Depends(get_scheme_service),
+) -> SchemeCheckResponse:
+    """Check eligibility for one selected scheme and return only unresolved follow-up fields."""
+    scheme = scheme_service.get_scheme_detail(scheme_id)
+    if scheme is None:
+        raise HTTPException(status_code=404, detail=f"Scheme '{scheme_id}' not found.")
+    return check_single_scheme(scheme, payload.profile)
+
+
 @router.post("/schemes/compare", response_model=SchemeComparisonResponse)
 def compare_schemes(
     payload: SchemeComparisonRequest,
@@ -154,7 +185,7 @@ def search_documents(
     government_level: Optional[Literal["Central", "State"]] = Query(default=None),
     retrieval_service: RetrievalService = Depends(get_retrieval_service),
 ) -> list[RetrievedChunk]:
-    """Direct semantic search endpoint for demonstrating retrieval independently of Gemini."""
+    """Direct semantic search endpoint for demonstrating retrieval independently of Groq."""
     return retrieval_service.search(
         query=query,
         top_k=top_k,

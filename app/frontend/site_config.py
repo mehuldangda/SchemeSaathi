@@ -1,9 +1,18 @@
-"""Central site configuration, branding links, and disclaimers for SchemeSaathi."""
+"""Central site configuration, branding assets, links, and disclaimers for SchemeSaathi."""
 
 from __future__ import annotations
 
+from pathlib import Path
+
 APP_NAME = "SchemeSaathi"
+APP_TITLE = "SchemeSaathi | Government Scheme Assistant"
 APP_SUBTITLE = "Government Scheme Discovery & Eligibility Assistant"
+
+ASSETS_DIR = Path(__file__).resolve().parent / "assets"
+LOGO_SVG_PATH = ASSETS_DIR / "schemesaathi_logo.svg"
+LOGO_PNG_PATH = ASSETS_DIR / "schemesaathi_logo.png"
+FAVICON_PNG_PATH = ASSETS_DIR / "schemesaathi_favicon_64.png"
+FAVICON_ICO_PATH = ASSETS_DIR / "schemesaathi_favicon.ico"
 
 AUTHOR_NAME = "Mehul Dangda"
 AUTHOR_ROLE = "B.Tech IT Undergrad · SKIT Jaipur"

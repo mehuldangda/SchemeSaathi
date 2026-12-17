@@ -126,3 +126,91 @@ class EligibilityEvaluateResponse(BaseModel):
         "SchemeSaathi is an independent educational project. Eligibility results are "
         "preliminary and informational only; verify with the responsible government department."
     )
+
+
+DiscoveryBucket = Literal[
+    "Matches Your Profile",
+    "May Apply — More Details Needed",
+    "Not Eligible / Does Not Match",
+    "Unable to Assess",
+]
+
+
+class FollowUpFieldSpec(BaseModel):
+    """Metadata describing a single unresolved scheme-specific profile question."""
+
+    field: str
+    label: str
+    input_type: Literal["select", "number_int", "number_float", "boolean"]
+    options: list[str] = Field(default_factory=list)
+    min_value: Optional[float] = None
+    max_value: Optional[float] = None
+    placeholder: str = ""
+    help_text: str = ""
+
+
+class DiscoverySchemeResult(BaseModel):
+    """Discovery-stage classification for one scheme paired with exact missing fields."""
+
+    scheme_id: str
+    scheme_name: str
+    government_level: Literal["Central", "State"]
+    state: str
+    scheme_category: str
+    responsible_department: str
+    short_purpose: str
+    benefits_summary: str
+    official_source_url: str
+    verification_status: Literal["verified", "partially_verified", "unverified"]
+    discovery_bucket: DiscoveryBucket
+    summary_reason: str
+    missing_fields: list[str] = Field(default_factory=list)
+    missing_field_specs: list[FollowUpFieldSpec] = Field(default_factory=list)
+    eligibility_result: SchemeEligibilityResult
+    limitations_or_notes: str = ""
+
+
+class DiscoveryRequest(BaseModel):
+    """Request payload for minimal-profile discovery."""
+
+    profile: UserProfile
+    central_only: bool = False
+
+
+class DiscoveryResponse(BaseModel):
+    """Categorized discovery response without arbitrary scores or ML black-box ranking."""
+
+    total_schemes: int
+    matches_count: int
+    may_apply_count: int
+    not_eligible_count: int
+    unable_count: int
+    matches: list[DiscoverySchemeResult] = Field(default_factory=list)
+    may_apply: list[DiscoverySchemeResult] = Field(default_factory=list)
+    not_eligible: list[DiscoverySchemeResult] = Field(default_factory=list)
+    unable_to_assess: list[DiscoverySchemeResult] = Field(default_factory=list)
+    disclaimer: str = (
+        "Preliminary discovery based solely on available structured rules. Confirm final eligibility "
+        "and institutional/portal requirements with the responsible government department."
+    )
+
+
+class SchemeCheckRequest(BaseModel):
+    """Request payload for checking/re-evaluating a single selected scheme."""
+
+    profile: UserProfile
+
+
+class SchemeCheckResponse(BaseModel):
+    """Detailed scheme-specific verification result plus only unresolved follow-up fields."""
+
+    scheme_id: str
+    scheme_name: str
+    discovery_bucket: DiscoveryBucket
+    eligibility_result: SchemeEligibilityResult
+    missing_fields: list[str] = Field(default_factory=list)
+    missing_field_specs: list[FollowUpFieldSpec] = Field(default_factory=list)
+    limitations_or_notes: str = ""
+    disclaimer: str = (
+        "This is a preliminary rule-based check, not an official approval or guarantee of benefits."
+    )

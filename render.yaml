@@ -10,10 +10,10 @@ services:
     plan: starter
     healthCheckPath: /_stcore/health
     envVars:
-      - key: GEMINI_API_KEY
+      - key: GROQ_API_KEY
         sync: false
-      - key: GEMINI_MODEL
-        value: gemini-3.5-flash-lite
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
       - key: API_PORT
         value: "8000"
       - key: CORS_ALLOWED_ORIGINS
