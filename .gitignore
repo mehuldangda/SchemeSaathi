@@ -1,0 +1,35 @@
+# Python & virtual environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Environment variables & secrets
+.env
+.streamlit/secrets.toml
+*.key
+*.pem
+
+# Generated local runtime data (keep directory structure)
+data/vector_store/*.faiss
+data/vector_store/*.pkl
+data/vector_store/*.json
+data/processed/*.json
+data/processed/*.sqlite
+data/processed/*.db
+*.sqlite
+*.db
+*.sqlite3
+
+# Logs & temporary files
+logs/
+*.log
+.DS_Store
+Thumbs.db
+tmp/
+temp/
+.vscode/

@@ -1,0 +1,94 @@
+{
+  "info": {
+    "name": "SchemeSaathi API",
+    "description": "Postman collection for SchemeSaathi FastAPI backend endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/health"
+      }
+    },
+    {
+      "name": "List Schemes (Rajasthan + Central)",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/schemes?state=Rajasthan"
+      }
+    },
+    {
+      "name": "Get Scheme Detail",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/schemes/central-pm-usp-csss"
+      }
+    },
+    {
+      "name": "Evaluate Eligibility (Rule Engine)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"profile\": {\n    \"age\": 20,\n    \"state\": \"Rajasthan\",\n    \"gender\": \"Female\",\n    \"social_category\": \"OBC\",\n    \"annual_family_income\": 220000,\n    \"education_level\": \"Undergraduate / Technical Degree\",\n    \"education_status\": \"Enrolled / Studying\",\n    \"previous_exam_percentage\": 84.0\n  }\n}"
+        },
+        "url": "{{base_url}}/eligibility/evaluate"
+      }
+    },
+    {
+      "name": "Compare Schemes",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"scheme_ids\": [\n    \"central-pm-usp-csss\",\n    \"central-aicte-pragati-degree\",\n    \"raj-swami-vivekananda-scholarship\"\n  ]\n}"
+        },
+        "url": "{{base_url}}/schemes/compare"
+      }
+    },
+    {
+      "name": "Semantic Retrieval Search",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/retrieval/search?query=income+limit+for+CSSS&top_k=5"
+      }
+    },
+    {
+      "name": "Ask SchemeSaathi (RAG Chat)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"What is the parental income limit and scholarship rate under PM-USP CSSS?\",\n  \"scheme_id\": \"central-pm-usp-csss\",\n  \"top_k\": 5\n}"
+        },
+        "url": "{{base_url}}/chat/ask"
+      }
+    }
+  ]
+}

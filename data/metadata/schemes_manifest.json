@@ -1,0 +1,2870 @@
+{
+  "schema_version": "1.0",
+  "last_verified": "2026-12-17",
+  "total_schemes": 22,
+  "schemes": [
+    {
+      "scheme_id": "central-pm-usp-csss",
+      "scheme_name": "PM-USP Central Sector Scheme of Scholarship for College and University Students (CSSS)",
+      "scheme_category": "Higher Education Scholarship",
+      "government_level": "Central",
+      "state": "All India",
+      "responsible_department": "Department of Higher Education, Ministry of Education",
+      "short_purpose": "Financial assistance for meritorious students from low-income families pursuing regular college/university degrees.",
+      "benefits_summary": "Rs. 12,000/annum for the first 3 years of graduation; Rs. 20,000/annum for PG and 4th/5th year of professional/integrated courses (DBT).",
+      "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf",
+      "application_portal_url": "https://scholarships.gov.in/",
+      "verification_status": "verified",
+      "date_last_verified": "2026-12-17",
+      "academic_year_or_period": "2022-23 onwards (NSP 2026-27 cycle open till 31-12-2026)",
+      "deadlines_text": "NSP 2026-27 student application open 02-06-2026 to 31-12-2026 (verify live portal updates).",
+      "key_conditions_summary": [
+        "Above 80th percentile in Class XII Board examination",
+        "Gross parental/family income up to Rs. 4,50,000 per annum",
+        "Regular degree course in AISHE-listed institution (not distance/diploma)"
+      ],
+      "overview": "Under Pradhan Mantri Uchchatar Shiksha Protsahan (PM-USP) Yojana, CSSS awards up to 82,000 fresh scholarships per year based on Class XII Board results (50% earmarked for girls) to support day-to-day expenses in regular degree and professional courses.",
+      "eligibility_summary": [
+        "Must be above the 80th percentile of successful candidates in Class XII (10+2) in the relevant stream/board.",
+        "Pursuing a regular degree course (not correspondence, distance mode, or diploma) at a recognized college/university.",
+        "Gross parental/family income up to Rs. 4.5 lakh per annum (income certificate required for fresh applicants).",
+        "Not availing any other merit scholarship, state scholarship, or fee waiver/reimbursement scheme."
+      ],
+      "application_steps": [
+        "Complete One-Time Registration (OTR) on the National Scholarship Portal (scholarships.gov.in).",
+        "Select PM-USP Central Sector Scheme of Scholarship for College and University Students and submit online.",
+        "Institute Nodal Officer (INO) and State Nodal Agency verify academic and income credentials (via DigiLocker/portal).",
+        "Track DBT payment status on PFMS."
+      ],
+      "documents_checklist": [
+        {
+          "name": "Class XII Board marksheet",
+          "requirement_type": "officially_required",
+          "notes": "Verified via DigiLocker/NSP",
+          "source_reference": "CSSS Guidelines p.1, 3"
+        },
+        {
+          "name": "Family/Parental Income Certificate",
+          "requirement_type": "officially_required",
+          "notes": "For fresh applicants (<= Rs. 4.5 lakh/yr)",
+          "source_reference": "CSSS Guidelines p.2"
+        },
+        {
+          "name": "Aadhaar / OTR ID & Aadhaar-seeded bank account",
+          "requirement_type": "officially_required",
+          "notes": "For DBT disbursement",
+          "source_reference": "CSSS Guidelines p.3-4"
+        },
+        {
+          "name": "Caste / Category certificate",
+          "requirement_type": "conditional",
+          "notes": "Required if claiming reserved category slot",
+          "source_reference": "CSSS Guidelines p.2-3"
+        },
+        {
+          "name": "Disability certificate",
+          "requirement_type": "conditional",
+          "notes": "Required if applying under PwD reservation",
+          "source_reference": "CSSS Guidelines p.2"
+        }
+      ],
+      "eligibility_rules": [
+        {
+          "type": "rule",
+          "field": "annual_family_income",
+          "operator": "less_than_or_equal",
+          "value": 450000,
+          "mandatory": true,
+          "label": "Family income limit",
+          "description": "Gross parental/family income must be up to Rs. 4,50,000 per annum.",
+          "source_reference": "CSSS Guidelines p.2",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_level",
+          "operator": "in",
+          "value": [
+            "Undergraduate / Technical Degree",
+            "Postgraduate"
+          ],
+          "mandatory": true,
+          "label": "Regular degree course",
+          "description": "Must be pursuing a regular Graduate or Postgraduate degree course (diploma/distance excluded).",
+          "source_reference": "CSSS Guidelines p.1-2",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_status",
+          "operator": "equals",
+          "value": "Enrolled / Studying",
+          "mandatory": true,
+          "label": "Active enrollment",
+          "description": "Must be currently enrolled in a regular degree programme.",
+          "source_reference": "CSSS Guidelines p.2",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "previous_exam_percentage",
+          "operator": "greater_than_or_equal",
+          "value": 80,
+          "mandatory": true,
+          "label": "Board merit benchmark (80%+ proxy for 80th percentile)",
+          "description": "Official rule requires being above the 80th percentile in Class XII Board; 80% is used here as an indicative threshold—verify exact board cutoff on NSP.",
+          "source_reference": "CSSS Guidelines p.1",
+          "verified": true
+        }
+      ],
+      "source_documents": [
+        {
+          "document_id": "doc_csss_g",
+          "scheme_id": "central-pm-usp-csss",
+          "source_document_name": "PM-USP CSSS Updated Guidelines",
+          "source_type": "PDF",
+          "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf",
+          "local_file_path": "data/raw_documents/central_csss_guidelines.pdf",
+          "publication_or_revision_date": "2024-02-07",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "2022-23 onwards",
+          "verification_status": "verified",
+          "source_notes": ""
+        },
+        {
+          "document_id": "doc_csss_f",
+          "scheme_id": "central-pm-usp-csss",
+          "source_document_name": "PM-USP CSSS Official FAQs",
+          "source_type": "FAQ",
+          "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/FAQ_DOHE_CSSS.pdf",
+          "local_file_path": "data/raw_documents/central_csss_faq.pdf",
+          "publication_or_revision_date": "2024",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "2022-23 onwards",
+          "verification_status": "verified",
+          "source_notes": ""
+        }
+      ],
+      "limitations_or_notes": "Board-specific 80th percentile cutoffs vary by stream and state board each year; confirm your board cutoff list on NSP."
+    },
+    {
+      "scheme_id": "central-nmmss",
+      "scheme_name": "National Means-cum-Merit Scholarship Scheme (NMMSS)",
+      "scheme_category": "School Scholarship",
+      "government_level": "Central",
+      "state": "All India",
+      "responsible_department": "Department of School Education & Literacy, Ministry of Education",
+      "short_purpose": "Supports meritorious Class IX–XII students from economically weaker sections to prevent school dropouts.",
+      "benefits_summary": "Rs. 12,000 per annum (@ Rs. 1,000/month) from Class IX to Class XII via DBT.",
+      "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/NMMSSGuidelines.pdf",
+      "application_portal_url": "https://scholarships.gov.in/",
+      "verification_status": "verified",
+      "date_last_verified": "2026-12-17",
+      "academic_year_or_period": "2021-22 to 2025-26 (NSP 2026-27 cycle open till 31-12-2026)",
+      "deadlines_text": "NSP 2026-27 student application open 01-06-2026 to 31-12-2026.",
+      "key_conditions_summary": [
+        "Parental income <= Rs. 3,50,000 per annum",
+        "Regular student in Class IX–XII at Govt / Govt-aided / local body school (not KVS/JNV/private)",
+        "Selection via State-level Class VIII examination"
+      ],
+      "overview": "Awards 1,00,000 fresh scholarships annually across India (5,471 quota for Rajasthan) to students selected through State-level Class VIII MAT/SAT tests studying in Government, Government-aided, or local body schools.",
+      "eligibility_summary": [
+        "Parental income from all sources must not exceed Rs. 3,50,000 per annum.",
+        "Must study as a regular student entering Class IX (continued up to Class XII) in a Government, Government-aided, or local body school.",
+        "Students of Kendriya Vidyalayas, Jawahar Navodaya Vidyalayas, residential Govt schools, and private schools are not eligible.",
+        "Continuation requires clear promotion and minimum 60% in Class X (55% for SC/ST)."
+      ],
+      "application_steps": [
+        "Appear in and qualify the State/UT-level Class VIII NMMSS (MAT & SAT) selection test.",
+        "Apply online on the National Scholarship Portal (scholarships.gov.in) after selection.",
+        "Get verified by the School Principal and District/State Nodal Officer."
+      ],
+      "documents_checklist": [
+        {
+          "name": "Parental Income Certificate (<= Rs. 3.50 lakh/yr)",
+          "requirement_type": "officially_required",
+          "notes": "Issued by competent authority",
+          "source_reference": "NMMSS Guidelines p.1, 4"
+        },
+        {
+          "name": "Class VIII / previous class marksheet & NMMSS exam selection proof",
+          "requirement_type": "officially_required",
+          "notes": "State MAT/SAT qualification",
+          "source_reference": "NMMSS Guidelines p.4"
+        },
+        {
+          "name": "School bonafide enrollment certificate (Govt/aided/local body)",
+          "requirement_type": "officially_required",
+          "notes": "Verified by school on NSP",
+          "source_reference": "NMMSS Guidelines p.4"
+        },
+        {
+          "name": "SC/ST Caste Certificate",
+          "requirement_type": "conditional",
+          "notes": "For 5% relaxation in Class X renewal criteria and reservation",
+          "source_reference": "NMMSS Guidelines p.1, 4"
+        }
+      ],
+      "eligibility_rules": [
+        {
+          "type": "rule",
+          "field": "annual_family_income",
+          "operator": "less_than_or_equal",
+          "value": 350000,
+          "mandatory": true,
+          "label": "Parental income limit",
+          "description": "Parental income from all sources must not exceed Rs. 3,50,000 per annum.",
+          "source_reference": "NMMSS Guidelines p.1, 4",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_level",
+          "operator": "in",
+          "value": [
+            "Class 8",
+            "Class 9-10",
+            "Class 11-12"
+          ],
+          "mandatory": true,
+          "label": "School stage (Class IX–XII / Class VIII exam)",
+          "description": "Awarded from Class IX to Class XII based on Class VIII state selection exam.",
+          "source_reference": "NMMSS Guidelines p.1, 4",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_status",
+          "operator": "equals",
+          "value": "Enrolled / Studying",
+          "mandatory": true,
+          "label": "Regular school enrollment",
+          "description": "Must be studying as a regular student in an eligible school.",
+          "source_reference": "NMMSS Guidelines p.4",
+          "verified": true
+        }
+      ],
+      "source_documents": [
+        {
+          "document_id": "doc_nmmss_g",
+          "scheme_id": "central-nmmss",
+          "source_document_name": "NMMSS Revised Guidelines (March 2022)",
+          "source_type": "PDF",
+          "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/NMMSSGuidelines.pdf",
+          "local_file_path": "data/raw_documents/central_nmmss_guidelines.pdf",
+          "publication_or_revision_date": "2022-03",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "2021-22 to 2025-26",
+          "verification_status": "verified",
+          "source_notes": ""
+        },
+        {
+          "document_id": "doc_nmmss_f",
+          "scheme_id": "central-nmmss",
+          "source_document_name": "NMMSS Official FAQs",
+          "source_type": "FAQ",
+          "official_source_url": "https://scholarships.gov.in/public/FAQ/NMSSS_FAQ.pdf",
+          "local_file_path": "data/raw_documents/central_nmmss_faq.pdf",
+          "publication_or_revision_date": "2023",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "Ongoing",
+          "verification_status": "verified",
+          "source_notes": ""
+        }
+      ],
+      "limitations_or_notes": "School type (Govt/Govt-aided vs Private/KVS/JNV) and Class VIII selection exam qualification must be confirmed separately."
+    },
+    {
+      "scheme_id": "central-aicte-pragati-degree",
+      "scheme_name": "AICTE Pragati Scholarship Scheme for Girl Students (Technical Degree)",
+      "scheme_category": "Technical Education Scholarship",
+      "government_level": "Central",
+      "state": "All India",
+      "responsible_department": "All India Council for Technical Education (AICTE)",
+      "short_purpose": "Supports girl students pursuing AICTE-approved technical degree courses such as B.Tech/B.E./B.Pharm.",
+      "benefits_summary": "Rs. 50,000 per annum lump sum for tuition, computer, books, stationery, and software (max 4 years; 3 years for lateral entry).",
+      "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_G.pdf",
+      "application_portal_url": "https://scholarships.gov.in/",
+      "verification_status": "verified",
+      "date_last_verified": "2026-12-17",
+      "academic_year_or_period": "Guidelines July 2020 (NSP 2026-27 cycle open till 31-12-2026)",
+      "deadlines_text": "NSP 2026-27 student application open 01-06-2026 to 31-12-2026.",
+      "key_conditions_summary": [
+        "Female candidates only (maximum two girl children per family)",
+        "Admitted to 1st year or 2nd year (lateral entry) of AICTE-approved Degree course",
+        "Annual family income <= Rs. 8,00,000"
+      ],
+      "overview": "AICTE scheme empowering young women in technical education by awarding 5,000 scholarships per year (plus all eligible applicants from 13 NER/UT regions) for 1st-year or 2nd-year lateral-entry technical degree students.",
+      "eligibility_summary": [
+        "Candidate must be a girl student admitted to 1st year (or 2nd year via lateral entry) of an AICTE-approved technical degree course.",
+        "Maximum two girl children per family are eligible.",
+        "Family income from all sources must not exceed Rs. 8 lakh per annum.",
+        "Gap between qualifying exam and admission must not exceed 2 years; must not receive another scholarship."
+      ],
+      "application_steps": [
+        "Register via OTR and apply online on the National Scholarship Portal (scholarships.gov.in).",
+        "Host AICTE institution verifies student admission and academic details online.",
+        "State Department of Technical Education (DTE) completes second-level verification."
+      ],
+      "documents_checklist": [
+        {
+          "name": "State/UT Income Certificate (<= Rs. 8 lakh/yr)",
+          "requirement_type": "officially_required",
+          "notes": "Issued by competent authority",
+          "source_reference": "AICTE Pragati Degree Guidelines p.2"
+        },
+        {
+          "name": "Class 10+2 / qualifying exam marksheet",
+          "requirement_type": "officially_required",
+          "notes": "Used for State/UT merit ranking",
+          "source_reference": "AICTE Pragati Degree Guidelines p.3"
+        },
+        {
+          "name": "Admission letter / bonafide certificate from AICTE institution",
+          "requirement_type": "officially_required",
+          "notes": "1st year or 2nd year lateral entry",
+          "source_reference": "AICTE Pragati Degree Guidelines p.2-3"
+        },
+        {
+          "name": "Category certificate (SC/ST/OBC)",
+          "requirement_type": "conditional",
+          "notes": "Required if claiming reserved category merit list",
+          "source_reference": "AICTE Pragati Degree Guidelines p.4"
+        }
+      ],
+      "eligibility_rules": [
+        {
+          "type": "rule",
+          "field": "gender",
+          "operator": "equals",
+          "value": "Female",
+          "mandatory": true,
+          "label": "Female applicant",
+          "description": "Scheme is exclusively for girl students.",
+          "source_reference": "AICTE Pragati Degree Guidelines p.2",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "annual_family_income",
+          "operator": "less_than_or_equal",
+          "value": 800000,
+          "mandatory": true,
+          "label": "Family income limit",
+          "description": "Family income from all sources must not exceed Rs. 8,00,000 per annum.",
+          "source_reference": "AICTE Pragati Degree Guidelines p.2",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_level",
+          "operator": "equals",
+          "value": "Undergraduate / Technical Degree",
+          "mandatory": true,
+          "label": "AICTE Technical Degree",
+          "description": "Must be pursuing a technical degree course in an AICTE-approved institution.",
+          "source_reference": "AICTE Pragati Degree Guidelines p.2",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_status",
+          "operator": "equals",
+          "value": "Enrolled / Studying",
+          "mandatory": true,
+          "label": "Active enrollment",
+          "description": "Must be admitted and currently studying in the degree course.",
+          "source_reference": "AICTE Pragati Degree Guidelines p.2",
+          "verified": true
+        }
+      ],
+      "source_documents": [
+        {
+          "document_id": "doc_prag_deg_g",
+          "scheme_id": "central-aicte-pragati-degree",
+          "source_document_name": "AICTE Pragati (Degree) Guidelines",
+          "source_type": "PDF",
+          "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_G.pdf",
+          "local_file_path": "data/raw_documents/central_aicte_pragati_degree.pdf",
+          "publication_or_revision_date": "2020-07",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "2020-21 onwards",
+          "verification_status": "verified",
+          "source_notes": ""
+        },
+        {
+          "document_id": "doc_prag_deg_f",
+          "scheme_id": "central-aicte-pragati-degree",
+          "source_document_name": "AICTE Pragati (Degree) FAQs",
+          "source_type": "FAQ",
+          "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_F.pdf",
+          "local_file_path": "data/raw_documents/central_aicte_pragati_degree_faq.pdf",
+          "publication_or_revision_date": "2023",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "Ongoing",
+          "verification_status": "verified",
+          "source_notes": ""
+        }
+      ],
+      "limitations_or_notes": "Max 2 girl children per family and AICTE approval of institution are verified during institute/DTE scrutiny."
+    },
+    {
+      "scheme_id": "central-aicte-pragati-diploma",
+      "scheme_name": "AICTE Pragati Scholarship Scheme for Girl Students (Technical Diploma)",
+      "scheme_category": "Technical Education Scholarship",
+      "government_level": "Central",
+      "state": "All India",
+      "responsible_department": "All India Council for Technical Education (AICTE)",
+      "short_purpose": "Supports girl students admitted to AICTE-approved technical diploma courses (Polytechnic).",
+      "benefits_summary": "Rs. 50,000 per annum lump sum for up to 3 years (2 years for lateral entry) via DBT.",
+      "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_G.pdf",
+      "application_portal_url": "https://scholarships.gov.in/",
+      "verification_status": "verified",
+      "date_last_verified": "2026-12-17",
+      "academic_year_or_period": "Guidelines July 2020 (NSP 2026-27 cycle open till 31-12-2026)",
+      "deadlines_text": "NSP 2026-27 student application open 01-06-2026 to 31-12-2026.",
+      "key_conditions_summary": [
+        "Female candidates only (max 2 girls per family)",
+        "AICTE-approved Technical Diploma (1st yr or 2nd yr lateral entry)",
+        "Annual family income <= Rs. 8,00,000"
+      ],
+      "overview": "Awards 5,000 scholarships per year to female students entering 1st year or 2nd year (lateral entry) of AICTE-approved Diploma programmes based on Class 10 merit.",
+      "eligibility_summary": [
+        "Girl student admitted to 1st year or 2nd year (lateral entry) of an AICTE-approved technical diploma course.",
+        "Maximum two girl children per family.",
+        "Family income <= Rs. 8 lakh per annum.",
+        "Selection based on Class 10 / qualifying exam merit."
+      ],
+      "application_steps": [
+        "Apply online on National Scholarship Portal (scholarships.gov.in).",
+        "Verification by host polytechnic/institute and State DTE."
+      ],
+      "documents_checklist": [
+        {
+          "name": "State/UT Income Certificate (<= Rs. 8 lakh/yr)",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "AICTE Pragati Diploma Guidelines p.2"
+        },
+        {
+          "name": "Class 10th marksheet",
+          "requirement_type": "officially_required",
+          "notes": "Used for State/UT merit selection",
+          "source_reference": "AICTE Pragati Diploma Guidelines p.3"
+        },
+        {
+          "name": "AICTE institute admission proof",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "AICTE Pragati Diploma Guidelines p.2"
+        }
+      ],
+      "eligibility_rules": [
+        {
+          "type": "rule",
+          "field": "gender",
+          "operator": "equals",
+          "value": "Female",
+          "mandatory": true,
+          "label": "Female applicant",
+          "description": "Exclusively for female candidates.",
+          "source_reference": "AICTE Pragati Diploma Guidelines p.2",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "annual_family_income",
+          "operator": "less_than_or_equal",
+          "value": 800000,
+          "mandatory": true,
+          "label": "Family income limit",
+          "description": "Family income from all sources must not exceed Rs. 8,00,000 per annum.",
+          "source_reference": "AICTE Pragati Diploma Guidelines p.2",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_level",
+          "operator": "equals",
+          "value": "Diploma / ITI",
+          "mandatory": true,
+          "label": "Technical Diploma course",
+          "description": "Must be pursuing a technical diploma in an AICTE-approved institution.",
+          "source_reference": "AICTE Pragati Diploma Guidelines p.2",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_status",
+          "operator": "equals",
+          "value": "Enrolled / Studying",
+          "mandatory": true,
+          "label": "Active enrollment",
+          "description": "Must be currently enrolled in the diploma course.",
+          "source_reference": "AICTE Pragati Diploma Guidelines p.2",
+          "verified": true
+        }
+      ],
+      "source_documents": [
+        {
+          "document_id": "doc_prag_dip_g",
+          "scheme_id": "central-aicte-pragati-diploma",
+          "source_document_name": "AICTE Pragati (Diploma) Guidelines",
+          "source_type": "PDF",
+          "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_G.pdf",
+          "local_file_path": "data/raw_documents/central_aicte_pragati_diploma.pdf",
+          "publication_or_revision_date": "2020-07",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "2020-21 onwards",
+          "verification_status": "verified",
+          "source_notes": ""
+        },
+        {
+          "document_id": "doc_prag_dip_f",
+          "scheme_id": "central-aicte-pragati-diploma",
+          "source_document_name": "AICTE Pragati (Diploma) FAQs",
+          "source_type": "FAQ",
+          "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_F.pdf",
+          "local_file_path": "data/raw_documents/central_aicte_pragati_diploma_faq.pdf",
+          "publication_or_revision_date": "2023",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "Ongoing",
+          "verification_status": "verified",
+          "source_notes": ""
+        }
+      ],
+      "limitations_or_notes": "Max 2 girls per family and 2-year max gap since Class 10 are checked during verification."
+    },
+    {
+      "scheme_id": "central-aicte-saksham-degree",
+      "scheme_name": "AICTE Saksham Scholarship Scheme for Specially Abled Students (Degree)",
+      "scheme_category": "Disability & Technical Education",
+      "government_level": "Central",
+      "state": "All India",
+      "responsible_department": "All India Council for Technical Education (AICTE)",
+      "short_purpose": "Supports specially-abled students (>=40% disability) pursuing AICTE-approved technical degree courses.",
+      "benefits_summary": "Rs. 50,000 per annum lump sum for up to 4 years (3 years for lateral entry) via DBT.",
+      "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2012_G.pdf",
+      "application_portal_url": "https://scholarships.gov.in/",
+      "verification_status": "verified",
+      "date_last_verified": "2026-12-17",
+      "academic_year_or_period": "Guidelines July 2020 (NSP 2026-27 cycle open till 31-12-2026)",
+      "deadlines_text": "NSP 2026-27 student application open 01-06-2026 to 31-12-2026.",
+      "key_conditions_summary": [
+        "Benchmark disability >= 40%",
+        "AICTE-approved Technical Degree (1st yr or 2nd yr lateral entry)",
+        "Annual family income <= Rs. 8,00,000"
+      ],
+      "overview": "All eligible specially-abled students with >=40% disability admitted to 1st year or 2nd year (lateral entry) of AICTE-approved technical degree courses receive scholarship support without fixed slot caps.",
+      "eligibility_summary": [
+        "Specially-abled student having disability of not less than 40%.",
+        "Admitted to 1st year or 2nd year (lateral entry) of an AICTE-approved Degree course.",
+        "Family income from all sources <= Rs. 8 lakh per annum."
+      ],
+      "application_steps": [
+        "Apply online on National Scholarship Portal (scholarships.gov.in).",
+        "Verified by host AICTE institution and State DTE."
+      ],
+      "documents_checklist": [
+        {
+          "name": "Valid Disability Certificate (>=40%)",
+          "requirement_type": "officially_required",
+          "notes": "Issued by competent medical authority",
+          "source_reference": "AICTE Saksham Degree Guidelines p.2"
+        },
+        {
+          "name": "State/UT Income Certificate (<= Rs. 8 lakh/yr)",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "AICTE Saksham Degree Guidelines p.2"
+        },
+        {
+          "name": "Institute admission / bonafide proof",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "AICTE Saksham Degree Guidelines p.2"
+        }
+      ],
+      "eligibility_rules": [
+        {
+          "type": "rule",
+          "field": "has_disability",
+          "operator": "equals",
+          "value": true,
+          "mandatory": true,
+          "label": "Specially-abled status",
+          "description": "Applicant must be a specially-abled student.",
+          "source_reference": "AICTE Saksham Degree Guidelines p.2",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "disability_percentage",
+          "operator": "greater_than_or_equal",
+          "value": 40,
+          "mandatory": true,
+          "label": "Minimum 40% disability",
+          "description": "Disability must be not less than 40%.",
+          "source_reference": "AICTE Saksham Degree Guidelines p.2",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "annual_family_income",
+          "operator": "less_than_or_equal",
+          "value": 800000,
+          "mandatory": true,
+          "label": "Family income limit",
+          "description": "Family income from all sources must not exceed Rs. 8,00,000 per annum.",
+          "source_reference": "AICTE Saksham Degree Guidelines p.2",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_level",
+          "operator": "equals",
+          "value": "Undergraduate / Technical Degree",
+          "mandatory": true,
+          "label": "AICTE Technical Degree",
+          "description": "Admitted to an AICTE-approved Technical Degree programme.",
+          "source_reference": "AICTE Saksham Degree Guidelines p.2",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_status",
+          "operator": "equals",
+          "value": "Enrolled / Studying",
+          "mandatory": true,
+          "label": "Active enrollment",
+          "description": "Must be enrolled and studying in the course.",
+          "source_reference": "AICTE Saksham Degree Guidelines p.2",
+          "verified": true
+        }
+      ],
+      "source_documents": [
+        {
+          "document_id": "doc_sak_deg_g",
+          "scheme_id": "central-aicte-saksham-degree",
+          "source_document_name": "AICTE Saksham (Degree) Guidelines",
+          "source_type": "PDF",
+          "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2012_G.pdf",
+          "local_file_path": "data/raw_documents/central_aicte_saksham_degree.pdf",
+          "publication_or_revision_date": "2020-07",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "2020-21 onwards",
+          "verification_status": "verified",
+          "source_notes": ""
+        },
+        {
+          "document_id": "doc_sak_deg_f",
+          "scheme_id": "central-aicte-saksham-degree",
+          "source_document_name": "AICTE Saksham (Degree) FAQs",
+          "source_type": "FAQ",
+          "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2012_F.pdf",
+          "local_file_path": "data/raw_documents/central_aicte_saksham_degree_faq.pdf",
+          "publication_or_revision_date": "2023",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "Ongoing",
+          "verification_status": "verified",
+          "source_notes": ""
+        }
+      ],
+      "limitations_or_notes": "Max 2-year gap between qualifying exam and admission applies."
+    },
+    {
+      "scheme_id": "central-aicte-saksham-diploma",
+      "scheme_name": "AICTE Saksham Scholarship Scheme for Specially Abled Students (Diploma)",
+      "scheme_category": "Disability & Technical Education",
+      "government_level": "Central",
+      "state": "All India",
+      "responsible_department": "All India Council for Technical Education (AICTE)",
+      "short_purpose": "Supports specially-abled students (>=40% disability) pursuing AICTE-approved technical diploma courses.",
+      "benefits_summary": "Rs. 50,000 per annum lump sum for up to 3 years (2 years for lateral entry) via DBT.",
+      "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2013_G.pdf",
+      "application_portal_url": "https://scholarships.gov.in/",
+      "verification_status": "verified",
+      "date_last_verified": "2026-12-17",
+      "academic_year_or_period": "Guidelines July 2020 (NSP 2026-27 cycle open till 31-12-2026)",
+      "deadlines_text": "NSP 2026-27 student application open 01-06-2026 to 31-12-2026.",
+      "key_conditions_summary": [
+        "Benchmark disability >= 40%",
+        "AICTE-approved Technical Diploma",
+        "Annual family income <= Rs. 8,00,000"
+      ],
+      "overview": "All eligible specially-abled students with >=40% disability admitted to 1st year or 2nd year (lateral entry) of AICTE-approved Diploma courses receive annual financial support.",
+      "eligibility_summary": [
+        "Specially-abled student with >= 40% disability.",
+        "Admitted to 1st year or 2nd year (lateral entry) of an AICTE-approved Diploma course.",
+        "Annual family income <= Rs. 8 lakh."
+      ],
+      "application_steps": [
+        "Submit online application on National Scholarship Portal (scholarships.gov.in).",
+        "Verified by host polytechnic/institute and State DTE."
+      ],
+      "documents_checklist": [
+        {
+          "name": "Valid Disability Certificate (>=40%)",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "AICTE Saksham Diploma Guidelines p.2"
+        },
+        {
+          "name": "State/UT Income Certificate (<= Rs. 8 lakh/yr)",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "AICTE Saksham Diploma Guidelines p.2"
+        },
+        {
+          "name": "Institute admission proof",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "AICTE Saksham Diploma Guidelines p.2"
+        }
+      ],
+      "eligibility_rules": [
+        {
+          "type": "rule",
+          "field": "has_disability",
+          "operator": "equals",
+          "value": true,
+          "mandatory": true,
+          "label": "Specially-abled status",
+          "description": "Applicant must be a specially-abled student.",
+          "source_reference": "AICTE Saksham Diploma Guidelines p.2",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "disability_percentage",
+          "operator": "greater_than_or_equal",
+          "value": 40,
+          "mandatory": true,
+          "label": "Minimum 40% disability",
+          "description": "Disability must be not less than 40%.",
+          "source_reference": "AICTE Saksham Diploma Guidelines p.2",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "annual_family_income",
+          "operator": "less_than_or_equal",
+          "value": 800000,
+          "mandatory": true,
+          "label": "Family income limit",
+          "description": "Family income must not exceed Rs. 8,00,000 per annum.",
+          "source_reference": "AICTE Saksham Diploma Guidelines p.2",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_level",
+          "operator": "equals",
+          "value": "Diploma / ITI",
+          "mandatory": true,
+          "label": "Technical Diploma course",
+          "description": "Admitted to an AICTE-approved Technical Diploma programme.",
+          "source_reference": "AICTE Saksham Diploma Guidelines p.2",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_status",
+          "operator": "equals",
+          "value": "Enrolled / Studying",
+          "mandatory": true,
+          "label": "Active enrollment",
+          "description": "Must be enrolled and studying in the diploma course.",
+          "source_reference": "AICTE Saksham Diploma Guidelines p.2",
+          "verified": true
+        }
+      ],
+      "source_documents": [
+        {
+          "document_id": "doc_sak_dip_g",
+          "scheme_id": "central-aicte-saksham-diploma",
+          "source_document_name": "AICTE Saksham (Diploma) Guidelines",
+          "source_type": "PDF",
+          "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2013_G.pdf",
+          "local_file_path": "data/raw_documents/central_aicte_saksham_diploma.pdf",
+          "publication_or_revision_date": "2020-07",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "2020-21 onwards",
+          "verification_status": "verified",
+          "source_notes": ""
+        },
+        {
+          "document_id": "doc_sak_dip_f",
+          "scheme_id": "central-aicte-saksham-diploma",
+          "source_document_name": "AICTE Saksham (Diploma) FAQs",
+          "source_type": "FAQ",
+          "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2013_F.pdf",
+          "local_file_path": "data/raw_documents/central_aicte_saksham_diploma_faq.pdf",
+          "publication_or_revision_date": "2023",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "Ongoing",
+          "verification_status": "verified",
+          "source_notes": ""
+        }
+      ],
+      "limitations_or_notes": "Max 2-year gap between qualifying exam and admission applies."
+    },
+    {
+      "scheme_id": "central-aicte-swanath-degree",
+      "scheme_name": "AICTE Swanath Scholarship Scheme (Technical Degree)",
+      "scheme_category": "Student Welfare & Technical Education",
+      "government_level": "Central",
+      "state": "All India",
+      "responsible_department": "All India Council for Technical Education (AICTE)",
+      "short_purpose": "Supports orphans, Covid-19 bereaved students, wards of martyred armed/CAPF personnel, or children of critically ill/disabled parents in AICTE degree courses.",
+      "benefits_summary": "Rs. 50,000 per annum for every year of study (up to 4 years for degree).",
+      "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3039_G.pdf",
+      "application_portal_url": "https://scholarships.gov.in/",
+      "verification_status": "verified",
+      "date_last_verified": "2026-12-17",
+      "academic_year_or_period": "May 2025 Guidelines (NSP 2026-27 cycle open till 31-12-2026)",
+      "deadlines_text": "NSP 2026-27 student application open 01-06-2026 to 31-12-2026.",
+      "key_conditions_summary": [
+        "Orphan / parent died due to Covid-19 / ward of Shaheed Armed/CAPF / parent >80% disabled or critically ill",
+        "Family income <= Rs. 8,00,000 per annum",
+        "Currently studying in AICTE-approved Degree course (regular mode)"
+      ],
+      "overview": "Updated May 2025 guidelines award 1,000 scholarships for Degree students (out of 2,000 total) studying in regular mode in AICTE-approved institutions.",
+      "eligibility_summary": [
+        "Candidate belongs to: (i) Orphan, OR (ii) Parent(s) died due to Covid-19, OR (iii) Ward of martyred Armed Forces/CAPF personnel, OR (iv) Parent suffering from critical life-threatening disease or >80% accidental disability.",
+        "Annual family income <= Rs. 8,00,000.",
+        "Currently studying in 1st/2nd/3rd/4th year of regular AICTE-approved Degree course.",
+        "Must not be receiving any other Central/State/AICTE scholarship."
+      ],
+      "application_steps": [
+        "Apply online on National Scholarship Portal (scholarships.gov.in).",
+        "Upload supporting death/martyr/medical/orphan certificates and income certificate.",
+        "Verify through Institute Nodal Officer and State DTE."
+      ],
+      "documents_checklist": [
+        {
+          "name": "State/UT Income Certificate (<= Rs. 8 lakh/yr)",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "AICTE Swanath Guidelines May 2025 p.2"
+        },
+        {
+          "name": "Orphan / Parent Death / Shaheed / Medical Disability Certificate",
+          "requirement_type": "officially_required",
+          "notes": "According to qualifying sub-category",
+          "source_reference": "AICTE Swanath Guidelines May 2025 p.2"
+        },
+        {
+          "name": "10+2 & 10th Marksheets + AICTE Institute Bonafide",
+          "requirement_type": "officially_required",
+          "notes": "Used for merit and tie-breaking",
+          "source_reference": "AICTE Swanath Guidelines May 2025 p.4"
+        }
+      ],
+      "eligibility_rules": [
+        {
+          "type": "rule",
+          "field": "is_orphan_or_single_parent_child",
+          "operator": "equals",
+          "value": true,
+          "mandatory": true,
+          "label": "Orphan / bereaved / vulnerable guardian category",
+          "description": "Must be an orphan, Covid-19 bereaved student, ward of martyred forces, or child of critically ill/>80% disabled parent.",
+          "source_reference": "AICTE Swanath Guidelines p.2",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "annual_family_income",
+          "operator": "less_than_or_equal",
+          "value": 800000,
+          "mandatory": true,
+          "label": "Family income limit",
+          "description": "Family income must not exceed Rs. 8,00,000 per annum.",
+          "source_reference": "AICTE Swanath Guidelines p.2",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_level",
+          "operator": "equals",
+          "value": "Undergraduate / Technical Degree",
+          "mandatory": true,
+          "label": "AICTE Degree course",
+          "description": "Studying in regular mode in an AICTE-approved Degree programme.",
+          "source_reference": "AICTE Swanath Guidelines p.2",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_status",
+          "operator": "equals",
+          "value": "Enrolled / Studying",
+          "mandatory": true,
+          "label": "Active enrollment",
+          "description": "Currently studying in 1st–4th year.",
+          "source_reference": "AICTE Swanath Guidelines p.2",
+          "verified": true
+        }
+      ],
+      "source_documents": [
+        {
+          "document_id": "doc_swan_deg_g",
+          "scheme_id": "central-aicte-swanath-degree",
+          "source_document_name": "AICTE Swanath Scholarship Guidelines (May 2025)",
+          "source_type": "PDF",
+          "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3039_G.pdf",
+          "local_file_path": "data/raw_documents/central_aicte_swanath_degree.pdf",
+          "publication_or_revision_date": "2025-05",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "2025-26 onwards",
+          "verification_status": "verified",
+          "source_notes": ""
+        },
+        {
+          "document_id": "doc_swan_deg_f",
+          "scheme_id": "central-aicte-swanath-degree",
+          "source_document_name": "AICTE Swanath (Degree) FAQs",
+          "source_type": "FAQ",
+          "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3039_F.pdf",
+          "local_file_path": "data/raw_documents/central_aicte_swanath_degree_faq.pdf",
+          "publication_or_revision_date": "2025",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "Ongoing",
+          "verification_status": "verified",
+          "source_notes": ""
+        }
+      ],
+      "limitations_or_notes": "Profile field captures orphan/single-parent/bereaved status broadly; confirm specific sub-category documentation (e.g., Covid-19/Shaheed/medical certificate) before applying."
+    },
+    {
+      "scheme_id": "central-aicte-swanath-diploma",
+      "scheme_name": "AICTE Swanath Scholarship Scheme (Technical Diploma)",
+      "scheme_category": "Student Welfare & Technical Education",
+      "government_level": "Central",
+      "state": "All India",
+      "responsible_department": "All India Council for Technical Education (AICTE)",
+      "short_purpose": "Supports orphans and bereaved/vulnerable students pursuing regular AICTE-approved Technical Diploma courses.",
+      "benefits_summary": "Rs. 50,000 per annum for every year of study (up to 3 years for diploma).",
+      "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3038_G.pdf",
+      "application_portal_url": "https://scholarships.gov.in/",
+      "verification_status": "verified",
+      "date_last_verified": "2026-12-17",
+      "academic_year_or_period": "May 2025 Guidelines (NSP 2026-27 cycle open till 31-12-2026)",
+      "deadlines_text": "NSP 2026-27 student application open 01-06-2026 to 31-12-2026.",
+      "key_conditions_summary": [
+        "Orphan / Covid-19 bereaved / Shaheed ward / critically ill parent",
+        "Family income <= Rs. 8,00,000 per annum",
+        "Currently studying in AICTE-approved Diploma course (regular mode)"
+      ],
+      "overview": "Allocates 1,000 scholarships per year for Diploma students under the May 2025 AICTE Swanath guidelines based on Class 10 merit.",
+      "eligibility_summary": [
+        "Same orphan/bereaved/vulnerable parent eligibility as Swanath Degree.",
+        "Annual family income <= Rs. 8,00,000.",
+        "Currently studying in 1st/2nd/3rd year of regular AICTE-approved Diploma course."
+      ],
+      "application_steps": [
+        "Apply online on National Scholarship Portal (scholarships.gov.in).",
+        "Verify through host diploma institute and State DTE."
+      ],
+      "documents_checklist": [
+        {
+          "name": "State/UT Income Certificate (<= Rs. 8 lakh/yr)",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "AICTE Swanath Guidelines May 2025 p.2"
+        },
+        {
+          "name": "Orphan / Parent Death / Shaheed / Medical Disability Certificate",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "AICTE Swanath Guidelines May 2025 p.2"
+        },
+        {
+          "name": "Class 10th marksheet & Diploma enrollment proof",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "AICTE Swanath Guidelines May 2025 p.4"
+        }
+      ],
+      "eligibility_rules": [
+        {
+          "type": "rule",
+          "field": "is_orphan_or_single_parent_child",
+          "operator": "equals",
+          "value": true,
+          "mandatory": true,
+          "label": "Orphan / bereaved / vulnerable guardian category",
+          "description": "Must satisfy one of the four Swanath vulnerability categories.",
+          "source_reference": "AICTE Swanath Guidelines p.2",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "annual_family_income",
+          "operator": "less_than_or_equal",
+          "value": 800000,
+          "mandatory": true,
+          "label": "Family income limit",
+          "description": "Family income must not exceed Rs. 8,00,000 per annum.",
+          "source_reference": "AICTE Swanath Guidelines p.2",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_level",
+          "operator": "equals",
+          "value": "Diploma / ITI",
+          "mandatory": true,
+          "label": "AICTE Diploma course",
+          "description": "Studying in regular mode in an AICTE-approved Diploma programme.",
+          "source_reference": "AICTE Swanath Guidelines p.2",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_status",
+          "operator": "equals",
+          "value": "Enrolled / Studying",
+          "mandatory": true,
+          "label": "Active enrollment",
+          "description": "Currently studying in 1st–3rd year.",
+          "source_reference": "AICTE Swanath Guidelines p.2",
+          "verified": true
+        }
+      ],
+      "source_documents": [
+        {
+          "document_id": "doc_swan_dip_g",
+          "scheme_id": "central-aicte-swanath-diploma",
+          "source_document_name": "AICTE Swanath Scholarship Guidelines (May 2025)",
+          "source_type": "PDF",
+          "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3038_G.pdf",
+          "local_file_path": "data/raw_documents/central_aicte_swanath_diploma.pdf",
+          "publication_or_revision_date": "2025-05",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "2025-26 onwards",
+          "verification_status": "verified",
+          "source_notes": ""
+        },
+        {
+          "document_id": "doc_swan_dip_f",
+          "scheme_id": "central-aicte-swanath-diploma",
+          "source_document_name": "AICTE Swanath (Diploma) FAQs",
+          "source_type": "FAQ",
+          "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3038_F.pdf",
+          "local_file_path": "data/raw_documents/central_aicte_swanath_diploma_faq.pdf",
+          "publication_or_revision_date": "2025",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "Ongoing",
+          "verification_status": "verified",
+          "source_notes": ""
+        }
+      ],
+      "limitations_or_notes": "Confirm exact sub-category proof requirements on NSP."
+    },
+    {
+      "scheme_id": "central-ugc-pg-scholarship",
+      "scheme_name": "National Scholarship for Post Graduate Studies (UGC)",
+      "scheme_category": "Postgraduate Scholarship",
+      "government_level": "Central",
+      "state": "All India",
+      "responsible_department": "University Grants Commission (UGC)",
+      "short_purpose": "Supports full-time first-time Postgraduate degree students under 30 years of age across UGC-recognized universities/colleges.",
+      "benefits_summary": "Rs. 15,000 per month for 10 months per year for 2 years (via DBT).",
+      "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/Guidelines_NATIONAL_SCHOLARSHIP_FOR_POSTGRADUATE_STUDIES_UGC_2324.pdf",
+      "application_portal_url": "https://scholarships.gov.in/",
+      "verification_status": "verified",
+      "date_last_verified": "2026-12-17",
+      "academic_year_or_period": "2023-24 guidelines (NSP 2026-27 cycle open 16-09-2026 to 31-12-2026)",
+      "deadlines_text": "NSP 2026-27 student application open 16-09-2026 to 31-12-2026.",
+      "key_conditions_summary": [
+        "Below 30 years of age at admission in 1st semester/year of PG",
+        "Regular/full-time first PG degree in UGC-recognized/NAAC-accredited/INI institution",
+        "Distance/correspondence/part-time PG modes are not eligible"
+      ],
+      "overview": "Provides 10,000 national scholarships annually (30% reserved for women, with priority for single/twin/fraternal girl children) for pursuing a first regular full-time Postgraduate degree in India.",
+      "eligibility_summary": [
+        "Admitted to the 1st year of a first regular/full-time Postgraduate degree programme.",
+        "Must be below 30 years of age as on the date of admission to the PG programme.",
+        "University/college must be UGC-recognized (Section 2(f)/3 with valid NAAC, Govt-funded, or INI) with a valid AISHE code.",
+        "Must not receive any other scholarship/fellowship simultaneously."
+      ],
+      "application_steps": [
+        "Register on NSP with OTR and apply under UGC National Scholarship for Post Graduate Studies.",
+        "Institution verifies AISHE code, UG degree marks, and full-time PG admission."
+      ],
+      "documents_checklist": [
+        {
+          "name": "Undergraduate Degree Marksheet / Certificate",
+          "requirement_type": "officially_required",
+          "notes": "Used for merit ranking",
+          "source_reference": "UGC PG Guidelines p.2, 4"
+        },
+        {
+          "name": "First-year regular PG admission proof",
+          "requirement_type": "officially_required",
+          "notes": "Verified by Institution Nodal Officer",
+          "source_reference": "UGC PG Guidelines p.2-3"
+        },
+        {
+          "name": "Age proof (Class 10 certificate / DOB)",
+          "requirement_type": "officially_required",
+          "notes": "Must be < 30 years at admission",
+          "source_reference": "UGC PG Guidelines p.2"
+        },
+        {
+          "name": "Single/Twin/Fraternal Girl Child Affidavit",
+          "requirement_type": "conditional",
+          "notes": "Only if applying under Single Girl Child priority",
+          "source_reference": "UGC PG Guidelines p.2"
+        }
+      ],
+      "eligibility_rules": [
+        {
+          "type": "rule",
+          "field": "age",
+          "operator": "less_than",
+          "value": 30,
+          "mandatory": true,
+          "label": "Age below 30 years",
+          "description": "Applicant must be below 30 years of age on the date of PG admission.",
+          "source_reference": "UGC PG Guidelines p.2",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_level",
+          "operator": "equals",
+          "value": "Postgraduate",
+          "mandatory": true,
+          "label": "Postgraduate degree",
+          "description": "Must be pursuing a first full-time Postgraduate degree programme.",
+          "source_reference": "UGC PG Guidelines p.2-3",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_status",
+          "operator": "equals",
+          "value": "Enrolled / Studying",
+          "mandatory": true,
+          "label": "Full-time enrollment",
+          "description": "Must be admitted in regular/full-time mode.",
+          "source_reference": "UGC PG Guidelines p.2-3",
+          "verified": true
+        }
+      ],
+      "source_documents": [
+        {
+          "document_id": "doc_ugc_pg_g",
+          "scheme_id": "central-ugc-pg-scholarship",
+          "source_document_name": "UGC National Scholarship for PG Studies Guidelines",
+          "source_type": "PDF",
+          "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/Guidelines_NATIONAL_SCHOLARSHIP_FOR_POSTGRADUATE_STUDIES_UGC_2324.pdf",
+          "local_file_path": "data/raw_documents/central_ugc_pg_guidelines.pdf",
+          "publication_or_revision_date": "2023-24",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "2023-24 onwards",
+          "verification_status": "verified",
+          "source_notes": ""
+        },
+        {
+          "document_id": "doc_ugc_pg_f",
+          "scheme_id": "central-ugc-pg-scholarship",
+          "source_document_name": "UGC PG Scholarship FAQs",
+          "source_type": "FAQ",
+          "official_source_url": "https://scholarships.gov.in/public/FAQ/FAQ_NSPG.pdf",
+          "local_file_path": "data/raw_documents/central_ugc_pg_faq.pdf",
+          "publication_or_revision_date": "2023",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "Ongoing",
+          "verification_status": "verified",
+          "source_notes": ""
+        }
+      ],
+      "limitations_or_notes": "Only first PG degree in regular mode at NAAC-accredited/Govt/INI institutions qualifies."
+    },
+    {
+      "scheme_id": "central-top-class-sc",
+      "scheme_name": "Central Sector Scholarship of Top Class Education for SC Students",
+      "scheme_category": "Category-Specific Higher Education",
+      "government_level": "Central",
+      "state": "All India",
+      "responsible_department": "Department of Social Justice & Empowerment, Ministry of Social Justice & Empowerment",
+      "short_purpose": "Full tuition fee and academic allowance support for meritorious SC students admitted to notified premier institutions.",
+      "benefits_summary": "Full tuition fee & non-refundable charges (capped at Rs. 2.00 lakh/year for private institutes) + Rs. 86,000 academic allowance in 1st year and Rs. 41,000/year thereafter.",
+      "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/Top_Class_Education_Scheme_2018.pdf",
+      "application_portal_url": "https://scholarships.gov.in/",
+      "verification_status": "verified",
+      "date_last_verified": "2026-12-17",
+      "academic_year_or_period": "Applicable from 2025-26 (NSP 2026-27 fresh application closed 11-12-2026; verification open Jan 2027)",
+      "deadlines_text": "NSP 2026-27 student application closed on 11-12-2026; institute/DNO verification open till Jan 2027.",
+      "key_conditions_summary": [
+        "Scheduled Caste (SC) students only",
+        "Total annual family income <= Rs. 8,00,000",
+        "Admitted to notified Top Class institution beyond Class 12 (max 2 siblings per family)"
+      ],
+      "overview": "Applicable from 2025-26, supports SC students who secure admission in notified Top Class institutions (IITs, IIMs, AIIMS, NITs, NLUs, NAAC A++/A+, Top 100 NIRF).",
+      "eligibility_summary": [
+        "Student belongs to Scheduled Caste (SC) category.",
+        "Total annual family income from all sources up to Rs. 8.00 lakh.",
+        "Secured admission in a full-time prescribed course beyond Class 12 in a Ministry-notified Top Class institution.",
+        "Maximum 2 siblings per family can avail the scheme."
+      ],
+      "application_steps": [
+        "Apply online via NSP (scholarships.gov.in) after securing admission in a notified Top Class institute.",
+        "Institute verifies caste, income certificate, merit rank, and fee structure."
+      ],
+      "documents_checklist": [
+        {
+          "name": "SC Caste Certificate",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "Top Class SC Guidelines p.1-2"
+        },
+        {
+          "name": "Income Certificate (<= Rs. 8 lakh/yr)",
+          "requirement_type": "officially_required",
+          "notes": "Issued by Tehsildar/Revenue officer (or employer + consolidated)",
+          "source_reference": "Top Class SC Guidelines p.1"
+        },
+        {
+          "name": "Notified institute admission letter & fee receipt",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "Top Class SC Guidelines p.1, 3"
+        },
+        {
+          "name": "Sibling count affidavit (max 2 siblings)",
+          "requirement_type": "officially_required",
+          "notes": "Affidavit certifying not 3rd sibling",
+          "source_reference": "Top Class SC Guidelines p.2"
+        }
+      ],
+      "eligibility_rules": [
+        {
+          "type": "rule",
+          "field": "social_category",
+          "operator": "equals",
+          "value": "SC",
+          "mandatory": true,
+          "label": "SC category",
+          "description": "Applicant must belong to the Scheduled Caste (SC) category.",
+          "source_reference": "Top Class SC Guidelines p.1",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "annual_family_income",
+          "operator": "less_than_or_equal",
+          "value": 800000,
+          "mandatory": true,
+          "label": "Family income limit",
+          "description": "Total annual family income from all sources must be up to Rs. 8,00,000.",
+          "source_reference": "Top Class SC Guidelines p.1",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_level",
+          "operator": "in",
+          "value": [
+            "Undergraduate / Technical Degree",
+            "Postgraduate"
+          ],
+          "mandatory": true,
+          "label": "Higher education beyond Class 12",
+          "description": "Covers full-time courses beyond Class 12 in notified institutions.",
+          "source_reference": "Top Class SC Guidelines p.1",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_status",
+          "operator": "equals",
+          "value": "Enrolled / Studying",
+          "mandatory": true,
+          "label": "Active admission",
+          "description": "Must have secured admission in a full-time course.",
+          "source_reference": "Top Class SC Guidelines p.1",
+          "verified": true
+        }
+      ],
+      "source_documents": [
+        {
+          "document_id": "doc_tc_sc_g",
+          "scheme_id": "central-top-class-sc",
+          "source_document_name": "Top Class Scholarship for SC Students Guidelines (2025-26)",
+          "source_type": "PDF",
+          "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/Top_Class_Education_Scheme_2018.pdf",
+          "local_file_path": "data/raw_documents/central_top_class_sc_guidelines.pdf",
+          "publication_or_revision_date": "2025-26",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "2025-26 onwards",
+          "verification_status": "verified",
+          "source_notes": ""
+        },
+        {
+          "document_id": "doc_tc_sc_f",
+          "scheme_id": "central-top-class-sc",
+          "source_document_name": "Top Class SC FAQs",
+          "source_type": "FAQ",
+          "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/Top_Class_Education_Scheme_2018_FAQ.pdf",
+          "local_file_path": "data/raw_documents/central_top_class_sc_faq.pdf",
+          "publication_or_revision_date": "2024",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "Ongoing",
+          "verification_status": "verified",
+          "source_notes": ""
+        }
+      ],
+      "limitations_or_notes": "Admission must be in a Ministry-notified Top Class institution within its allocated slots."
+    },
+    {
+      "scheme_id": "central-pm-yasasvi-school-obc",
+      "scheme_name": "PM-YASASVI Top Class Education in Schools for OBC, EBC and DNT Students",
+      "scheme_category": "School Scholarship",
+      "government_level": "Central",
+      "state": "All India",
+      "responsible_department": "Department of Social Justice & Empowerment",
+      "short_purpose": "Funds tuition, hostel, and school charges for meritorious OBC, EBC, and DNT students in Class 9–12 at shortlisted Top Class Schools.",
+      "benefits_summary": "Up to Rs. 75,000/annum for Class 9–10 and up to Rs. 1,25,000/annum for Class 11–12 covering tuition, hostel, and school charges.",
+      "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/3061_G.pdf",
+      "application_portal_url": "https://scholarships.gov.in/",
+      "verification_status": "verified",
+      "date_last_verified": "2026-12-17",
+      "academic_year_or_period": "NSP 2026-27 cycle open 22-10-2026 to 31-12-2026",
+      "deadlines_text": "NSP 2026-27 student application open 22-10-2026 to 31-12-2026.",
+      "key_conditions_summary": [
+        "OBC, EBC, or DNT category",
+        "Annual household income < Rs. 2,50,000",
+        "Studying in Class 9–12 at a shortlisted Top Class School"
+      ],
+      "overview": "Central Sector component under PM-YASASVI providing premium school education grants (30% reserved for girls) for OBC, EBC, and DNT students in shortlisted Top Class Schools.",
+      "eligibility_summary": [
+        "Belongs to OBC, EBC, or DNT category.",
+        "Household annual income less than Rs. 2.5 lakh.",
+        "Studying in Class 9 to 12 in a shortlisted Top Class School (100% pass record)."
+      ],
+      "application_steps": [
+        "Apply online on NSP (scholarships.gov.in) with previous class marks.",
+        "Verified online by School Nodal Officer and confirmed by State Government."
+      ],
+      "documents_checklist": [
+        {
+          "name": "OBC / EBC / DNT Certificate",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "PM-YASASVI School Guidelines p.1"
+        },
+        {
+          "name": "Household Income Certificate (< Rs. 2.5 lakh/yr)",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "PM-YASASVI School Guidelines p.1"
+        },
+        {
+          "name": "Previous class marksheet & Top Class School enrollment",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "PM-YASASVI School Guidelines p.1"
+        }
+      ],
+      "eligibility_rules": [
+        {
+          "type": "rule",
+          "field": "social_category",
+          "operator": "in",
+          "value": [
+            "OBC",
+            "EBC",
+            "DNT",
+            "MBC"
+          ],
+          "mandatory": true,
+          "label": "OBC/EBC/DNT category",
+          "description": "Must belong to OBC, EBC, or DNT categories.",
+          "source_reference": "PM-YASASVI School Guidelines p.1",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "annual_family_income",
+          "operator": "less_than",
+          "value": 250000,
+          "mandatory": true,
+          "label": "Household income limit",
+          "description": "Household annual income must be less than Rs. 2,50,000.",
+          "source_reference": "PM-YASASVI School Guidelines p.1",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_level",
+          "operator": "in",
+          "value": [
+            "Class 9-10",
+            "Class 11-12"
+          ],
+          "mandatory": true,
+          "label": "Class 9–12 school level",
+          "description": "Covers education from Class 9 through Class 12.",
+          "source_reference": "PM-YASASVI School Guidelines p.1",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_status",
+          "operator": "equals",
+          "value": "Enrolled / Studying",
+          "mandatory": true,
+          "label": "Active school enrollment",
+          "description": "Must be studying in a shortlisted Top Class School.",
+          "source_reference": "PM-YASASVI School Guidelines p.1",
+          "verified": true
+        }
+      ],
+      "source_documents": [
+        {
+          "document_id": "doc_yas_sch",
+          "scheme_id": "central-pm-yasasvi-school-obc",
+          "source_document_name": "PM-YASASVI Top Class School Education Guidelines",
+          "source_type": "PDF",
+          "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/3061_G.pdf",
+          "local_file_path": "data/raw_documents/central_pm_yasasvi_school_obc.pdf",
+          "publication_or_revision_date": "2022",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "Ongoing",
+          "verification_status": "verified",
+          "source_notes": ""
+        }
+      ],
+      "limitations_or_notes": "School must be on the Ministry's shortlisted Top Class Schools list."
+    },
+    {
+      "scheme_id": "central-pm-yasasvi-college-obc",
+      "scheme_name": "PM-YASASVI Top Class Education in College for OBC, EBC and DNT Students",
+      "scheme_category": "Category-Specific Higher Education",
+      "government_level": "Central",
+      "state": "All India",
+      "responsible_department": "Department of Social Justice & Empowerment",
+      "short_purpose": "Comprehensive tuition, living allowance, books, and laptop grant for OBC/EBC/DNT students in notified Top Class colleges.",
+      "benefits_summary": "Full tuition (up to Rs. 2.00 lakh/yr private; Rs. 3.72 lakh/yr CPL) + Rs. 3,000/month living expenses + Rs. 5,000/year books + Rs. 45,000 one-time computer/laptop.",
+      "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/ApprovedmodifieddraftofTopClassCollege.pdf",
+      "application_portal_url": "https://scholarships.gov.in/",
+      "verification_status": "verified",
+      "date_last_verified": "2026-12-17",
+      "academic_year_or_period": "Amended 2023-24 onwards (NSP 2026-27 cycle closed 11-12-2026; verification open Jan 2027)",
+      "deadlines_text": "NSP 2026-27 student application closed 11-12-2026; verification open till Jan 2027.",
+      "key_conditions_summary": [
+        "OBC, EBC, or DNT category",
+        "Annual family income <= Rs. 2,50,000",
+        "Full-time course beyond Class XII in notified Top Class institution (max 2 siblings)"
+      ],
+      "overview": "As amended from 2023-24, supports OBC, EBC, and DNT students pursuing full-time courses beyond Class XII in notified Top Class institutions (IITs/IIMs/AIIMS/NITs/NLUs/NAAC A+/NIRF Top 100).",
+      "eligibility_summary": [
+        "Student belongs to OBC, EBC, or DNT category.",
+        "Total annual family income from all sources up to Rs. 2.50 lakh.",
+        "Admitted to a full-time prescribed course beyond Class XII in a Ministry-notified Top Class college/university.",
+        "Maximum 2 siblings in a family may avail the scheme."
+      ],
+      "application_steps": [
+        "Apply on NSP (scholarships.gov.in) after taking admission in a notified Top Class institute.",
+        "Institute verifies caste, income, merit rank, and fees before forwarding to Ministry."
+      ],
+      "documents_checklist": [
+        {
+          "name": "OBC / EBC / DNT Certificate",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "PM-YASASVI College Guidelines p.1, 4"
+        },
+        {
+          "name": "Annual Family Income Certificate (<= Rs. 2.50 lakh)",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "PM-YASASVI College Guidelines p.1, 4"
+        },
+        {
+          "name": "Admission proof in notified Top Class institute & fee details",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "PM-YASASVI College Guidelines p.1, 4"
+        },
+        {
+          "name": "Affidavit certifying <= 2 siblings availing scheme",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "PM-YASASVI College Guidelines p.2"
+        }
+      ],
+      "eligibility_rules": [
+        {
+          "type": "rule",
+          "field": "social_category",
+          "operator": "in",
+          "value": [
+            "OBC",
+            "EBC",
+            "DNT",
+            "MBC"
+          ],
+          "mandatory": true,
+          "label": "OBC/EBC/DNT category",
+          "description": "Must belong to OBC, EBC, or DNT categories.",
+          "source_reference": "PM-YASASVI College Guidelines p.1",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "annual_family_income",
+          "operator": "less_than_or_equal",
+          "value": 250000,
+          "mandatory": true,
+          "label": "Family income limit",
+          "description": "Annual family income must be up to Rs. 2,50,000.",
+          "source_reference": "PM-YASASVI College Guidelines p.1",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_level",
+          "operator": "in",
+          "value": [
+            "Undergraduate / Technical Degree",
+            "Postgraduate",
+            "Diploma / ITI"
+          ],
+          "mandatory": true,
+          "label": "Post-Class XII full-time study",
+          "description": "Must be pursuing a full-time course beyond Class XII.",
+          "source_reference": "PM-YASASVI College Guidelines p.1",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_status",
+          "operator": "equals",
+          "value": "Enrolled / Studying",
+          "mandatory": true,
+          "label": "Active enrollment",
+          "description": "Must have secured admission and started attending classes.",
+          "source_reference": "PM-YASASVI College Guidelines p.3",
+          "verified": true
+        }
+      ],
+      "source_documents": [
+        {
+          "document_id": "doc_yas_col",
+          "scheme_id": "central-pm-yasasvi-college-obc",
+          "source_document_name": "PM-YASASVI Top Class College Guidelines (Amended 2023-24)",
+          "source_type": "PDF",
+          "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/ApprovedmodifieddraftofTopClassCollege.pdf",
+          "local_file_path": "data/raw_documents/central_pm_yasasvi_college_obc.pdf",
+          "publication_or_revision_date": "2023-24",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "2023-24 onwards",
+          "verification_status": "verified",
+          "source_notes": ""
+        }
+      ],
+      "limitations_or_notes": "Only notified Top Class institutions within allocated slots are covered."
+    },
+    {
+      "scheme_id": "central-free-coaching-sc-obc-pmcares",
+      "scheme_name": "Scheme of Free Coaching for SCs, OBCs and Beneficiaries of PM CARES Children Scheme",
+      "scheme_category": "Competitive Exam Coaching",
+      "government_level": "Central",
+      "state": "All India",
+      "responsible_department": "Department of Social Justice & Empowerment (via Dr. Ambedkar Foundation)",
+      "short_purpose": "Provides free competitive exam coaching (UPSC, State PSC, Banking, JEE, NEET, CAT, CLAT, GRE) through empanelled Central Universities (DACE).",
+      "benefits_summary": "Free coaching for competitive/entrance exams; verify stipend details in complete guidelines.",
+      "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/guid_3108.pdf",
+      "application_portal_url": "https://scholarships.gov.in/",
+      "verification_status": "verified",
+      "date_last_verified": "2026-12-17",
+      "academic_year_or_period": "Applicable 2024-25 onwards (NSP 2026-27 open 03-08-2026 to 31-12-2026)",
+      "deadlines_text": "NSP 2026-27 student application open 03-08-2026 to 31-12-2026.",
+      "key_conditions_summary": [
+        "SC or OBC with family income <= Rs. 8,00,000/yr, OR PM CARES Children Scheme beneficiary",
+        "Minimum 50% marks in qualifying exam (Class X for UG-entrance; Class XII for PG/graduate-level exams)",
+        "Availed maximum twice in lifetime"
+      ],
+      "overview": "Applicable from 2024-25, selects 3,500 students annually for free quality coaching at Dr. Ambedkar Centres of Excellence (DACE) in Central Universities.",
+      "eligibility_summary": [
+        "SC or OBC students with total family income <= Rs. 8.00 lakh per annum, OR PM CARES Children Scheme beneficiaries (no income cap).",
+        "Minimum 50% marks in Class X (for Class XII-level entrance exams) or Class XII (for graduate-level exams).",
+        "Cannot avail the scheme more than twice."
+      ],
+      "application_steps": [
+        "Apply online via NSP / DAF portal as notified.",
+        "Upload caste/PM CARES certificate, revenue-officer income certificate, and marksheets."
+      ],
+      "documents_checklist": [
+        {
+          "name": "SC/OBC Caste Certificate OR PM CARES Beneficiary ID Certificate",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "Free Coaching Guidelines 2024-25 p.2"
+        },
+        {
+          "name": "Revenue Officer Income Certificate (<= Rs. 8 lakh/yr)",
+          "requirement_type": "conditional",
+          "notes": "Required for SC/OBC; waived for PM CARES beneficiaries",
+          "source_reference": "Free Coaching Guidelines 2024-25 p.2"
+        },
+        {
+          "name": "Class X / XII Marksheet (>=50% marks)",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "Free Coaching Guidelines 2024-25 p.3"
+        }
+      ],
+      "eligibility_rules": [
+        {
+          "type": "group",
+          "logic": "ANY",
+          "conditions": [
+            {
+              "type": "group",
+              "logic": "ALL",
+              "conditions": [
+                {
+                  "type": "rule",
+                  "field": "social_category",
+                  "operator": "in",
+                  "value": [
+                    "SC",
+                    "OBC"
+                  ],
+                  "mandatory": true,
+                  "label": "SC or OBC category",
+                  "description": "Must belong to SC or OBC.",
+                  "source_reference": "Free Coaching Guidelines p.2",
+                  "verified": true
+                },
+                {
+                  "type": "rule",
+                  "field": "annual_family_income",
+                  "operator": "less_than_or_equal",
+                  "value": 800000,
+                  "mandatory": true,
+                  "label": "Income <= Rs. 8 lakh",
+                  "description": "Family income <= Rs. 8.00 lakh/yr for SC/OBC.",
+                  "source_reference": "Free Coaching Guidelines p.2",
+                  "verified": true
+                }
+              ],
+              "mandatory": true,
+              "label": "SC/OBC with income limit",
+              "description": "SC or OBC applicants with family income <= Rs. 8 lakh/year.",
+              "source_reference": "Free Coaching Guidelines p.2",
+              "verified": true
+            },
+            {
+              "type": "rule",
+              "field": "is_orphan_or_single_parent_child",
+              "operator": "equals",
+              "value": true,
+              "mandatory": true,
+              "label": "PM CARES / Orphan beneficiary check",
+              "description": "PM CARES Children Scheme beneficiaries are eligible without income cap (verify PM CARES Beneficiary ID).",
+              "source_reference": "Free Coaching Guidelines p.2",
+              "verified": true
+            }
+          ],
+          "mandatory": true,
+          "label": "Target beneficiary group (SC/OBC income-eligible OR PM CARES beneficiary)",
+          "description": "Eligible if SC/OBC with income <= Rs. 8 lakh OR PM CARES Children beneficiary.",
+          "source_reference": "Free Coaching Guidelines p.2",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "previous_exam_percentage",
+          "operator": "greater_than_or_equal",
+          "value": 50,
+          "mandatory": true,
+          "label": "Minimum 50% qualifying marks",
+          "description": "Students with less than 50% marks in Class X/XII are not considered.",
+          "source_reference": "Free Coaching Guidelines p.3",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_status",
+          "operator": "in",
+          "value": [
+            "Preparing for Competitive Exams",
+            "Enrolled / Studying",
+            "Completed"
+          ],
+          "mandatory": true,
+          "label": "Exam preparation eligibility",
+          "description": "Must be studying in/passed Class XII or final-year/completed UG depending on target exam.",
+          "source_reference": "Free Coaching Guidelines p.3",
+          "verified": true
+        }
+      ],
+      "source_documents": [
+        {
+          "document_id": "doc_fc_g",
+          "scheme_id": "central-free-coaching-sc-obc-pmcares",
+          "source_document_name": "Free Coaching for SCs, OBCs & PM CARES Guidelines (2024-25)",
+          "source_type": "PDF",
+          "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/guid_3108.pdf",
+          "local_file_path": "data/raw_documents/central_free_coaching_sc_obc_pmcares.pdf",
+          "publication_or_revision_date": "2024-25",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "2024-25 onwards",
+          "verification_status": "verified",
+          "source_notes": ""
+        },
+        {
+          "document_id": "doc_fc_f",
+          "scheme_id": "central-free-coaching-sc-obc-pmcares",
+          "source_document_name": "Free Coaching Scheme FAQs",
+          "source_type": "FAQ",
+          "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/faq_3108.pdf",
+          "local_file_path": "data/raw_documents/central_free_coaching_sc_obc_pmcares_faq.pdf",
+          "publication_or_revision_date": "2024",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "Ongoing",
+          "verification_status": "verified",
+          "source_notes": ""
+        }
+      ],
+      "limitations_or_notes": "If qualifying via the orphan/PM CARES branch, you must hold an official Central Government PM CARES Children Scheme Beneficiary ID."
+    },
+    {
+      "scheme_id": "central-tribal-top-class-st",
+      "scheme_name": "National Fellowship and Scholarship for Higher Education of ST Students (Top Class Scholarship)",
+      "scheme_category": "Category-Specific Higher Education",
+      "government_level": "Central",
+      "state": "All India",
+      "responsible_department": "Ministry of Tribal Affairs",
+      "short_purpose": "100% tuition, stipend, books, and one-time computer grant for ST students in 252 notified premier institutions.",
+      "benefits_summary": "Full Govt tuition/fees (up to Rs. 2.50 lakh/yr private) + Rs. 3,000/month stipend + Rs. 5,000/yr books + Rs. 45,000 one-time computer/accessories.",
+      "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/tribalfellowshipguideline.pdf",
+      "application_portal_url": "https://scholarships.gov.in/",
+      "verification_status": "verified",
+      "date_last_verified": "2026-12-17",
+      "academic_year_or_period": "2021-22 to 2025-26 (NSP 2026-27 cycle open till 31-12-2026)",
+      "deadlines_text": "NSP 2026-27 student application open 01-06-2026 to 31-12-2026.",
+      "key_conditions_summary": [
+        "Scheduled Tribe (ST) students only",
+        "Total family income <= Rs. 6,00,000 per annum",
+        "Admitted to a Ministry-notified Top Class institute (Graduate or PG)"
+      ],
+      "overview": "Central Sector Scheme (Part-B Scholarship) funding ST students admitted to Ministry-notified premier Graduate and Postgraduate institutes across Engineering, Medicine, Management, Law, and Sciences.",
+      "eligibility_summary": [
+        "Scheduled Tribe (ST) students who have secured admission in Ministry-notified institutes/courses.",
+        "Total parental/family income from all sources must not exceed Rs. 6.0 lakh per annum (waived for orphans supported by guardian).",
+        "Cannot claim another Centre/State scholarship for the same study."
+      ],
+      "application_steps": [
+        "Apply online on National Scholarship Portal (scholarships.gov.in).",
+        "Verify admission, ST certificate, and income certificate through Institute Nodal Officer and Ministry."
+      ],
+      "documents_checklist": [
+        {
+          "name": "ST Caste Certificate",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "MoTA Top Class Guidelines p.17, 20"
+        },
+        {
+          "name": "Family Income Certificate (<= Rs. 6 lakh/yr)",
+          "requirement_type": "conditional",
+          "notes": "Not applicable to orphans supported by guardian",
+          "source_reference": "MoTA Top Class Guidelines p.17-18"
+        },
+        {
+          "name": "Notified institution admission & fee receipt",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "MoTA Top Class Guidelines p.19-20"
+        }
+      ],
+      "eligibility_rules": [
+        {
+          "type": "rule",
+          "field": "social_category",
+          "operator": "equals",
+          "value": "ST",
+          "mandatory": true,
+          "label": "ST category",
+          "description": "Applicant must belong to a Scheduled Tribe (ST).",
+          "source_reference": "MoTA Top Class Guidelines p.17",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "annual_family_income",
+          "operator": "less_than_or_equal",
+          "value": 600000,
+          "mandatory": true,
+          "label": "Family income limit",
+          "description": "Total family income from all sources must not exceed Rs. 6,00,000 per annum.",
+          "source_reference": "MoTA Top Class Guidelines p.17",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_level",
+          "operator": "in",
+          "value": [
+            "Undergraduate / Technical Degree",
+            "Postgraduate"
+          ],
+          "mandatory": true,
+          "label": "Graduate / PG in notified institute",
+          "description": "Covers Graduate and Postgraduate courses in notified Top Class institutes.",
+          "source_reference": "MoTA Top Class Guidelines p.17",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_status",
+          "operator": "equals",
+          "value": "Enrolled / Studying",
+          "mandatory": true,
+          "label": "Active enrollment",
+          "description": "Must have secured admission in the notified course.",
+          "source_reference": "MoTA Top Class Guidelines p.17",
+          "verified": true
+        }
+      ],
+      "source_documents": [
+        {
+          "document_id": "doc_st_tc_g",
+          "scheme_id": "central-tribal-top-class-st",
+          "source_document_name": "MoTA National Fellowship & Scholarship for ST Guidelines",
+          "source_type": "PDF",
+          "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/tribalfellowshipguideline.pdf",
+          "local_file_path": "data/raw_documents/central_tribal_topclass_st.pdf",
+          "publication_or_revision_date": "2021-22",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "2021-22 to 2025-26",
+          "verification_status": "verified",
+          "source_notes": ""
+        },
+        {
+          "document_id": "doc_st_tc_f",
+          "scheme_id": "central-tribal-top-class-st",
+          "source_document_name": "MoTA ST Top Class FAQs",
+          "source_type": "FAQ",
+          "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/tribalfellowshipfaq.pdf",
+          "local_file_path": "data/raw_documents/central_tribal_topclass_st_faq.pdf",
+          "publication_or_revision_date": "2023",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "Ongoing",
+          "verification_status": "verified",
+          "source_notes": ""
+        }
+      ],
+      "limitations_or_notes": "Valid only for the 252 Ministry-notified premier institutes; other ST college students apply under Post-Matric ST Scholarship."
+    },
+    {
+      "scheme_id": "central-depd-pwd-postmatric",
+      "scheme_name": "Post-Matric Scholarship for Students with Disabilities (DEPwD)",
+      "scheme_category": "Disability & Higher Education",
+      "government_level": "Central",
+      "state": "All India",
+      "responsible_department": "Department of Empowerment of Persons with Disabilities (DEPwD), MSJE",
+      "short_purpose": "Supports students with >=40% benchmark disability pursuing Class XI to Master's/Diploma courses across India.",
+      "benefits_summary": "Maintenance allowance, disability allowance, and tuition/fee reimbursement as per revised September 2024 DEPwD norms.",
+      "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+      "application_portal_url": "https://scholarships.gov.in/",
+      "verification_status": "verified",
+      "date_last_verified": "2026-12-17",
+      "academic_year_or_period": "Revised September 2024 (NSP 2026-27 cycle open till 31-12-2026)",
+      "deadlines_text": "NSP 2026-27 student application open 01-06-2026 to 31-12-2026.",
+      "key_conditions_summary": [
+        "Benchmark disability >= 40% with valid UDID / disability certificate",
+        "Studying in Class XI, XII, Diploma, Bachelor's, or Master's degree",
+        "Annual family income <= Rs. 2,50,000"
+      ],
+      "overview": "Part of the September 2024 revised Central Sector Umbrella Scheme 'Scholarships for Students with Disabilities' offering 17,000 Post-Matric scholarships annually (50% earmarked for girls).",
+      "eligibility_summary": [
+        "Indian national with benchmark disability (>= 40% as per RPwD Act, 2016) and valid UDID/UDID enrollment.",
+        "Studying in Class XI, XII, post-matriculation Diploma/Certificate, Bachelor's, or Master's degree from recognized UGC/AICTE institutions.",
+        "Annual parental/family income <= Rs. 2.5 lakh.",
+        "Maximum two children with disabilities of the same parents eligible."
+      ],
+      "application_steps": [
+        "Obtain UDID card/enrollment and OTR ID.",
+        "Apply online on NSP (scholarships.gov.in) under DEPwD Post-Matric Scholarship.",
+        "Institute and State Nodal Officer verify disability, income, and enrollment."
+      ],
+      "documents_checklist": [
+        {
+          "name": "Valid Disability Certificate (>=40%) & UDID",
+          "requirement_type": "officially_required",
+          "notes": "Under RPwD Act, 2016",
+          "source_reference": "DEPwD Revised Guidelines Sept 2024 p.4"
+        },
+        {
+          "name": "Revenue Officer Income Certificate (<= Rs. 2.5 lakh/yr)",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "DEPwD Revised Guidelines Sept 2024 p.5-6"
+        },
+        {
+          "name": "Previous class marksheet & current fee receipt",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "DEPwD Revised Guidelines Sept 2024 p.6-7"
+        }
+      ],
+      "eligibility_rules": [
+        {
+          "type": "rule",
+          "field": "has_disability",
+          "operator": "equals",
+          "value": true,
+          "mandatory": true,
+          "label": "Benchmark disability",
+          "description": "Applicant must have a benchmark disability under RPwD Act 2016.",
+          "source_reference": "DEPwD Guidelines p.4",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "disability_percentage",
+          "operator": "greater_than_or_equal",
+          "value": 40,
+          "mandatory": true,
+          "label": "Minimum 40% disability",
+          "description": "Requires >= 40% disability.",
+          "source_reference": "DEPwD Guidelines p.4",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "annual_family_income",
+          "operator": "less_than_or_equal",
+          "value": 250000,
+          "mandatory": true,
+          "label": "Family income limit",
+          "description": "Annual parental/family income ceiling is Rs. 2,50,000.",
+          "source_reference": "DEPwD Guidelines p.5",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_level",
+          "operator": "in",
+          "value": [
+            "Class 11-12",
+            "Diploma / ITI",
+            "Undergraduate / Technical Degree",
+            "Postgraduate"
+          ],
+          "mandatory": true,
+          "label": "Post-Matric level (Class XI to PG)",
+          "description": "Covers Class XI, XII, Diploma, Bachelor's, and Master's degrees.",
+          "source_reference": "DEPwD Guidelines p.5",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_status",
+          "operator": "equals",
+          "value": "Enrolled / Studying",
+          "mandatory": true,
+          "label": "Active enrollment",
+          "description": "Must be enrolled in a recognized post-matric course.",
+          "source_reference": "DEPwD Guidelines p.5, 7",
+          "verified": true
+        }
+      ],
+      "source_documents": [
+        {
+          "document_id": "doc_depd_g",
+          "scheme_id": "central-depd-pwd-postmatric",
+          "source_document_name": "DEPwD Revised Umbrella Scholarship Guidelines (Sept 2024)",
+          "source_type": "PDF",
+          "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+          "local_file_path": "data/raw_documents/central_depd_pwd_guidelines.pdf",
+          "publication_or_revision_date": "2024-09-25",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "2024-25 onwards",
+          "verification_status": "verified",
+          "source_notes": ""
+        },
+        {
+          "document_id": "doc_depd_f",
+          "scheme_id": "central-depd-pwd-postmatric",
+          "source_document_name": "DEPwD Scholarship FAQs",
+          "source_type": "FAQ",
+          "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDFAQ.pdf",
+          "local_file_path": "data/raw_documents/central_depd_pwd_faq.pdf",
+          "publication_or_revision_date": "2024",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "Ongoing",
+          "verification_status": "verified",
+          "source_notes": ""
+        }
+      ],
+      "limitations_or_notes": "Separate Pre-Matric (Rs. 2.5L cap) and Top Class PwD (Rs. 8L cap) components also exist in the same PDF."
+    },
+    {
+      "scheme_id": "central-labour-beedi-cine-postmatric",
+      "scheme_name": "Financial Assistance for Education to Wards of Beedi/Cine/IOMC/LSDM Workers",
+      "scheme_category": "Worker Welfare Scholarship",
+      "government_level": "Central",
+      "state": "All India",
+      "responsible_department": "Ministry of Labour & Employment",
+      "short_purpose": "Annual educational grants (Rs. 1,000 to Rs. 25,000) for dependent children of Beedi, Cine, and specified Mine workers.",
+      "benefits_summary": "Rs. 1,000 (Class I–IV), Rs. 1,500 (V–VIII), Rs. 2,000 (IX–X), Rs. 3,000 (XI–XII), Rs. 6,000 (ITI/Polytechnic/Degree), Rs. 25,000 (Professional courses) per annum.",
+      "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/Labour_Ministry_Guidelines_of_scholarhsips schemes.pdf",
+      "application_portal_url": "https://scholarships.gov.in/",
+      "verification_status": "partially_verified",
+      "date_last_verified": "2026-12-17",
+      "academic_year_or_period": "NSP 2026-27 cycle open 01-06-2026 to 31-12-2026",
+      "deadlines_text": "NSP 2026-27 student application open 01-06-2026 to 31-12-2026.",
+      "key_conditions_summary": [
+        "Either parent must be a Beedi, Cine, IOMC, or LSDM worker (>= 6 months service)",
+        "Monthly family income <= Rs. 10,000 (Beedi/supervisory Mine) or <= Rs. 8,000 (Cine); manual/clerical Mine workers have no wage cap",
+        "Regular admission in recognized institution and passed last exam on first attempt"
+      ],
+      "overview": "Provides DBT educational scholarships from Class I up to professional courses for wards of Beedi, Cine, Iron/Manganese/Chrome Ore (IOMC), and Limestone/Dolomite (LSDM) workers with at least 6 months of service.",
+      "eligibility_summary": [
+        "Either parent must be a Beedi, IOMC, LSDM, or Cine worker with >= 6 months of service.",
+        "Monthly income ceiling: Rs. 10,000/month (Rs. 1,20,000/yr) for Beedi and supervisory/managerial Mine workers; Rs. 8,000/month for Cine workers; manual/unskilled/skilled/clerical Mine workers eligible irrespective of wages.",
+        "Passed last qualifying exam in the first attempt and studying regularly in a recognized institution."
+      ],
+      "application_steps": [
+        "Obtain Labour Welfare Worker Identity Card / employer service certificate.",
+        "Register via OTR on NSP (scholarships.gov.in) and submit application.",
+        "Verified by Institute and Labour Welfare Commissioner."
+      ],
+      "documents_checklist": [
+        {
+          "name": "Parent's Beedi/Cine/Mine Worker Identity Card & 6-month service proof",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "Labour Ministry FAQ p.1"
+        },
+        {
+          "name": "Monthly Family Income Certificate",
+          "requirement_type": "officially_required",
+          "notes": "Subject to worker category ceiling",
+          "source_reference": "Labour Ministry FAQ p.1"
+        },
+        {
+          "name": "Previous exam marksheet (passed in first attempt)",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "Labour Ministry FAQ p.1"
+        }
+      ],
+      "eligibility_rules": [
+        {
+          "type": "rule",
+          "field": "occupation",
+          "operator": "equals",
+          "value": "Worker (Beedi/Cine/Mine/Unorganised)",
+          "mandatory": true,
+          "label": "Worker household eligibility (unverified parent link)",
+          "description": "Requires at least one parent to be a Beedi, Cine, IOMC, or LSDM worker with >= 6 months service; student profile occupation alone cannot confirm parent's worker card.",
+          "source_reference": "Labour Ministry FAQ p.1",
+          "verified": false
+        },
+        {
+          "type": "rule",
+          "field": "annual_family_income",
+          "operator": "less_than_or_equal",
+          "value": 120000,
+          "mandatory": true,
+          "label": "Indicative annual income limit (Beedi/Supervisory Mine)",
+          "description": "Beedi/supervisory Mine ceiling is Rs. 10,000/month (~Rs. 1,20,000/yr); Cine ceiling is Rs. 8,000/month; manual Mine workers have no wage cap.",
+          "source_reference": "Labour Ministry FAQ p.1",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_status",
+          "operator": "equals",
+          "value": "Enrolled / Studying",
+          "mandatory": true,
+          "label": "Regular student",
+          "description": "Must have taken regular admission in a recognized institution.",
+          "source_reference": "Labour Ministry FAQ p.1",
+          "verified": true
+        }
+      ],
+      "source_documents": [
+        {
+          "document_id": "doc_lab_g",
+          "scheme_id": "central-labour-beedi-cine-postmatric",
+          "source_document_name": "Labour Ministry Scholarship Guidelines (Hindi)",
+          "source_type": "PDF",
+          "official_source_url": "https://scholarships.gov.in/public/schemeGuidelines/Labour_Ministry_Guidelines_of_scholarhsips schemes.pdf",
+          "local_file_path": "data/raw_documents/central_labour_beedi_cine.pdf",
+          "publication_or_revision_date": "2024",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "Ongoing",
+          "verification_status": "verified",
+          "source_notes": ""
+        },
+        {
+          "document_id": "doc_lab_f",
+          "scheme_id": "central-labour-beedi-cine-postmatric",
+          "source_document_name": "Labour Welfare Scholarship Official FAQs",
+          "source_type": "FAQ",
+          "official_source_url": "https://scholarships.gov.in/public/FAQ/MinistryofLabour_FAQ.pdf",
+          "local_file_path": "data/raw_documents/central_labour_beedi_cine_faq.pdf",
+          "publication_or_revision_date": "2024",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "Ongoing",
+          "verification_status": "verified",
+          "source_notes": ""
+        }
+      ],
+      "limitations_or_notes": "Parent's specific worker card (Beedi vs Cine vs manual Mine) determines exact wage rules and must be verified with Labour Welfare Commissioner."
+    },
+    {
+      "scheme_id": "raj-swami-vivekananda-scholarship",
+      "scheme_name": "Swami Vivekananda Scholarship for Academic Excellence (SVS — Rajasthan)",
+      "scheme_category": "Higher Education & Study Abroad",
+      "government_level": "State",
+      "state": "Rajasthan",
+      "responsible_department": "Department of College Education, Government of Rajasthan",
+      "short_purpose": "Funds tuition and living expenses for Rajasthan-domicile students admitted to Top-50 THE World or Top-50 NIRF Indian universities.",
+      "benefits_summary": "E1 (<Rs. 8L): 100% tuition (max Rs. 50L) + Rs. 12L/yr living (foreign) or Rs. 3L/yr (India); E2 (Rs. 8–25L): 85% tuition + Rs. 6L/yr (foreign) or Rs. 1.8L/yr (India); E3 (>Rs. 25L, foreign only): 70% tuition.",
+      "official_source_url": "https://hte.rajasthan.gov.in/Website/DepartmentOfCollegeEducation/Images/3b11c0d3-d172-42b6-b101-c579562b4a03.pdf",
+      "application_portal_url": "https://hte.rajasthan.gov.in/30992",
+      "verification_status": "verified",
+      "date_last_verified": "2026-12-17",
+      "academic_year_or_period": "2026-27 (FAQ verified alongside 2024-25 Guidelines)",
+      "deadlines_text": "2026-27 Evaluation phases listed in FAQ: Phase 1 (20 Jul–05 Aug 2026), Phase 2 (21 Aug–07 Sep 2026); check hte.rajasthan.gov.in/30992 for latest notices.",
+      "key_conditions_summary": [
+        "Rajasthan State domicile & age < 35 years as on 1st July",
+        "Minimum 65% marks (Indian universities, E1/E2 only) or 75% marks (Foreign universities, E1/E2/E3)",
+        "Valid offer/admission letter from eligible Top-50 THE or Top-50 NIRF institution"
+      ],
+      "overview": "Flagship Rajasthan merit-cum-means scholarship offering 700 annual awards (100 for Top-50 global universities and 600 for Top-50 NIRF Indian universities / Top-10 stream institutes) across UG, PG, PhD, and Post-Doc levels.",
+      "eligibility_summary": [
+        "Must be a domicile/bonafide resident of Rajasthan and under 35 years of age as on 1st July.",
+        "Minimum 65% marks in last qualifying exam for Top-50 NIRF Indian universities (E1 & E2 categories only, income <= Rs. 25 lakh) OR 75% marks for Top-50 THE World universities (E1, E2, E3).",
+        "Valid offer/admission letter in UG, MBBS, PG, PhD, or Post-Doctoral programme (M.Phil not allowed)."
+      ],
+      "application_steps": [
+        "Log in with Rajasthan SSOID and Jan Aadhaar on https://hte.rajasthan.gov.in/30992.",
+        "Submit online application with offer letter, domicile, marksheets, and income/ITR/AIS-TIS records.",
+        "After provisional selection, submit notarized indemnity bond, affidavit, and unconditional offer letter within 2 months."
+      ],
+      "documents_checklist": [
+        {
+          "name": "Jan Aadhaar Card & Rajasthan Bonafide/Domicile Certificate",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "SVS FAQs p.1"
+        },
+        {
+          "name": "Valid Offer/Admission Letter from Top-50 THE or NIRF Institute",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "SVS FAQs p.1"
+        },
+        {
+          "name": "Previous qualifying exam marksheet (>=65% India / >=75% Foreign)",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "SVS FAQs p.1"
+        },
+        {
+          "name": "Gross Family Income Certificate (Executive Magistrate) + 3-yr AIS/TIS & ITR/Non-ITR Affidavit",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "SVS FAQs p.1-2, 6"
+        },
+        {
+          "name": "Passport & Visa",
+          "requirement_type": "conditional",
+          "notes": "Required after selection for foreign universities only",
+          "source_reference": "SVS FAQs p.3"
+        }
+      ],
+      "eligibility_rules": [
+        {
+          "type": "rule",
+          "field": "state",
+          "operator": "equals",
+          "value": "Rajasthan",
+          "mandatory": true,
+          "label": "Rajasthan domicile",
+          "description": "Applicant must be a student of Rajasthan State domicile.",
+          "source_reference": "SVS FAQs p.1",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "age",
+          "operator": "less_than",
+          "value": 35,
+          "mandatory": true,
+          "label": "Age under 35 years",
+          "description": "Must be less than 35 years of age as on 1st July of the financial year.",
+          "source_reference": "SVS FAQs p.1",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_level",
+          "operator": "in",
+          "value": [
+            "Undergraduate / Technical Degree",
+            "Postgraduate",
+            "PhD / Research"
+          ],
+          "mandatory": true,
+          "label": "Eligible degree level",
+          "description": "Covers UG/MBBS, PG, PhD, and Post-Doctoral programmes.",
+          "source_reference": "SVS FAQs p.1",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "previous_exam_percentage",
+          "operator": "greater_than_or_equal",
+          "value": 65,
+          "mandatory": true,
+          "label": "Minimum qualifying marks (65% India / 75% Foreign)",
+          "description": "Minimum 65% required for Indian NIRF Top-50 institutions and 75% for Foreign THE Top-50 institutions.",
+          "source_reference": "SVS FAQs p.1",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "annual_family_income",
+          "operator": "less_than_or_equal",
+          "value": 2500000,
+          "mandatory": true,
+          "label": "Income tier E1/E2 (<= Rs. 25 lakh for Indian; E3 >25L foreign only)",
+          "description": "E1 (<8L) and E2 (8–25L) apply to both Indian and foreign seats; E3 (>25L) applies only to foreign Top-50 seats.",
+          "source_reference": "SVS FAQs p.1, 3",
+          "verified": true
+        }
+      ],
+      "source_documents": [
+        {
+          "document_id": "doc_svs_faq",
+          "scheme_id": "raj-swami-vivekananda-scholarship",
+          "source_document_name": "Swami Vivekananda Scholarship (SVS) Official FAQs 2026-27",
+          "source_type": "FAQ",
+          "official_source_url": "https://hte.rajasthan.gov.in/Website/DepartmentOfCollegeEducation/Images/3b11c0d3-d172-42b6-b101-c579562b4a03.pdf",
+          "local_file_path": "data/raw_documents/raj_svs_faq.pdf",
+          "publication_or_revision_date": "2026",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "2026-27",
+          "verification_status": "verified",
+          "source_notes": ""
+        },
+        {
+          "document_id": "doc_svs_2425",
+          "scheme_id": "raj-swami-vivekananda-scholarship",
+          "source_document_name": "SVS Scheme Guidelines 2024-25",
+          "source_type": "PDF",
+          "official_source_url": "https://hte.rajasthan.gov.in/Website/DepartmentOfCollegeEducation/CONTENTFILES/Guidelines2024_25.pdf",
+          "local_file_path": "data/raw_documents/raj_svs_guidelines_2024_25.pdf",
+          "publication_or_revision_date": "2024-25",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "2024-25",
+          "verification_status": "verified",
+          "source_notes": ""
+        }
+      ],
+      "limitations_or_notes": "Note: The 2026-27 Guidelines PDF on HTE is a scanned image; rules above are verified from the 2026-27 official HTE SVS FAQ PDF."
+    },
+    {
+      "scheme_id": "raj-pms-obc-ebc-dnt",
+      "scheme_name": "Post-Matric Scholarship for OBC, EBC and DNT Students (Rajasthan)",
+      "scheme_category": "State & Category Scholarship",
+      "government_level": "State",
+      "state": "Rajasthan",
+      "responsible_department": "Social Justice & Empowerment Department (SJED), Govt. of Rajasthan (with MSJE)",
+      "short_purpose": "Academic allowance and tuition fee reimbursement for Rajasthan OBC, EBC, and DNT students in post-matric courses.",
+      "benefits_summary": "Annual total assistance of Rs. 20,000 (Group 1 professional), Rs. 13,000 (Group 2), Rs. 8,000 (Group 3), or Rs. 5,000 (Group 4 non-degree) plus Freeship Card benefit.",
+      "official_source_url": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202402081254332691.pdf",
+      "application_portal_url": "https://sso.rajasthan.gov.in/",
+      "verification_status": "verified",
+      "date_last_verified": "2026-12-17",
+      "academic_year_or_period": "2021-22 to 2025-26 (uploaded by SJE Rajasthan Feb 2024)",
+      "deadlines_text": "Check SJE Rajasthan scholarship portal / sso.rajasthan.gov.in for active academic year dates.",
+      "key_conditions_summary": [
+        "Rajasthan domicile belonging to OBC, EBC, or DNT category",
+        "Annual family/parental income <= Rs. 2,50,000",
+        "Studying in recognized post-matriculation course (Class XI to PhD)"
+      ],
+      "overview": "Implemented in Rajasthan under the PM-YASASVI Post-Matric framework published on SJE Rajasthan's scholarship portal, covering Class XI through PhD/Professional courses in recognized institutions.",
+      "eligibility_summary": [
+        "Permanent resident/domicile of Rajasthan belonging to OBC, EBC, or DNT categories.",
+        "Total parental/family income (combined with employed student's income) must not exceed Rs. 2.50 lakh per annum.",
+        "Passed Matriculation or higher exam and enrolled in a recognized post-matric course (AISHE/UDISE-listed institution; non-management quota).",
+        "Up to 2 boys per family (no limit for girls)."
+      ],
+      "application_steps": [
+        "Log into Rajasthan SSO Portal (sso.rajasthan.gov.in) using Jan Aadhaar / Aadhaar.",
+        "Open SJMS Scholarship Portal and submit Post-Matric Scholarship application with Freeship Card/admission details.",
+        "Verify at Institution and District SJED office."
+      ],
+      "documents_checklist": [
+        {
+          "name": "Jan Aadhaar & Domicile Certificate (Rajasthan)",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "SJE PageID=81 / PM-YASASVI Guidelines p.14"
+        },
+        {
+          "name": "OBC / EBC / DNT Caste Certificate",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "PM-YASASVI Guidelines p.14"
+        },
+        {
+          "name": "Income Certificate (<= Rs. 2.50 lakh/yr)",
+          "requirement_type": "officially_required",
+          "notes": "Taken once at course admission",
+          "source_reference": "PM-YASASVI Guidelines p.15-16"
+        },
+        {
+          "name": "Previous marksheet & fee receipt / Freeship Card",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "PM-YASASVI Guidelines p.14, 18"
+        }
+      ],
+      "eligibility_rules": [
+        {
+          "type": "rule",
+          "field": "state",
+          "operator": "equals",
+          "value": "Rajasthan",
+          "mandatory": true,
+          "label": "Rajasthan domicile",
+          "description": "Awarded by the State Government where the applicant is permanently settled (Rajasthan).",
+          "source_reference": "PM-YASASVI Guidelines p.12, 14",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "social_category",
+          "operator": "in",
+          "value": [
+            "OBC",
+            "EBC",
+            "DNT",
+            "MBC"
+          ],
+          "mandatory": true,
+          "label": "OBC/EBC/DNT category",
+          "description": "Must belong to OBC, EBC, or DNT categories.",
+          "source_reference": "PM-YASASVI Guidelines p.14",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "annual_family_income",
+          "operator": "less_than_or_equal",
+          "value": 250000,
+          "mandatory": true,
+          "label": "Family income limit",
+          "description": "Annual family income must not exceed Rs. 2,50,000.",
+          "source_reference": "PM-YASASVI Guidelines p.15-16",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_level",
+          "operator": "in",
+          "value": [
+            "Class 11-12",
+            "Diploma / ITI",
+            "Undergraduate / Technical Degree",
+            "Postgraduate",
+            "PhD / Research"
+          ],
+          "mandatory": true,
+          "label": "Post-matriculation course",
+          "description": "Covers recognized post-matriculation/post-secondary courses.",
+          "source_reference": "PM-YASASVI Guidelines p.12, 14",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_status",
+          "operator": "equals",
+          "value": "Enrolled / Studying",
+          "mandatory": true,
+          "label": "Active enrollment",
+          "description": "Must be enrolled in a recognized institution.",
+          "source_reference": "PM-YASASVI Guidelines p.14",
+          "verified": true
+        }
+      ],
+      "source_documents": [
+        {
+          "document_id": "doc_raj_pms_obc",
+          "scheme_id": "raj-pms-obc-ebc-dnt",
+          "source_document_name": "PM-YASASVI OBC/EBC/DNT Guidelines (SJE Rajasthan Portal)",
+          "source_type": "PDF",
+          "official_source_url": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202402081254332691.pdf",
+          "local_file_path": "data/raw_documents/raj_pms_obc_yasasvi.pdf",
+          "publication_or_revision_date": "2024-02-08",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "2021-22 to 2025-26",
+          "verification_status": "verified",
+          "source_notes": ""
+        }
+      ],
+      "limitations_or_notes": "Management quota and spot-admission seats without merit/fee-committee approval are excluded."
+    },
+    {
+      "scheme_id": "raj-pms-st",
+      "scheme_name": "Post-Matric Scholarship for Scheduled Tribe (ST) Students (Rajasthan)",
+      "scheme_category": "State & Category Scholarship",
+      "government_level": "State",
+      "state": "Rajasthan",
+      "responsible_department": "Social Justice & Empowerment Department (SJED), Govt. of Rajasthan (with MoTA)",
+      "short_purpose": "Tuition fee reimbursement and stipend for Rajasthan ST students pursuing Class XI to Postgraduate courses.",
+      "benefits_summary": "Compulsory non-refundable tuition/exam fees plus academic/maintenance stipend based on course group and hosteller/day-scholar status.",
+      "official_source_url": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202402081254549787.pdf",
+      "application_portal_url": "https://sso.rajasthan.gov.in/",
+      "verification_status": "verified",
+      "date_last_verified": "2026-12-17",
+      "academic_year_or_period": "Applicable from 01-04-2022 (hosted on SJE PageID=81)",
+      "deadlines_text": "Check SJE Rajasthan / sso.rajasthan.gov.in for current academic year last date.",
+      "key_conditions_summary": [
+        "Rajasthan domicile belonging to Scheduled Tribe (ST)",
+        "Annual family income <= Rs. 2,50,000",
+        "Pursuing Class XI to Postgraduate course in recognized institution"
+      ],
+      "overview": "Implemented in Rajasthan per Ministry of Tribal Affairs Post-Matric Scholarship Regulations (applicable from 01-04-2022) hosted on SJE Rajasthan's scholarship page.",
+      "eligibility_summary": [
+        "Belongs to Scheduled Tribe (ST) and domiciled in Rajasthan.",
+        "Passed Matriculation or higher examination and pursuing recognized post-matric course (Class XI to PG).",
+        "Annual family income from all sources must not exceed Rs. 2.50 lakh.",
+        "Not receiving any other scholarship."
+      ],
+      "application_steps": [
+        "Apply online via Rajasthan SSO Portal (sso.rajasthan.gov.in) under SJMS Scholarship.",
+        "Institute Nodal Officer and District/State Nodal Officer verify ST, income, and fee records."
+      ],
+      "documents_checklist": [
+        {
+          "name": "ST Caste Certificate & Rajasthan Domicile",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "PMS ST Regulations p.3, 12"
+        },
+        {
+          "name": "Income Certificate (<= Rs. 2.50 lakh/yr)",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "PMS ST Regulations p.3, 5"
+        },
+        {
+          "name": "Previous exam marksheet & fee receipt",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "PMS ST Regulations p.3, 12"
+        }
+      ],
+      "eligibility_rules": [
+        {
+          "type": "rule",
+          "field": "state",
+          "operator": "equals",
+          "value": "Rajasthan",
+          "mandatory": true,
+          "label": "Rajasthan domicile",
+          "description": "Awarded by the applicant's domicile State Government (Rajasthan).",
+          "source_reference": "PMS ST Regulations p.3",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "social_category",
+          "operator": "equals",
+          "value": "ST",
+          "mandatory": true,
+          "label": "ST category",
+          "description": "Student must belong to a Scheduled Tribe (ST).",
+          "source_reference": "PMS ST Regulations p.3",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "annual_family_income",
+          "operator": "less_than_or_equal",
+          "value": 250000,
+          "mandatory": true,
+          "label": "Family income limit",
+          "description": "Family income from all sources must not exceed Rs. 2,50,000 per annum.",
+          "source_reference": "PMS ST Regulations p.3",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_level",
+          "operator": "in",
+          "value": [
+            "Class 11-12",
+            "Diploma / ITI",
+            "Undergraduate / Technical Degree",
+            "Postgraduate"
+          ],
+          "mandatory": true,
+          "label": "Class XI to PG course",
+          "description": "Covers recognized post-matric courses from Class XI to Postgraduate level.",
+          "source_reference": "PMS ST Regulations p.3",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_status",
+          "operator": "equals",
+          "value": "Enrolled / Studying",
+          "mandatory": true,
+          "label": "Active enrollment",
+          "description": "Must be studying in a recognized post-matric institution.",
+          "source_reference": "PMS ST Regulations p.3-4",
+          "verified": true
+        }
+      ],
+      "source_documents": [
+        {
+          "document_id": "doc_raj_pms_st",
+          "scheme_id": "raj-pms-st",
+          "source_document_name": "Post-Matric Scholarship for ST Students Regulations (SJE Rajasthan)",
+          "source_type": "PDF",
+          "official_source_url": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202402081254549787.pdf",
+          "local_file_path": "data/raw_documents/raj_pms_st_guidelines.pdf",
+          "publication_or_revision_date": "2022-04-01",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "2022-23 onwards",
+          "verification_status": "verified",
+          "source_notes": ""
+        }
+      ],
+      "limitations_or_notes": "Students admitted to the 252 Top Class institutes under MoTA's Top Class ST Scheme apply there instead of PMS."
+    },
+    {
+      "scheme_id": "raj-ambedkar-dbt-voucher",
+      "scheme_name": "Dr. Bhimrao Ambedkar DBT Voucher Yojana (Rajasthan)",
+      "scheme_category": "Hostel & Accommodation Support",
+      "government_level": "State",
+      "state": "Rajasthan",
+      "responsible_department": "Social Justice & Empowerment Department (SJED), Govt. of Rajasthan",
+      "short_purpose": "Accommodation voucher support for college students living away from home in rented rooms at district headquarters.",
+      "benefits_summary": "Monthly DBT accommodation voucher assistance (confirm current monthly rate and 10-month cap on SJE portal).",
+      "official_source_url": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202402151518206193.pdf",
+      "application_portal_url": "https://sso.rajasthan.gov.in/",
+      "verification_status": "partially_verified",
+      "date_last_verified": "2026-12-17",
+      "academic_year_or_period": "2024 User Manual verified; 2021 Guidelines PDF is image-only",
+      "deadlines_text": "Not specified in user manual; check sje.rajasthan.gov.in / sso.rajasthan.gov.in.",
+      "key_conditions_summary": [
+        "Rajasthan domicile",
+        "Male students only (per SJE Feb 2024 User Manual p.2: 'यह योजना केवल छात्र लड़कों के लिए है')",
+        "Regular UG/PG study with valid Rent Agreement & Jan Aadhaar updated income"
+      ],
+      "overview": "Provides DBT rental/accommodation vouchers for eligible students studying in regular government colleges away from their hometown. Prerequisites and SSO portal steps are verified from SJE's Feb 2024 User Manual PDF; exact category-wise income limits in the 2021 scanned guidelines PDF require departmental confirmation.",
+      "eligibility_summary": [
+        "Rajasthan domicile with Jan Aadhaar (with updated income) and caste certificate.",
+        "Regular study certificate in eligible college course and last year passing marksheet.",
+        "Valid Rent Agreement required (living away from home in rented accommodation).",
+        "Per SJE Feb 2024 User Manual (p.2), application is restricted to male students."
+      ],
+      "application_steps": [
+        "Log into Rajasthan SSO Portal (sso.rajasthan.gov.in) and open G2C -> SJMS SMS -> DBT Voucher Yojana.",
+        "Fetch student details via Jan Aadhaar number and create Applicant Profile.",
+        "Submit application with university/institute, course, admission date, and upload documents (domicile, caste, bonafide, rent agreement, marksheet)."
+      ],
+      "documents_checklist": [
+        {
+          "name": "Jan Aadhaar Number (with updated income details)",
+          "requirement_type": "officially_required",
+          "notes": "Verified from SJE Feb 2024 Manual p.2",
+          "source_reference": "Ambedkar DBT Manual 2024 p.2"
+        },
+        {
+          "name": "Rajasthan Domicile Certificate (अधिवास प्रमाणपत्र)",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "Ambedkar DBT Manual 2024 p.2"
+        },
+        {
+          "name": "Caste Certificate (जाति प्रमाण पत्र)",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "Ambedkar DBT Manual 2024 p.2"
+        },
+        {
+          "name": "Regular Study Certificate & Last Year Passing Marksheet",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "Ambedkar DBT Manual 2024 p.2"
+        },
+        {
+          "name": "Rent Agreement",
+          "requirement_type": "officially_required",
+          "notes": "",
+          "source_reference": "Ambedkar DBT Manual 2024 p.2"
+        }
+      ],
+      "eligibility_rules": [
+        {
+          "type": "rule",
+          "field": "state",
+          "operator": "equals",
+          "value": "Rajasthan",
+          "mandatory": true,
+          "label": "Rajasthan domicile",
+          "description": "Requires Rajasthan Domicile Certificate and Jan Aadhaar.",
+          "source_reference": "Ambedkar DBT Manual 2024 p.2",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "gender",
+          "operator": "equals",
+          "value": "Male",
+          "mandatory": true,
+          "label": "Male students only",
+          "description": "Manual p.2 explicitly states: 'यह योजना केवल छात्र लड़कों के लिए है'.",
+          "source_reference": "Ambedkar DBT Manual 2024 p.2",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "living_away_from_home_rented",
+          "operator": "equals",
+          "value": true,
+          "mandatory": true,
+          "label": "Living in rented accommodation",
+          "description": "Requires a valid Rent Agreement for rented accommodation.",
+          "source_reference": "Ambedkar DBT Manual 2024 p.2",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "education_level",
+          "operator": "in",
+          "value": [
+            "Undergraduate / Technical Degree",
+            "Postgraduate"
+          ],
+          "mandatory": true,
+          "label": "Regular UG/PG study",
+          "description": "Requires regular study certificate in college degree/PG course.",
+          "source_reference": "Ambedkar DBT Manual 2024 p.2",
+          "verified": true
+        },
+        {
+          "type": "rule",
+          "field": "annual_family_income",
+          "operator": "less_than_or_equal",
+          "value": 250000,
+          "mandatory": true,
+          "label": "Category-wise income ceiling (unverified in text PDF)",
+          "description": "2021 official guidelines PDF is a scanned image without selectable text; category-specific income ceilings (SC/ST/MBC vs OBC vs EWS) cannot be machine-verified from the raw PDF.",
+          "source_reference": "Ambedkar DBT 2021 Guidelines (scanned PDF)",
+          "verified": false
+        }
+      ],
+      "source_documents": [
+        {
+          "document_id": "doc_amb_man",
+          "scheme_id": "raj-ambedkar-dbt-voucher",
+          "source_document_name": "Ambedkar DBT Voucher Yojana Student Login Manual (Feb 2024)",
+          "source_type": "PDF",
+          "official_source_url": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202402151518206193.pdf",
+          "local_file_path": "data/raw_documents/raj_ambedkar_dbt_manual_2024.pdf",
+          "publication_or_revision_date": "2024-02-15",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "2023-24 onwards",
+          "verification_status": "verified",
+          "source_notes": ""
+        },
+        {
+          "document_id": "doc_amb_2021",
+          "scheme_id": "raj-ambedkar-dbt-voucher",
+          "source_document_name": "Ambedkar DBT Voucher Yojana Guidelines (2021 — Scanned Image PDF)",
+          "source_type": "PDF",
+          "official_source_url": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202107061604065219.pdf",
+          "local_file_path": "data/raw_documents/raj_ambedkar_dbt_guidelines_2021_scanned.pdf",
+          "publication_or_revision_date": "2021-07-06",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": "2021-22",
+          "verification_status": "partially_verified",
+          "source_notes": "Archived original PDF is an image-only scan (0 extractable text chars via PyMuPDF without OCR)."
+        }
+      ],
+      "limitations_or_notes": "Marked partially_verified because SJE's 2021 guidelines PDF is an image-only scan; confirm exact category-wise income limits and govt-college district-HQ rules on SJE portal."
+    },
+    {
+      "scheme_id": "raj-mukhyamantri-anuprati-coaching",
+      "scheme_name": "Mukhyamantri Anuprati Coaching Yojana (Rajasthan)",
+      "scheme_category": "Competitive Exam Coaching",
+      "government_level": "State",
+      "state": "Rajasthan",
+      "responsible_department": "Social Justice & Empowerment Department (SJED), Govt. of Rajasthan",
+      "short_purpose": "State-sponsored free coaching scheme for Rajasthan students preparing for UPSC, RPSC, JEE, NEET, CLAT, and other competitive exams.",
+      "benefits_summary": "Free coaching through empanelled institutes (verify current exam-wise seat count and incentive rules on SJE Rajasthan portal).",
+      "official_source_url": "https://sje.rajasthan.gov.in/Default.aspx?PageID=86",
+      "application_portal_url": "https://sso.rajasthan.gov.in/",
+      "verification_status": "unverified",
+      "date_last_verified": "2026-12-17",
+      "academic_year_or_period": "Official guidelines PDF (2021) is scanned image-only",
+      "deadlines_text": "Not verified in machine-readable official sources; check sje.rajasthan.gov.in.",
+      "key_conditions_summary": [
+        "Official SJE guidelines PDF is a scanned image without selectable text",
+        "Revised exam-wise marks & income thresholds must be confirmed on SJE portal"
+      ],
+      "overview": "Implemented by SJED Rajasthan for meritorious students from disadvantaged categories. Archived official SJE PDF (`202107061215060698.pdf`) is a scanned image-only document and SJE portal pages host circular links without inline criteria text, so definitive machine evaluation is intentionally withheld.",
+      "eligibility_summary": [
+        "Detailed current rules cannot be automatically verified from the downloaded official files because SJE's guidelines PDF is an image-only scan.",
+        "Verify latest revised rules (PageID=173 / 195 / 222) directly on sje.rajasthan.gov.in."
+      ],
+      "application_steps": [
+        "Check latest notification on sje.rajasthan.gov.in (PageID=86 / 173).",
+        "Apply via Rajasthan SSO Portal (sso.rajasthan.gov.in) -> SJMS SMS -> CM Anuprati Coaching."
+      ],
+      "documents_checklist": [
+        {
+          "name": "Rajasthan Domicile, Jan Aadhaar & Category/Income Certificates",
+          "requirement_type": "unconfirmed",
+          "notes": "Verify exact checklist in latest SJE Anuprati circular",
+          "source_reference": "SJE PageID=86 / 173"
+        },
+        {
+          "name": "Class 10 / 12 / Graduation Marksheet",
+          "requirement_type": "unconfirmed",
+          "notes": "Required marks % vary by target competitive exam",
+          "source_reference": "SJE PageID=86"
+        }
+      ],
+      "eligibility_rules": [],
+      "source_documents": [
+        {
+          "document_id": "doc_anu_pdf",
+          "scheme_id": "raj-mukhyamantri-anuprati-coaching",
+          "source_document_name": "Mukhyamantri Anuprati Coaching Guidelines (2021 — Scanned PDF)",
+          "source_type": "PDF",
+          "official_source_url": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202107061215060698.pdf",
+          "local_file_path": "data/raw_documents/raj_anuprati_coaching_2021_scanned.pdf",
+          "publication_or_revision_date": "2021-07-06",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": null,
+          "verification_status": "unverified",
+          "source_notes": "Image-only scanned PDF (0 extractable text chars via PyMuPDF)."
+        },
+        {
+          "document_id": "doc_anu_86",
+          "scheme_id": "raj-mukhyamantri-anuprati-coaching",
+          "source_document_name": "SJE Anuprati Scheme Portal Page (PageID=86)",
+          "source_type": "HTML",
+          "official_source_url": "https://sje.rajasthan.gov.in/Default.aspx?PageID=86",
+          "local_file_path": "data/raw_documents/raj_anuprati_page86.html",
+          "publication_or_revision_date": null,
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": null,
+          "verification_status": "unverified",
+          "source_notes": ""
+        },
+        {
+          "document_id": "doc_anu_173",
+          "scheme_id": "raj-mukhyamantri-anuprati-coaching",
+          "source_document_name": "SJE Anuprati Revised Rules Page (PageID=173)",
+          "source_type": "HTML",
+          "official_source_url": "https://sje.rajasthan.gov.in/Default.aspx?PageID=173",
+          "local_file_path": "data/raw_documents/raj_anuprati_revised_page173.html",
+          "publication_or_revision_date": null,
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": null,
+          "verification_status": "unverified",
+          "source_notes": ""
+        }
+      ],
+      "limitations_or_notes": "Intentionally marked 'unverified' so SchemeSaathi never guesses income thresholds or exam-specific marks cutoffs from unofficial blogs."
+    },
+    {
+      "scheme_id": "raj-palanhar-yojana",
+      "scheme_name": "Mukhyamantri Palanhar Yojana (Rajasthan)",
+      "scheme_category": "Child & Family Welfare",
+      "government_level": "State",
+      "state": "Rajasthan",
+      "responsible_department": "Social Justice & Empowerment Department (SJED), Govt. of Rajasthan",
+      "short_purpose": "Monthly financial support for guardians raising orphan or vulnerable children in a family environment in Rajasthan.",
+      "benefits_summary": "Monthly guardian grant and annual clothing/school assistance (verify current rates in SJE 2023 order).",
+      "official_source_url": "https://sje.rajasthan.gov.in/Default.aspx?PageID=349",
+      "application_portal_url": "https://sso.rajasthan.gov.in/",
+      "verification_status": "unverified",
+      "date_last_verified": "2026-12-17",
+      "academic_year_or_period": "Official 2023 order PDF is scanned image-only",
+      "deadlines_text": "Ongoing scheme; verify process at E-Mitra or sso.rajasthan.gov.in.",
+      "key_conditions_summary": [
+        "Official SJE 2023 revision order PDF is an image-only scan without selectable text",
+        "Check SJE PageID=349 or local E-Mitra/SJED office for verified category & income rules"
+      ],
+      "overview": "Implemented by SJED Rajasthan to support care and schooling of orphaned and vulnerable children. Because SJE's 2023 revision order PDF (`202308212258132944.pdf`) is a scanned image without extractable text, definitive eligibility automation is withheld.",
+      "eligibility_summary": [
+        "Official eligibility criteria and revised monthly slabs could not be automatically extracted from SJE's scanned 2023 PDF.",
+        "Verify directly via sje.rajasthan.gov.in (PageID=349)."
+      ],
+      "application_steps": [
+        "Visit nearest E-Mitra kiosk or apply on Rajasthan SSO / Palanhar portal.",
+        "Complete periodic face-recognition / school attendance verification as notified by SJE."
+      ],
+      "documents_checklist": [
+        {
+          "name": "Jan Aadhaar, Child Birth/Age Proof & Guardian Domicile",
+          "requirement_type": "unconfirmed",
+          "notes": "Verify latest document checklist on SJE PageID=349",
+          "source_reference": "SJE PageID=349"
+        },
+        {
+          "name": "Anganwadi / School Enrollment Certificate",
+          "requirement_type": "unconfirmed",
+          "notes": "Verify on SJE PageID=349",
+          "source_reference": "SJE PageID=349"
+        }
+      ],
+      "eligibility_rules": [],
+      "source_documents": [
+        {
+          "document_id": "doc_pal_2023",
+          "scheme_id": "raj-palanhar-yojana",
+          "source_document_name": "Palanhar Amount Increase Order 2023 (Scanned PDF)",
+          "source_type": "PDF",
+          "official_source_url": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202308212258132944.pdf",
+          "local_file_path": "data/raw_documents/raj_palanhar_order_2023_scanned.pdf",
+          "publication_or_revision_date": "2023-08-21",
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": null,
+          "verification_status": "unverified",
+          "source_notes": "Image-only scanned PDF (0 extractable text chars via PyMuPDF)."
+        },
+        {
+          "document_id": "doc_pal_html",
+          "scheme_id": "raj-palanhar-yojana",
+          "source_document_name": "SJE Palanhar Scheme Page (PageID=349)",
+          "source_type": "HTML",
+          "official_source_url": "https://sje.rajasthan.gov.in/Default.aspx?PageID=349",
+          "local_file_path": "data/raw_documents/raj_palanhar_page349.html",
+          "publication_or_revision_date": null,
+          "date_last_verified": "2026-12-17",
+          "academic_year_or_period": null,
+          "verification_status": "unverified",
+          "source_notes": ""
+        }
+      ],
+      "limitations_or_notes": "Marked 'unverified' to uphold SchemeSaathi's strict rule against inventing or copying unofficial thresholds when the official PDF is an un-OCRed scan."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "eval_01",
+    "question": "What is the gross parental income ceiling and scholarship rate under PM-USP CSSS?",
+    "expected_scheme_ids": ["central-pm-usp-csss"],
+    "language": "en"
+  },
+  {
+    "id": "eval_02",
+    "question": "How much financial assistance is given in AICTE Pragati scholarship for girl students in degree courses?",
+    "expected_scheme_ids": ["central-aicte-pragati-degree", "central-aicte-pragati-diploma"],
+    "language": "en"
+  },
+  {
+    "id": "eval_03",
+    "question": "What is the minimum disability percentage required for AICTE Saksham scholarship?",
+    "expected_scheme_ids": ["central-aicte-saksham-degree", "central-aicte-saksham-diploma"],
+    "language": "en"
+  },
+  {
+    "id": "eval_04",
+    "question": "Who qualifies for AICTE Swanath Scholarship Scheme?",
+    "expected_scheme_ids": ["central-aicte-swanath-degree", "central-aicte-swanath-diploma"],
+    "language": "en"
+  },
+  {
+    "id": "eval_05",
+    "question": "What is the upper age limit for UGC National Scholarship for Post Graduate Studies?",
+    "expected_scheme_ids": ["central-ugc-pg-scholarship"],
+    "language": "en"
+  },
+  {
+    "id": "eval_06",
+    "question": "What is the income limit and Class 9-12 scholarship amount under NMMSS?",
+    "expected_scheme_ids": ["central-nmmss"],
+    "language": "en"
+  },
+  {
+    "id": "eval_07",
+    "question": "What are the E1, E2, E3 income categories in Rajasthan Swami Vivekananda Scholarship SVS?",
+    "expected_scheme_ids": ["raj-swami-vivekananda-scholarship"],
+    "language": "en"
+  },
+  {
+    "id": "eval_08",
+    "question": "अम्बेडकर डीबीटी वाउचर योजना में आवेदन के लिए कौन-कौन से दस्तावेज आवश्यक हैं?",
+    "expected_scheme_ids": ["raj-ambedkar-dbt-voucher"],
+    "language": "hi"
+  },
+  {
+    "id": "eval_09",
+    "question": "What is the income limit for Post-Matric Scholarship for ST students in Rajasthan?",
+    "expected_scheme_ids": ["raj-pms-st"],
+    "language": "en"
+  },
+  {
+    "id": "eval_10",
+    "question": "What is the computer or laptop assistance under Top Class Education for OBC EBC DNT college students?",
+    "expected_scheme_ids": ["central-pm-yasasvi-college-obc", "raj-pms-obc-ebc-dnt"],
+    "language": "en"
+  }
+]

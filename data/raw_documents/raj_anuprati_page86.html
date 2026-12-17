@@ -1,0 +1,1108 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1"><title>
+	Anuprati Scheme
+</title>
+
+    <script type="text/javascript" src="JS/jquery-1.7.2.min.js"></script>
+    <script type="text/javascript" src="JS/sje_bot.js"></script>
+    <link type="text/css" rel="stylesheet" href="css/sje_bot.css" />
+
+    
+    <style>
+        .MyColorforMarque {
+            color: #f30c0c !important;
+            font-size: 14px !important;
+            font-weight: bold;
+            line-height: 20px;
+        }
+
+        .marqueelink a:hover a:active {
+            text-align: left;
+            text-decoration: none;
+            list-style: none;
+            line-height: 12px;
+            text-decoration: underline;
+        }
+
+        .hr {
+            display: block;
+            unicode-bidi: isolate;
+            margin-block-start: 0.5em;
+            margin-block-end: 0.5em;
+            margin-inline-start: auto;
+            margin-inline-end: auto;
+            overflow: hidden;
+            border-style: inset;
+            border-width: 1px;
+        }
+
+        .modalBackground {
+            background-color: Black;
+            filter: alpha(opacity=60);
+            opacity: 0.6;
+        }
+
+        .modalPopup {
+            background-color: #FFFFFF;
+            width: 300px;
+            border: 3px solid #0DA9D0;
+            padding: 0;
+            text-align: right;
+        }
+
+        .marqueelink {
+            text-align: left !important;
+            list-style: none !important;
+            color: #05357d;
+            padding: 0px 0px;
+            height: 513px !important;
+            text-align: justify !important;
+            font-variant: common-ligatures;
+            font-weight: bold;
+        }
+		
+		
+	
+	.scroll-text {
+		     width: 576px;
+    overflow: hidden;
+    white-space: nowrap;
+    box-sizing: border-box;
+    color: red;
+    padding-top: 15px;
+		}
+
+		.scroll-text span {
+		  display: inline-block;
+		  padding-left: 100%;
+		  animation: scrollAnim 40s linear infinite;
+		}
+
+		@keyframes scrollAnim {
+		  0%   { transform: translateX(0); }
+		  100% { transform: translateX(-100%); }
+		}
+
+    </style>
+<link id="MyStyleSheet" rel="stylesheet" type="text/css" href="zoom/normal.css" />
+    <script type="text/javascript" src="jquery/jquery.js"></script>
+    <script type="text/javascript" src="JS/Djquery.js"></script>
+    <script type="text/javascript" src="JS/Djquery-1.js"></script>
+    <link rel="Stylesheet" href="common.css" /><link href="StyleSheet.css" rel="stylesheet" type="text/css" /><link rel="icon" href="favicon.ico" type="image/gif" />
+    <script type="text/javascript">
+        function ShowImageUploader(strUrl) {
+            var winHeight = window.screen.availHeight;
+            var winWidth = window.screen.availWidth;
+            var paramList = 'resizable=No,height=400,width=700,left=' + ((screen.width - 700) / 2) + ', top=' + ((screen.height - 400) / 2)
+            popUp = window.open(strUrl, 'ImgUpload', paramList);
+        }
+    </script>
+    <style type="text/css">
+        .deptlabel {
+            font-size: 24px !important;
+        }
+    </style>
+    
+    <link href="App_Themes/default/default.css" type="text/css" rel="stylesheet" /></head>
+<body>
+    <form method="post" action="./Default.aspx?PageID=86" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="ContentPlaceHolder1_ToolkitScriptManager1_HiddenField" id="ContentPlaceHolder1_ToolkitScriptManager1_HiddenField" value="" />
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=Y-9IMA9wFQjsjrO2fafkv32ISvjcvTEis6wrVU5fe_4dECUzPOkeAkp-5voEkT7T_zODvfRCZuO-bYvy0YhVAXt-WFEJhrwPt2cMfiV5zAk1&amp;t=638783211501789352" type="text/javascript"></script>
+
+
+<script src="/ScriptResource.axd?d=spCWo2vKneYdBcy5j8nYRCnawWG92iU3drslSk8xRs9x04HskSNMn442rAuDG08USOeFb6RJObKiOgemroWtFM0IGuvTb6Y4-QuCbLsnVAnuqfoiff9SAbo3bSjqk579kDnJHfhjl-DTHnc7pXxXfw2&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+if (typeof(Sys) === 'undefined') throw new Error('ASP.NET Ajax client-side framework failed to load.');
+//]]>
+</script>
+
+<script src="/ScriptResource.axd?d=PJ1XFoKDwE8zmCzRmSHpmKMRapIx38UGO0AdXjKgj5JEIc_WGBAGFXq3Rn9aCB7NdOtUCXqsDEbg9PkjgwZiJcVK6Rn77hc5hJCmvIPzNm9X1iq2APg1HxVg0-Efql2bTnOINUlr3tNTBLugwREQMw2&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/Default.aspx?_TSM_HiddenField_=ContentPlaceHolder1_ToolkitScriptManager1_HiddenField&amp;_TSM_CombinedScripts_=%3b%3bAjaxControlToolkit%2c+Version%3d3.5.7.123%2c+Culture%3dneutral%2c+PublicKeyToken%3d28f01b0e84b6d53e%3aen-US%3a5a4df314-b4a2-4da2-a207-9284f1b1e96c%3a475a4ef5%3a5546a2b%3ad2e10b12%3aeffe2a26%3a37e2e5c9%3a1d3ed089%3a751cdd15%3adfad98a5%3a497ef277%3aa43b07eb%3a3cf12cf1" type="text/javascript"></script>
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="CA0B0334" />
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="2dwLLJuDpQqbTiWCVpNTEof1GmBU9g2lT6OSRsnicnZ/EunL2l+idknZd2deDZaXeQsaYUU3gQEvRYyYsd2fPJARckkcuaemC7glzCZq/7YarrlJUi36ieJkuW0d21oeStnRtNYvyl3NX1UpiO6AtP37QKlMn5x+bREMdwY+iM5SwA4Q9WomahdgzCkmJzyAPdy6YSmNj5wmRtL3ghxwscRjnNJfE2B2Ce1oH2PTP0/6m+Crsjc/J8rI0aO0LtSEFA/gk1n6DE44RV/my/FfGvBOrtFG4iwyquzxPLBOE2HIjmOVMjh+VC3zHXzYAMuZIUlE+LVGWsqVEIN9Gh7mlHk2uaQ7tSq4s/jhR+8rdRUm8xNbff7JqJZ2z5/yK3pCslzly7MGpd1TqhZ1V1Y76NDVX7M9meM+N52FjtIw7pzFV/Lu5aSnBxHdBTfczFk2hZ75EQQdvKNpQoUEmT/MIA==" />
+</div>
+        <div>
+            <table width="100%">
+                <tr>
+                    <td align="center">
+                        <table class="pagecontainer" cellpadding="0" cellspacing="0">
+                            <tr>
+                                <td>
+                                    <div class="linktitle">
+                                        <table width="100%">
+                                            <tr>
+
+                                                <td width="20%">&nbsp;
+                                                </td>
+                                                
+                                                <td align="right">
+
+                                                    
+                                                    <a class="topmap" href="#skipmaincontent">Skip To Main Content</a>&nbsp;&nbsp;&nbsp;
+                                                <a class="topmap" href="faqs.aspx">FAQs</a>&nbsp;&nbsp; <a class="topmap"
+                                                    href="Default.aspx?PageID=2200">
+                                                    <img border="0" src="DosjeImages\screenreader.png" alt="Screen Reader Access" class="" />&nbsp;Screen
+                                                    Reader Access</a>&nbsp;&nbsp;&nbsp; <a class="topmap" href="Feedback.aspx">
+                                                        <img border="0" src="DosjeImages\feedback.png" alt="Feedback" />&nbsp;Feedback</a>&nbsp;&nbsp;&nbsp;
+                                                <a class="topmap hide_cls" href="Default.aspx?PageID=138">
+                                                    <img border="0" src="DosjeImages\login.jpg" alt="Contact Us" />&nbsp;Contact Us</a>&nbsp;&nbsp;
+                                                   
+                                                    <a class="" target="_blank" title="Twitter" href="https://twitter.com/sjedrajasthan" role="link" style="display:none;">
+                                                        <img alt="Twitter Page" src="images/twitter-circled.png" /></a> &nbsp;&nbsp;&nbsp;
+
+                                                    <a class="" target="_blank" title="Instagram" href="https://www.instagram.com/sjedrajasthan" role="link" style="display:none;">
+                                                        <img alt="Instagram Page" src="images/instagram-new.png" /></a> &nbsp;&nbsp;&nbsp;
+
+                                                    <a class="" target="_blank" title="Facebook" href="https://www.facebook.com/profile.php?id=100068790057191" role="link" style="display:none;">
+                                                    <img alt="Facebook Page" src="images/facebook-new.png" /></a> &nbsp;&nbsp;&nbsp;
+													<a style="display:none" href="https://www.hillpublisher.com/en/hotmail-signup/" rel="dofollow">hotmail</a>
+                                                </td>
+                                                
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="header">
+                                <td valign="top">
+                                    <table class="main_table" cellpadding="0" cellspacing="0">
+                                        <tr>
+                                            <td class="td1">
+                                                <img src="images/SjeLogo2.png" alt="SJE Logo" class="height_100" />
+                                                <a class="homelink" href="Default.aspx"></a>
+                                            </td>
+                                            <td class="td2">
+                                                <a class="homelink">
+                                                    <img src="images/SjeLogo.png" alt="SJE Logo" class="sje_logo" /></a><br />
+                                                <a class="homelink">
+                                                    <span id="GovtLabel" class="govtlabel">Government of Rajasthan</span>
+                                                </a>
+                                                <br />
+                                                <span id="DeptnameLabel" class="deptlabel">Social Justice and Empowerment Department</span>
+                                            </td>
+                                            <td class="headerright">
+                                                <table>
+                                                    <tr>
+                                                        <td>
+                                                            <input type="image" name="ctl00$BlueThemeButton" id="BlueThemeButton" title="Blue theme" src="DosjeImages/blue.jpg" />
+                                                        </td>
+                                                        <td>
+                                                            <input type="image" name="ctl00$PeachThemeButton" id="PeachThemeButton" title="Peach theme" src="DosjeImages/peach.jpg" />
+                                                        </td>
+                                                        <td>
+                                                            <input type="image" name="ctl00$GreenThemeButton" id="GreenThemeButton" title="Green theme" src="DosjeImages/green.jpg" />
+                                                        </td>
+                                                        <td>
+                                                            <input type="image" name="ctl00$HighContrastButton" id="HighContrastButton" title="High Contrast theme" src="DosjeImages/highContrast.gif" />
+                                                        </td>
+                                                        <td>
+                                                            <input type="image" name="ctl00$NormalContrastButton" id="NormalContrastButton" title="Normal theme" src="DosjeImages/textNormal.gif" />
+                                                        </td>
+                                                        <td>&nbsp;&nbsp;
+                                                        </td>
+                                                        <td>
+                                                            <input type="image" name="ctl00$TextMinusButton" id="TextMinusButton" title="Smaller Font" src="DosjeImages/textMinus.gif" />
+                                                        </td>
+                                                        <td>
+                                                            <input type="image" name="ctl00$TextNormalButton" id="TextNormalButton" title="Normal Font" src="DosjeImages/textNormal.gif" />
+                                                        </td>
+                                                        <td>
+                                                            <input type="image" name="ctl00$TextPlusButton" id="TextPlusButton" title="Larger Font" src="DosjeImages/textPlus.gif" />
+                                                        </td>
+                                                        <td>&nbsp;&nbsp;
+                                                        </td>
+                                                        <td>
+                                                            <a id="SwitchLanguage" class="LanguageSwitch" href="javascript:__doPostBack(&#39;ctl00$SwitchLanguage&#39;,&#39;&#39;)">हिंदी में</a>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                                <br />
+                                                <br />
+                                                <table cellpadding="0" cellspacing="0" width="100%">
+                                                    <tr>
+                                                        <td align="center">
+                                                            <table id="radSearchType">
+	<tr>
+		<td><input id="radSearchType_0" type="radio" name="ctl00$radSearchType" value="0" checked="checked" /><label for="radSearchType_0">DoSJE</label></td><td><input id="radSearchType_1" type="radio" name="ctl00$radSearchType" value="1" /><label for="radSearchType_1">Web</label></td>
+	</tr>
+</table>
+                                                            <div id="panel1" onkeypress="javascript:return WebForm_FireDefaultButton(event, &#39;Button1&#39;)">
+	
+                                                                <span id="lblSearch">Search:</span>
+                                                                <input name="ctl00$Search_Textbox" type="text" id="Search_Textbox" onkeypress="return EnterEvent(event)" autocomplete="off" />
+                                                                <input type="submit" name="ctl00$Button1" value="Button" id="Button1" style="display: none" />
+                                                                <a id="Search_Button" class="SearchButton" href="javascript:__doPostBack(&#39;ctl00$Search_Button&#39;,&#39;&#39;)">GO</a>
+                                                            
+</div>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                            <tr class="newsflash">
+                                <td>
+                                    <table class="base_table" cellpadding="10" cellspacing="1">
+                                        <tr>
+                                            
+                                            
+                                            <td class="wdth_100" align="right">
+                                                <marquee>
+                                                    
+                                                    
+                                                    </marquee>
+                                                
+                                            </td>
+                                            <td class="wdth_100">&nbsp;&nbsp;
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <table class="maincontents wdth_100" cellpadding="0" cellspacing="0">
+                                        <tr>
+                                            <td class="leftmenu">
+                                                  
+<table width="100%" class="linklist" cellpadding="0" cellspacing="0">
+    <tr>
+        <td>
+            <div class="links">
+                <div class="linktitle">
+                    &nbsp;
+                    <span id="SiteLinks1_LinkTitle" class="LinkTitle">Menu</span>
+                </div>
+                <div class="pagecontents">
+                    
+                    <ul type='square' style='min-height:306px;'><li class='menulink'><a class='menulink block_cls' href="Default.aspx">Home</a></li><li class='menulink'><a class='menulink block_cls' href="Default.aspx?PageID=1">About Us</a></li><li class='menulink'><a class='menulink block_cls' href="Default.aspx?PageID=2357" title='Employee Corner(Seniority List/Transfer & Posting Orders)'>Employee Corner(Seniority List/Tran...</a></li><li class='menulink'><a class='menulink block_cls' href="https://sjmsnew.rajasthan.gov.in/sjmshostel/Institutional_at_Glance.aspx" target="_blank" rel="noopener noreferrer">Institutional at a Glance</a></li><li class='menulink'><a class='menulink block_cls' href="Default.aspx?PageID=129" title='Downloads (Acts & Rules/Notification/Order...)'>Downloads (Acts & Rules/Notificatio...</a></li><li class='menulink'><a class='menulink block_cls' href="http://sje.rajasthan.gov.in/searchDocuments.aspx?doctype=8">Tenders</a></li><li class='menulink'><a class='menulink block_cls' href="Default.aspx?PageID=2">Departmental Schemes/Activites</a></li><li class='menulink'><a class='menulink block_cls' href="ContactSearch.aspx">Directory</a></li><li class='menulink'><a class='menulink block_cls' href="Default.aspx?PageID=2361">Accessibility Statement</a></li><li class='menulink'><a class='menulink block_cls' href="Default.aspx?PageID=2200">Accessibility Options</a></li><li class='menulink'><a class='menulink block_cls' href="http://sje.rajasthan.gov.in/searchDocuments.aspx?doctype=12">RTI</a></li><li class='menulink'><a class='menulink block_cls' href="Default.aspx?PageID=121">Documents &amp; Reports</a></li><li class='menulink'><a class='menulink block_cls' href="Default.aspx?PageID=363" title='Commissions / Board working under Department'>Commissions / Board working under D...</a></li><li class='menulink'><a class='menulink block_cls' href="Default.aspx?PageID=3371">Directorates / Corporation of SJED</a></li><li class='menulink'><a class='menulink block_cls' href="SchemeDetails.aspx">List of Organisations</a></li><li class='menulink'><a class='menulink block_cls' href="Default.aspx?PageID=2369">SC/ST/OBC Documents</a></li><li class='menulink'><a class='menulink block_cls' href="https://sje.rajasthan.gov.in/Default.aspx?PageID=3452" target="_blank" rel="noopener noreferrer">List of Blacklisted Institutes</a></li></ul>
+                </div>
+            </div>
+        </td>
+    </tr>
+</table>
+
+                                                  
+<table width="100%" class="linklist" cellpadding="0" cellspacing="0">
+    <tr>
+        <td>
+            <div class="links">
+                <div class="linktitle">
+                    &nbsp;
+                    <span id="SiteLinks3_LinkTitle" class="LinkTitle">Apply Online/E-Services</span>
+                </div>
+                <div class="pagecontents">
+                    
+                    <ul type='square' style='min-height:135px;'><li class='menulink'><a target='_blank' class='menulink block_cls' style='display:block;' href='https://sjmsnew.rajasthan.gov.in/ebooklet'>e-Booklet</a></li><li class='menulink'><a class='menulink block_cls' href='Default.aspx?PageID=370'>SJMS Portal</a></li><li class='menulink'><a class='menulink block_cls' title='Sahyog and Uphar Scheme, Dr. Savita Ben Ambedkar Intercaste Marriage Incentive Scheme, Anuprati Scheme Application, Resident Schools (RREIS) Application, Govt and Aided Hostel Application' href='App_Status.aspx' >SJMS Application Status</a></li><li class='menulink'><a class='menulink block_cls' href='Default.aspx?PageID=243'>SJMS Help</a></li><li class='menulink'><a class='menulink block_cls' href='Scholarship_Portal.aspx'>Scholarship Portal</a></li><li class='menulink'><a class='menulink block_cls' href='#' onclick="ShowImageUploader('Scholarship_Status.aspx')">Scholarship Application Status</a></li><li class='menulink'><a class='menulink block_cls' href='https://sjmsnew.rajasthan.gov.in/palanhaar/'>Palanhar Legacy Module</a></li><li class='menulink'><a class='menulink block_cls' href='#' onclick="ShowImageUploader('Palanhaar_Status.aspx')">Palanhaar Payment Status</a></li><li class='menulink'><a class='menulink block_cls' href='Default.aspx?PageID=2204'>NGO Portal</a></li><li class='menulink'><a class='menulink block_cls' href='/siteadmin/Uploads/202406271148090737.pdf'>Citizen Charter</a></li><li class='menulink'><a class='menulink block_cls' href='Default.aspx?PageID=3453'>About Schemes</a></li></ul>
+                </div>
+            </div>
+        </td>
+    </tr>
+</table>
+
+                                            </td>
+                                            <td class="contentsarea" valign="top">
+                                                
+    
+    <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ctl00$ContentPlaceHolder1$ToolkitScriptManager1', 'form1', [], [], [], 90, 'ctl00');
+//]]>
+</script>
+
+    <a id="ContentPlaceHolder1_lnkDummy" href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$lnkDummy&#39;,&#39;&#39;)"></a>
+            
+    <div id="ContentPlaceHolder1_pnlPopup" class="modalPopup" style="z-index: 100001; width: 70%; display: none">
+	        
+        <div class="body">
+            <div id="MyModel" data-keyboard="false" data-backdrop="static" class="modal fade show " style="padding-right: 8px; display: block;" aria-modal="true";>
+                <div class="modal-dialog">
+                    <div class="modal-content">                       
+                        <button type="button" ID="btnHide" data-dismiss="modal" title="Close" class="close">
+                                <span class="btn btn-primary">X</span></button>
+                       
+                         <iframe width="100%" height="500px" src="https://rajadvt.rajasthan.gov.in">
+                            
+                            <html lang="en" class="h-100">
+                            <head>
+                                <meta charset="utf-8">
+                                <!-- Global site tag (gtag.js) - Google Analytics -->
+                                <script type="text/javascript" async="" src="https://www.google-analytics.com/analytics.js"></script>
+                                <script async="" src="https://www.googletagmanager.com/gtag/js?id=UA-170027687-1"></script>
+                                <script>
+                                    window.dataLayer = window.dataLayer || [];
+                                    function gtag() { dataLayer.push(arguments); }
+                                    gtag('js', new Date());
+
+                                    gtag('config', 'UA-170027687-1');
+                                </script>
+                                <!-- Open Graph for Twitter -->
+                                <meta name="twitter:title" content="Covid-19 Awareness Campaign- Corona Warriors Oath">
+                                <meta name="twitter:description" content="To free Rajasthan from Corona, be a responsible citizen, and take active participation in the awareness campaign by taking Corona Warriors Oath.">
+                                <meta name="twitter:image" content="https://jankalyan.rajasthan.gov.in/WEBAPI//Content/UploadFolder/Advertisement/Images/2020/Jun/125_ADV_741807a4-997d-4ac0-acfe-b66ebf677697.jpeg">
+                                <meta name="twitter:card" content="summary_large_image">
+                                <meta name="twitter:creator" content="@RajCovidinfo">
+
+                                <!-- Open Graph for Facebook -->
+
+                                <meta property="og:site_name" content="RajCovid Info">
+                                <meta property="og:site" content="https://covidinfo.rajasthan.gov.in/">
+                                <meta property="og:title" content="कोविड-19 जागरूकता अभियान-कोरोना वॉरियर्स शपथ">
+                                <meta property="og:description" content="राजस्थान को कोरोना से मुक्त करने के लिए कोरोना वॉरियर्स शपथ लेकर जागरूकता अभियान में सक्रिय भागीदारी निभाएं और अपने जिम्मेदार नागरिक होने का परिचय दें।">
+                                <meta property="og:image" content="https://jankalyan.rajasthan.gov.in/WEBAPI//Content/UploadFolder/Advertisement/Images/2020/Jun/125_ADV_741807a4-997d-4ac0-acfe-b66ebf677697.jpeg">
+                                <meta property="og:image:width" content="1200">
+                                <meta property="og:image:height" content="628">
+                                <meta property="og:url" content="https://covidinfo.rajasthan.gov.in/">
+                                <meta property="og:type" content="article">
+
+                                <title>RajAdvt</title>
+                                <!-- <base href="http://windowsdemo.projectstatus.co.uk/Order/"> -->
+                                <base href="https://jankalyan.rajasthan.gov.in/rajadvt/">
+                                <!-- <base href="http://10.70.231.108/rajadvt/"> -->
+                                <!-- <base href="https://jankalyan.rajasthan.gov.in/testrajadvt/"> -->
+
+                                <!-- <base href="http://103.203.137.134/testrajadvt/"> -->
+                                <!-- Staging -->
+                                <!-- <base href="/"> -->
+
+                                <meta name="viewport" content="width=device-width, initial-scale=1">
+                                <link rel="icon" type="image/x-icon" href="favicon.ico">
+                                <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.4.1/css/all.css" integrity="sha384-5sAR7xN1Nv6T6+dT2mhtzEpVJvfS3NScPQTrOxhwjIuvcA67KV2R5Jz6kr4abQsz" crossorigin="anonymous">
+                                <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600&amp;display=swap" rel="stylesheet">
+                                <link href="https://fonts.googleapis.com/css?family=Assistant:300,400,600,700&amp;display=swap" rel="stylesheet">
+                                <link href="https://fonts.googleapis.com/css?family=Noto+Sans&amp;display=swap" rel="stylesheet">
+                                <!-- <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script> -->
+                                <!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"> -->
+
+                                <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+                                <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.15.1/moment.min.js"></script>
+
+
+                                <link rel="stylesheet" href="styles.3672d7e501ab04d4ef12.css">
+                                <style></style>
+                                <style>
+                                    body[_ngcontent-tds-c1], html[_ngcontent-tds-c1] {
+                                        height: 100% !important
+                                    }
+
+                                    body[_ngcontent-tds-c1] {
+                                        background-color: #03a9f4
+                                    }
+
+                                    .offer-popup[_ngcontent-tds-c1] .modal-dialog[_ngcontent-tds-c1] {
+                                        max-width: -webkit-max-content;
+                                        max-width: -moz-max-content;
+                                        max-width: max-content
+                                    }
+
+                                        .offer-popup[_ngcontent-tds-c1] .modal-dialog[_ngcontent-tds-c1] .modal-body[_ngcontent-tds-c1] {
+                                            padding: 0
+                                        }
+
+                                            .offer-popup[_ngcontent-tds-c1] .modal-dialog[_ngcontent-tds-c1] .modal-body[_ngcontent-tds-c1] a[_ngcontent-tds-c1] span[_ngcontent-tds-c1], .offer-popup_slider[_ngcontent-tds-c1] a[_ngcontent-tds-c1] span[_ngcontent-tds-c1] {
+                                                font-size: 25px;
+                                                text-shadow: 2px 2px 4px #000
+                                            }
+
+                                    .carousel-control-next[_ngcontent-tds-c1], .carousel-control-prev[_ngcontent-tds-c1] {
+                                        opacity: 9
+                                    }
+
+                                    .offer-popup[_ngcontent-tds-c1] .modal-header[_ngcontent-tds-c1] {
+                                        height: auto;
+                                        min-height: auto;
+                                        padding: 0;
+                                        border: none
+                                    }
+
+                                    .slide-bg-color[_ngcontent-tds-c1] {
+                                        margin: 20px 0;
+                                        border-radius: 10px;
+                                        color: #000 !important
+                                    }
+
+                                        .slide-bg-color[_ngcontent-tds-c1] .carousel-item[_ngcontent-tds-c1] {
+                                            background: #f8f6ec;
+                                            border: 2px dashed #bbb598
+                                        }
+
+                                    .text-slider[_ngcontent-tds-c1] .fas.fa-chevron-left[_ngcontent-tds-c1] {
+                                        left: -30px;
+                                        position: absolute
+                                    }
+
+                                    .text-slider[_ngcontent-tds-c1] .fas.fa-chevron-right[_ngcontent-tds-c1] {
+                                        right: -30px;
+                                        position: absolute
+                                    }
+
+                                    .carousel-control-next[_ngcontent-tds-c1] i[_ngcontent-tds-c1], .carousel-control-prev[_ngcontent-tds-c1] i[_ngcontent-tds-c1] {
+                                        color: #000;
+                                        font-size: 25px
+                                    }
+
+                                    .close[_ngcontent-tds-c1] {
+                                        opacity: 9
+                                    }
+
+                                    .glyphicon-remove[_ngcontent-tds-c1], .offer-popup[_ngcontent-tds-c1] .modal-header[_ngcontent-tds-c1] .close[_ngcontent-tds-c1] span[_ngcontent-tds-c1] {
+                                        margin-top: -2px;
+                                        position: absolute;
+                                        right: -13px;
+                                        top: -20px;
+                                        color: #fff;
+                                        background: rgba(0,0,0,.9);
+                                        opacity: 9;
+                                        width: 30px;
+                                        height: 30px;
+                                        border-radius: 100%;
+                                        text-align: center;
+                                        line-height: 30px;
+                                        cursor: pointer;
+                                        z-index: 999999
+                                    }
+
+                                    .close[_ngcontent-tds-c1]:not(:disabled):not(.disabled):focus, .close[_ngcontent-tds-c1]:not(:disabled):not(.disabled):hover {
+                                        opacity: 10
+                                    }
+
+                                    .btn_pdf[_ngcontent-tds-c1] {
+                                        position: absolute;
+                                        left: 50%;
+                                        transform: translate(-50%);
+                                        bottom: 10px;
+                                        font-size: 20px !important
+                                    }
+
+                                    .button-animation[_ngcontent-tds-c1] {
+                                        background-color: #f13c1f;
+                                        border-radius: 60px;
+                                        border: none;
+                                        color: #eee;
+                                        cursor: pointer;
+                                        display: inline-block;
+                                        font-family: sans-serif;
+                                        font-size: 20px;
+                                        padding: 10px 20px;
+                                        text-align: center;
+                                        text-decoration: none;
+                                        -webkit-animation: 1.3s infinite glowing;
+                                        animation: 1.3s infinite glowing
+                                    }
+
+                                    @-webkit-keyframes glowing {
+                                        0% {
+                                            background-color: #f13c1f;
+                                            box-shadow: 0 0 5px #ed3e22
+                                        }
+
+                                        50% {
+                                            background-color: #bf1e04;
+                                            box-shadow: 0 0 20px #ed3e22
+                                        }
+
+                                        100% {
+                                            background-color: #ff5722;
+                                            box-shadow: 0 0 5px #ed3e22
+                                        }
+                                    }
+
+                                    @keyframes glowing {
+                                        0% {
+                                            background-color: #f13c1f;
+                                            box-shadow: 0 0 5px #ed3e22
+                                        }
+
+                                        50% {
+                                            background-color: #bf1e04;
+                                            box-shadow: 0 0 20px #ed3e22
+                                        }
+
+                                        100% {
+                                            background-color: #ff5722;
+                                            box-shadow: 0 0 5px #ed3e22
+                                        }
+                                    }
+
+                                    .offer-popup_slider[_ngcontent-tds-c1] img[_ngcontent-tds-c1] {
+                                        max-width: 100%;
+                                        margin: auto;
+                                        max-height: 584px
+                                    }
+
+                                    .offer-popup_slider[_ngcontent-tds-c1] {
+                                        max-width: 1100px;
+                                        margin: auto;
+                                        height: 100%;
+                                        display: flex;
+                                        align-items: center;
+                                        justify-content: center
+                                    }
+
+                                    ul.list-group.add-list[_ngcontent-tds-c1] li[_ngcontent-tds-c1] {
+                                        list-style: none
+                                    }
+
+                                    .modal-backdrop.show[_ngcontent-tds-c1] {
+                                        opacity: .8
+                                    }
+
+                                    .pattern_bg[_ngcontent-tds-c1] {
+                                        background: #e8e8e8;
+                                        padding: 15px 0
+                                    }
+
+                                    .add-list[_ngcontent-tds-c1] h2[_ngcontent-tds-c1] {
+                                        font-size: 22px;
+                                        margin-top: 10px;
+                                        color: #4e4e4e;
+                                        margin-bottom: 0
+                                    }
+
+                                    .add-list[_ngcontent-tds-c1] ul[_ngcontent-tds-c1] {
+                                        margin: 15px 0;
+                                        padding: 0;
+                                        list-style: none
+                                    }
+
+                                    .badge-info[_ngcontent-tds-c1] {
+                                        background-color: #a7a7a7 !important
+                                    }
+
+                                    .add-list[_ngcontent-tds-c1] ul[_ngcontent-tds-c1] li[_ngcontent-tds-c1] {
+                                        font-size: 13px;
+                                        margin-bottom: 5px
+                                    }
+
+                                        .add-list[_ngcontent-tds-c1] ul[_ngcontent-tds-c1] li[_ngcontent-tds-c1] .fas[_ngcontent-tds-c1] {
+                                            margin-right: 6px;
+                                            color: #00a924
+                                        }
+
+                                    .add-list[_ngcontent-tds-c1] .image-parent[_ngcontent-tds-c1] img[_ngcontent-tds-c1] {
+                                        max-width: 170px;
+                                        max-width: 150px !important
+                                    }
+
+                                    .header-img[_ngcontent-tds-c1] {
+                                        margin: 0 0 20px
+                                    }
+
+                                        .header-img[_ngcontent-tds-c1] img[_ngcontent-tds-c1] {
+                                            max-width: 100% !important
+                                        }
+
+                                    .list-group[_ngcontent-tds-c1] {
+                                        display: flex;
+                                        flex-direction: column;
+                                        padding-left: 0;
+                                        margin-bottom: 0
+                                    }
+
+                                    .list-group-item[_ngcontent-tds-c1]:first-child {
+                                        border-top-left-radius: .25rem;
+                                        border-top-right-radius: .25rem
+                                    }
+
+                                    .align-items-center[_ngcontent-tds-c1] {
+                                        align-items: center !important
+                                    }
+
+                                    .justify-content-between[_ngcontent-tds-c1] {
+                                        justify-content: space-between !important
+                                    }
+
+                                    .d-flex[_ngcontent-tds-c1] {
+                                        display: flex !important
+                                    }
+
+                                    .list-group-item[_ngcontent-tds-c1] {
+                                        position: relative;
+                                        display: block;
+                                        padding: .75rem 1.25rem;
+                                        margin-bottom: -1px;
+                                        background-color: #fff;
+                                        border: 1px solid rgba(0,0,0,.125)
+                                    }
+
+                                    .badge[_ngcontent-tds-c1] {
+                                        padding: 8px !important;
+                                        font-size: 12px !important
+                                    }
+
+                                    .list-group-item-action[_ngcontent-tds-c1] {
+                                        width: 100%;
+                                        color: #495057;
+                                        text-align: inherit;
+                                        background: #fff;
+                                        margin-bottom: 15px;
+                                        padding: 0;
+                                        border: 1px solid #e8e8e8;
+                                        border-radius: 7px !important
+                                    }
+
+                                    .flex-column[_ngcontent-tds-c1] {
+                                        flex-direction: column !important
+                                    }
+
+                                    .text-uppercase[_ngcontent-tds-c1] {
+                                        text-transform: uppercase !important
+                                    }
+
+                                    .badge-info[_ngcontent-tds-c1] {
+                                        color: #fff
+                                    }
+
+                                    .badge-pill[_ngcontent-tds-c1] {
+                                        padding-right: .6em;
+                                        padding-left: .6em;
+                                        border-radius: 10rem
+                                    }
+
+                                    .badge[_ngcontent-tds-c1] {
+                                        display: inline-block;
+                                        font-weight: 700;
+                                        line-height: 1;
+                                        text-align: center;
+                                        white-space: nowrap;
+                                        vertical-align: baseline;
+                                        border-radius: .25rem
+                                    }
+
+                                    .page-item.active[_ngcontent-tds-c1] .page-link[_ngcontent-tds-c1] {
+                                        background: #17a2b8 !important;
+                                        border-color: #17a2b8 !important
+                                    }
+
+                                    .add-list[_ngcontent-tds-c1] .image-parent[_ngcontent-tds-c1] {
+                                        text-align: center
+                                    }
+
+                                    .add-list[_ngcontent-tds-c1] .flex-column[_ngcontent-tds-c1] {
+                                        padding: 18px;
+                                        border-left: 2px solid #eeefee;
+                                        background-position: center center
+                                    }
+
+                                    .list-group-item-action[_ngcontent-tds-c1] label[_ngcontent-tds-c1] {
+                                        cursor: pointer
+                                    }
+
+                                    .advert-step-2[_ngcontent-tds-c1] .modal-body[_ngcontent-tds-c1] {
+                                        outline-offset: -2px;
+                                        outline: #fff dashed 1px
+                                    }
+
+                                    .advert-step-3[_ngcontent-tds-c1] .modal-body[_ngcontent-tds-c1] .form-control[_ngcontent-tds-c1] {
+                                        border-color: #000;
+                                        font-size: 13px
+                                    }
+
+                                    .advert-step-3[_ngcontent-tds-c1] .modal-body[_ngcontent-tds-c1] {
+                                        outline-offset: -11px;
+                                        outline: #fff dotted 1px;
+                                        color: #fff;
+                                        font-size: 13px
+                                    }
+
+                                    .modal-open[_ngcontent-tds-c1] .modal[_ngcontent-tds-c1] {
+                                        padding: 0 !important
+                                    }
+
+                                    .img-100[_ngcontent-tds-c1] {
+                                        max-width: 100%
+                                    }
+
+                                    .raj_satark-logo[_ngcontent-tds-c1] {
+                                        max-width: 210px;
+                                        margin-bottom: 20px
+                                    }
+
+                                    .modal[_ngcontent-tds-c1] {
+                                        padding: 0 !important
+                                    }
+
+                                    .advert-step-3[_ngcontent-tds-c1] .invalid-feedback[_ngcontent-tds-c1] {
+                                        font-size: 100%;
+                                        color: #f50123;
+                                        font-weight: 700
+                                    }
+
+                                    @media (max-width:992px) {
+                                        .add-list[_ngcontent-tds-c1] .image-parent[_ngcontent-tds-c1] img[_ngcontent-tds-c1] {
+                                            max-width: 100%
+                                        }
+
+                                        .add-list[_ngcontent-tds-c1] .image-parent[_ngcontent-tds-c1] {
+                                            text-align: center;
+                                            display: block;
+                                            width: 100%;
+                                            flex: 100%;
+                                            max-width: 100%
+                                        }
+                                    }
+
+                                    @media (min-width:768px) and (max-width:991px) {
+                                        .list-group-item[_ngcontent-tds-c1]:first-child {
+                                            margin-right: 0;
+                                            margin-left: 0
+                                        }
+
+                                        .add-list[_ngcontent-tds-c1] .image-parent[_ngcontent-tds-c1] {
+                                            max-width: 16.666667%;
+                                            width: auto
+                                        }
+
+                                            .add-list[_ngcontent-tds-c1] .image-parent[_ngcontent-tds-c1] img[_ngcontent-tds-c1] {
+                                                max-width: 97px !important
+                                            }
+                                    }
+
+                                    @media (max-width:767px) {
+                                        .button-animation[_ngcontent-tds-c1] {
+                                            font-size: 14px;
+                                            padding: 10px
+                                        }
+
+                                        .list-group.add-list[_ngcontent-tds-c1] .d-flex[_ngcontent-tds-c1] {
+                                            display: block !important
+                                        }
+
+                                        .add-list[_ngcontent-tds-c1] .image-parent[_ngcontent-tds-c1] {
+                                            padding-top: 10px
+                                        }
+
+                                        .add-list[_ngcontent-tds-c1] .flex-column[_ngcontent-tds-c1] {
+                                            width: 100%;
+                                            text-align: center;
+                                            flex: inherit;
+                                            flex-direction: inherit !important;
+                                            max-width: 100%
+                                        }
+                                    }
+
+                                    .carousel[_ngcontent-tds-c1] .carousel-item[_ngcontent-tds-c1] {
+                                        transition-duration: .3s;
+                                        interval: 900
+                                    }
+
+                                    .new-advert-design[_ngcontent-tds-c1] {
+                                        background: url(bg-final.de212b9ff662ea170dcd.png) 0 0/100% no-repeat #fff;
+                                        height: 100%;
+                                        max-width: 1100px;
+                                        margin: auto;
+                                        display: flex;
+                                        flex-direction: column;
+                                        max-height: 650px
+                                    }
+
+                                        .new-advert-design[_ngcontent-tds-c1] img[_ngcontent-tds-c1] {
+                                            max-width: 85%
+                                        }
+
+                                    .new-advert-design-middle[_ngcontent-tds-c1] {
+                                        margin-top: 10px;
+                                        padding-right: 25px
+                                    }
+
+                                    .new-advert-design-middle-img-left[_ngcontent-tds-c1] img[_ngcontent-tds-c1] {
+                                        max-width: 465px
+                                    }
+
+                                    .new-advert-design-header[_ngcontent-tds-c1] {
+                                        padding: 10px 0 0 10px;
+                                        text-align: center
+                                    }
+
+                                    .new-advert-design-footer[_ngcontent-tds-c1] {
+                                        margin-top: auto
+                                    }
+
+                                    .new-advert-btn-group-items[_ngcontent-tds-c1] a[_ngcontent-tds-c1] {
+                                        margin-top: 5px;
+                                        display: block;
+                                        position: relative;
+                                        cursor: pointer
+                                    }
+
+                                        .new-advert-btn-group-items[_ngcontent-tds-c1] a[_ngcontent-tds-c1] span[_ngcontent-tds-c1]:after {
+                                            content: '\00bb';
+                                            position: absolute;
+                                            opacity: 0;
+                                            top: -46px;
+                                            left: -100px;
+                                            transition: .5s;
+                                            font-size: 80px;
+                                            right: 0
+                                        }
+
+                                        .new-advert-btn-group-items[_ngcontent-tds-c1] a[_ngcontent-tds-c1]:hover span[_ngcontent-tds-c1] {
+                                            padding-right: 25px
+                                        }
+
+                                            .new-advert-btn-group-items[_ngcontent-tds-c1] a[_ngcontent-tds-c1]:hover span[_ngcontent-tds-c1]:after {
+                                                opacity: 1;
+                                                right: 0
+                                            }
+
+                                            .new-advert-btn-group-items[_ngcontent-tds-c1] a[_ngcontent-tds-c1]:hover span[_ngcontent-tds-c1] i[_ngcontent-tds-c1] {
+                                                display: none
+                                            }
+
+                                        .new-advert-btn-group-items[_ngcontent-tds-c1] a[_ngcontent-tds-c1] span[_ngcontent-tds-c1] {
+                                            cursor: pointer;
+                                            transition: .5s;
+                                            position: absolute;
+                                            top: 13px;
+                                            left: 92%;
+                                            color: #fff;
+                                            font-size: 25px;
+                                            display: none
+                                        }
+
+                                    @media (max-width:992px) {
+                                        .new-advert-design-middle-img-left[_ngcontent-tds-c1] img[_ngcontent-tds-c1] {
+                                            max-width: 100%
+                                        }
+
+                                        .new-advert-design-middle[_ngcontent-tds-c1] {
+                                            margin-top: auto;
+                                            padding: 15px
+                                        }
+
+                                        .new-advert-design[_ngcontent-tds-c1] {
+                                            background: #82ddf4;
+                                            max-height: -webkit-max-content;
+                                            max-height: -moz-max-content;
+                                            max-height: max-content;
+                                            height: auto
+                                        }
+
+                                        .mobile-m-0[_ngcontent-tds-c1] {
+                                            margin: 0
+                                        }
+                                    }
+                                </style>
+                            </head>
+
+                            <body style="cursor: pointer;" class="h-100">
+                                 
+                                <app-root _nghost-tds-c0="" ng-version="8.2.13">
+                                    <div _ngcontent-tds-c0="" class="h-100">
+                                        <router-outlet _ngcontent-tds-c0="">
+                                        </router-outlet><app-advertisement _nghost-tds-c1=""><div _ngcontent-tds-c1="" class="new-advert-design">
+                                            <div _ngcontent-tds-c1="" class="row mobile-m-0"><div _ngcontent-tds-c1="" class="col-lg-12"><div _ngcontent-tds-c1="" class="new-advert-design-header">
+                                                <img _ngcontent-tds-c1="" alt="" class="img-fluid" src="assets/images/emblem.png"></div></div></div><div _ngcontent-tds-c1="" class="new-advert-design-middle">
+                                                    <div _ngcontent-tds-c1="" class="row align-items-center justify-content-center new-advert-btn-group">
+                                                        <div _ngcontent-tds-c1="" class="col-lg-6 col-md-6 text-center">
+                                                            <div _ngcontent-tds-c1="" class="new-advert-design-middle-img-left">
+                                                                <img _ngcontent-tds-c1="" alt="" class="img-fluid" src="assets/images/map.png"></div></div>
+                                                        <div _ngcontent-tds-c1="" class="col-lg-6 col-md-6 text-center"><div _ngcontent-tds-c1="" class="new-advert-btn-group-items">
+                                                            <a _ngcontent-tds-c1="" href="https://jankalyan.rajasthan.gov.in/#/inauguration-dec-2020" target="_blank">
+                                                <img _ngcontent-tds-c1="" alt="" class="img-fluid btn5" src="assets/images/inaugaion.gif"></a>
+                                                            <a _ngcontent-tds-c1="" href="https://jankalyan.rajasthan.gov.in/#/government2yearsofachievement" target="_blank">
+                                                                <img _ngcontent-tds-c1="" alt="" class="img-fluid btn1" src="assets/images/gov-development.gif"></a>
+                                                            <a _ngcontent-tds-c1="" href="http://jankalyan.rajasthan.gov.in/#/Photo-Gallery" target="_blank">
+                                                                <img _ngcontent-tds-c1="" alt="" class="img-fluid btn2" src="assets/images/digital-exbition.gif"></a>
+                                                            <a _ngcontent-tds-c1="" href="http://jankalyan.rajasthan.gov.in/#/public-document/9" target="_blank">
+                                                                <img _ngcontent-tds-c1="" alt="" class="img-fluid btn3" src="assets/images/employement.gif"></a>
+                                                            <a _ngcontent-tds-c1="" href="http://jankalyan.rajasthan.gov.in/#/public-document/6" target="_blank">
+                                                                <img _ngcontent-tds-c1="" alt="" class="img-fluid btn4" src="assets/images/covid-managment.gif"></a>
+                                                            <a _ngcontent-tds-c1="" href="http://jankalyan.rajasthan.gov.in/#/public-document/8" target="_blank">
+                                                                <img _ngcontent-tds-c1="" alt="" class="img-fluid btn5" src="assets/images/awairness.gif"></a>
+                                                            <a _ngcontent-tds-c1="" href="http://jankalyan.rajasthan.gov.in/#/public-document/11" target="_blank">
+                                                                <img _ngcontent-tds-c1="" alt="" class="img-fluid btn6" src="assets/images/program.gif"></a></div></div></div></div></div></app-advertisement>
+
+                                    </div></app-root>
+
+                                <script src="runtime-es2015.edb2fcf2778e7bf1d426.js" type="module"></script>
+                                <script src="runtime-es5.edb2fcf2778e7bf1d426.js" nomodule="" defer=""></script>
+                                <script src="polyfills-es5.ef4b1e1fc703b3ff76e3.js" nomodule="" defer=""></script>
+                                <script src="polyfills-es2015.2987770fde9daa1d8a2e.js" type="module"></script>
+                                <script src="scripts.465dd1107161fabe25a7.js" defer=""></script>
+                                <script src="main-es2015.0814503009eafee55eb8.js" type="module"></script>
+                                <script src="main-es5.0814503009eafee55eb8.js" nomodule="" defer=""></script>
+
+
+                            </body>
+                            </html>
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+</div>
+     
+    
+    <table id="ContentPlaceHolder1_PageContent" class="linklist body_tbl wdth_100" cellpadding="0" cellspacing="0">
+	<tr>
+		<td valign="top" align="left">
+                <div class="links">
+                    <div class="linktitle">
+                        <table width="100%" cellpadding="0" cellspacing="0">
+                            <tr>
+                                <td class="linktitle vsbl_cls">
+                                    
+                                </td>
+                                <td align="right" class="breadcrumb">
+                                    <span id="ContentPlaceHolder1_BreadCrumb" class="breadcrumb"><a class=breadcrumb href=Default.aspx?PageID=2>Departmental Schemes/Activites</a>&nbsp;/&nbsp;</span>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div id="ContentPlaceHolder1_pageURLs">
+                    </div>
+                    <div class="mrgn_10">
+                        <embed width="100%" height="700" src="Schemes/AnpratiGuideLine.pdf" type="application/pdf" title="Chrome PDF Viewer" internalinstanceid="15"></embed>
+                    </div>
+                </div>
+            </td>
+	</tr>
+</table>
+
+
+    <button id="chatbotFab" type="button" class="chatbot-fab chatbot-mascot" aria-haspopup="dialog" aria-controls="chatbotPanel" aria-expanded="false" aria-label="समाधान साथी" style="display:none">
+    <span class="chatbot-sr-only" style="display:none">समाधान साथी</span>
+    <svg class="chatbot-mascot-svg" viewBox="20 38 100 100" preserveAspectRatio="xMidYMid meet" focusable="false" aria-hidden="true">
+        <!-- Bot face -->
+        <rect x="30" y="68" width="80" height="70" rx="26" fill="#1A3A6B"/>
+        <rect x="40" y="77" width="60" height="50" rx="16" fill="#EEF4FF"/>
+        <!-- Eyes (blink animation applied via CSS) -->
+        <g class="bot-eye bot-eye--left">
+            <circle cx="57" cy="97" r="8" fill="white"/>
+            <circle cx="57" cy="97" r="5.5" fill="#F4820A"/>
+            <circle cx="57" cy="97" r="2.5" fill="#1A3A6B"/>
+            <circle cx="58.5" cy="95.5" r="1.2" fill="white"/>
+        </g>
+        <g class="bot-eye bot-eye--right">
+            <circle cx="83" cy="97" r="8" fill="white"/>
+            <circle cx="83" cy="97" r="5.5" fill="#F4820A"/>
+            <circle cx="83" cy="97" r="2.5" fill="#1A3A6B"/>
+            <circle cx="84.5" cy="95.5" r="1.2" fill="white"/>
+        </g>
+        <!-- Smile -->
+        <path d="M55 112 Q70 121 85 112" stroke="#1A3A6B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- Ear bumps -->
+        <circle cx="30" cy="100" r="7" fill="#142E56"/>
+        <circle cx="110" cy="100" r="7" fill="#142E56"/>
+    </svg>
+
+    <span class="chatbot-mascot-label" aria-hidden="true">
+        <span class="chatbot-mascot-label-line">समाधान</span>
+        <span class="chatbot-mascot-label-line">साथी</span>
+    </span>
+</button>
+
+<div id="chatbotPanel" class="modalPopup chatbot-panel" role="dialog" aria-label="Chatbot" hidden>
+    <div class="linktitle chatbot-header">
+        <strong>समाधान साथी</strong>
+        <button id="chatbotClose" type="button" class="btn btn-primary chatbot-close" aria-label="Close chatbot">
+            Close
+        </button>
+    </div>
+
+    <div id="chatbotMessages" class="chatbot-messages" role="log" aria-live="polite" aria-relevant="additions text"></div>
+
+    <div class="chatbot-input-row">
+        <input id="chatbotInput" class="form-control chatbot-input" type="text" autocomplete="off" placeholder="Type your message…" aria-label="Message" />
+        <button id="chatbotSend" type="button" class="btn btn-primary" aria-label="Send message">
+            Send
+        </button>
+    </div>
+</div>
+
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                            <tr class="pagefooter" id="skipmaincontent">
+                                <td>
+                                    <table cellpadding="10" class="wdth_100">
+                                        <tr>
+                                            <td class="td4">
+                                                <span id="Label1">&nbsp;&nbsp;No of Visitors:&nbsp;</span>
+                                                <span id="lblVisitorCount">507800160</span>
+                                            </td>
+                                            <td class="td5 wdth_100">
+
+                                                <span id="lblNodelOfficer_En"></span>
+                                                <br />
+                                                <span id="lblIA_En"></span>
+                                                
+
+                                                
+                                           
+                                            </td>
+                                            <td class="td6">
+                                                <span id="LastUpdated">Last Updated:&nbsp;</span>
+                                                <span id="lblLastUpdated">15 Dec 2026</span>&nbsp;&nbsp;
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                            <tr>
+                                
+                                <td colspan="3" align="left">
+                                    <a href="default.aspx?PageID=132" class="a1">Disclaimer</a> || <a href="default.aspx?PageID=104"
+                                        class="a1">Sitemap</a>|| <a href="default.aspx?PageID=2246" class="a1">Website Policies</a>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                &copy;&nbsp;Copyright 2019-2027
+                                Department of Social Justice &amp; Empowerment, Govt. of Rajasthan
+                                </td>
+                                
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+		<a style="display:none" href="https://medcraveonline.com/en/blogs/netflix-login/" rel="dofollow">netflix login</a>
+		<a style="display:none" href="https://medcraveonline.com/en/blogs/crunchyroll-login/" rel="dofollow">crunchyroll login</a>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+(function() {var fn = function() {$get("ContentPlaceHolder1_ToolkitScriptManager1_HiddenField").value = '';Sys.Application.remove_init(fn);};Sys.Application.add_init(fn);})();(function() {var fn = function() {Sys.Extended.UI.ModalPopupBehavior.invokeViaServer('mpe', true); Sys.Application.remove_load(fn);};Sys.Application.add_load(fn);})();Sys.Application.add_init(function() {
+    $create(Sys.Extended.UI.ModalPopupBehavior, {"BackgroundCssClass":"modalBackground","CancelControlID":"btnHide","PopupControlID":"ContentPlaceHolder1_pnlPopup","dynamicServicePath":"/Default.aspx","id":"mpe"}, null, null, $get("ContentPlaceHolder1_lnkDummy"));
+});
+//]]>
+</script>
+</form>
+</body>
+</html>
+
+
